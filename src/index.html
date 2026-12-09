@@ -64,7 +64,7 @@ tailwind.config = {
 <!-- ============ NAVEGACIÓN ============ -->
 <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
   <a href="#navidad" class="block bg-crema px-4 py-2 text-center font-display text-xs uppercase tracking-wide text-bosque-900 hover:bg-mostaza sm:text-sm">
-    The Game <span class="text-naranja">Especial Navidad</span> <span class="hidden sm:inline">· 3 ensayos + show el 4 de febrero por 75 €</span> <span aria-hidden="true">→</span>
+    The Game <span class="text-naranja">Especial Navidad</span> <span class="hidden sm:inline">· 3 ensayos desde el 18/1 + show el 4/2 por 75 € (antes 105 €)</span> <span aria-hidden="true">→</span>
   </a>
   <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a href="#inicio" class="flex shrink-0 items-center" aria-label="Golpe Creator, inicio">
@@ -158,13 +158,16 @@ tailwind.config = {
           <div class="mt-6 flex flex-wrap items-center gap-4">
             <div class="rounded-2xl bg-crema px-5 py-3 text-bosque-900">
               <p class="text-xs font-semibold uppercase tracking-wide text-rojo">Descuento especial de Navidad</p>
-              <p class="whitespace-nowrap font-display text-4xl">75 €</p>
+              <p class="whitespace-nowrap font-display text-4xl"><span class="mr-2 align-middle text-2xl text-bosque-900/50 line-through decoration-rojo decoration-2">105 €</span>75 €</p>
             </div>
-            <span class="cinta inline-flex items-center gap-2 bg-mostaza px-4 py-2 font-display text-lg uppercase text-bosque-900"><i data-lucide="calendar-heart" class="h-5 w-5"></i>Show · 4 de febrero</span>
+            <div class="flex flex-col gap-2">
+              <span class="cinta inline-flex items-center gap-2 bg-mostaza px-4 py-2 font-display text-lg uppercase text-bosque-900"><i data-lucide="calendar-days" class="h-5 w-5"></i>Ensayos desde el 18 de enero</span>
+              <span class="cinta-r inline-flex items-center gap-2 bg-crema px-4 py-2 font-display text-lg uppercase text-bosque-900"><i data-lucide="calendar-heart" class="h-5 w-5"></i>Show · 4 de febrero</span>
+            </div>
           </div>
           <div class="mt-7 flex flex-col gap-3 sm:flex-row">
             <a href="#preinscripcion" data-elige="game" class="flex items-center justify-center gap-2 rounded-xl bg-naranja px-6 py-4 font-display text-lg uppercase text-crema hover:bg-rojo">Preinscribirme <i data-lucide="arrow-right" class="h-5 w-5"></i></a>
-            <a data-wa="Hola! Quiero info de The Game Especial Navidad (3 ensayos + show del 4 de febrero, 75 €) 🎄" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl border-2 border-crema/60 px-6 py-4 font-display text-lg uppercase hover:border-mostaza hover:text-mostaza"><i data-lucide="message-circle" class="h-5 w-5"></i>Más info</a>
+            <a data-wa="Hola! Quiero info de The Game Especial Navidad (3 ensayos desde el 18 de enero + show del 4 de febrero, 75 €) 🎄" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl border-2 border-crema/60 px-6 py-4 font-display text-lg uppercase hover:border-mostaza hover:text-mostaza"><i data-lucide="message-circle" class="h-5 w-5"></i>Más info</a>
           </div>
         </div>
         <div class="hidden md:col-span-2 md:block">
@@ -556,7 +559,7 @@ const OPCIONES = {
   game: {
     etiqueta: 'Plazas limitadas',
     titulo: 'The Game · Experiencia de bandas',
-    texto: 'Especial Navidad: 3 ensayos + show el 4 de febrero por 75 €. Edición completa (marzo a mayo 2027): 12 ensayos, grabación, contenido y concierto; 270 €, 2 pagos de 150 € o 105 €/mes, solo cuando confirmemos tu plaza.',
+    texto: 'Especial Navidad: 3 ensayos desde el 18 de enero + show el 4 de febrero por 75 € (antes 105 €). Edición completa (marzo a mayo 2027): 12 ensayos, grabación, contenido y concierto; 270 €, 2 pagos de 150 € o 105 €/mes, solo cuando confirmemos tu plaza.',
     wa: 'Hola! Me interesa The Game (Especial Navidad o la edición de marzo a mayo). Tengo algunas dudas antes de preinscribirme:'
   },
   clases: {
