@@ -44,7 +44,7 @@
 <!-- ============ NAVEGACIÓN ============ -->
 <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
   <a href="#navidad" class="block bg-crema px-4 py-2 text-center font-display text-xs uppercase tracking-wide text-bosque-900 hover:bg-mostaza sm:text-sm">
-    The Game <span class="text-naranja">Especial Navidad</span> <span class="hidden sm:inline">· Preinscríbete y sube al escenario el 4 de febrero</span> <span aria-hidden="true">→</span>
+    The Game <span class="text-naranja">Especial Navidad</span> <span class="hidden sm:inline">· 3 ensayos + show el 4 de febrero por 75 €</span> <span aria-hidden="true">→</span>
   </a>
   <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a href="#inicio" class="flex shrink-0 items-center" aria-label="Golpe Creator, inicio">
@@ -134,13 +134,17 @@
       <div class="relative grid items-center gap-8 md:grid-cols-5">
         <div class="md:col-span-3">
           <p class="font-display text-3xl uppercase leading-tight sm:text-5xl">The Game <span class="text-naranja">Especial Navidad</span></p>
-          <p class="mt-4 max-w-xl text-lg text-crema/90">Regálate (o regala) una banda. Preinscríbete ahora y prepárate para subir al escenario en nuestro show en vivo.</p>
-          <div class="mt-6 flex flex-wrap items-center gap-3">
+          <p class="mt-4 max-w-xl text-lg text-crema/90">Una versión corta de The Game para probar la experiencia: <strong class="text-crema">3 ensayos</strong> con tu nueva banda y a subir al escenario en nuestro show en vivo. Regálatela o regálasela a alguien.</p>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <div class="rounded-2xl bg-crema px-5 py-3 text-bosque-900">
+              <p class="text-xs font-semibold uppercase tracking-wide text-rojo">Descuento especial de Navidad</p>
+              <p class="whitespace-nowrap font-display text-4xl">75 €</p>
+            </div>
             <span class="cinta inline-flex items-center gap-2 bg-mostaza px-4 py-2 font-display text-lg uppercase text-bosque-900"><i data-lucide="calendar-heart" class="h-5 w-5"></i>Show · 4 de febrero</span>
           </div>
           <div class="mt-7 flex flex-col gap-3 sm:flex-row">
             <a href="#preinscripcion" data-elige="game" class="flex items-center justify-center gap-2 rounded-xl bg-naranja px-6 py-4 font-display text-lg uppercase text-crema hover:bg-rojo">Preinscribirme <i data-lucide="arrow-right" class="h-5 w-5"></i></a>
-            <a data-wa="Hola! Quiero info de The Game Especial Navidad y el show del 4 de febrero 🎄" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl border-2 border-crema/60 px-6 py-4 font-display text-lg uppercase hover:border-mostaza hover:text-mostaza"><i data-lucide="message-circle" class="h-5 w-5"></i>Más info</a>
+            <a data-wa="Hola! Quiero info de The Game Especial Navidad (3 ensayos + show del 4 de febrero, 75 €) 🎄" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl border-2 border-crema/60 px-6 py-4 font-display text-lg uppercase hover:border-mostaza hover:text-mostaza"><i data-lucide="message-circle" class="h-5 w-5"></i>Más info</a>
           </div>
         </div>
         <div class="hidden md:col-span-2 md:block">
@@ -153,6 +157,7 @@
       <p class="font-display text-sm font-bold uppercase tracking-[0.3em] text-mostaza">Programa estrella</p>
       <h2 class="mt-3 font-mano text-6xl leading-none text-crema sm:text-8xl">The Game!</h2>
       <p class="mt-3 font-display text-2xl font-bold uppercase text-mostaza sm:text-3xl">Una experiencia de bandas de 3 meses</p>
+      <p class="cinta-r mt-4 inline-block bg-crema px-3 py-1 font-display text-sm uppercase text-bosque-900">Próxima edición: marzo, abril y mayo 2027</p>
       <p class="mt-6 text-lg text-crema/90">Formamos bandas con músicos de <strong>experiencia, gustos y horarios compatibles</strong>. Juntos preparáis un repertorio, lo grabamos y lo presentáis en vivo. <span class="font-mano text-mostaza">No stress:</span> nosotros nos encargamos de que todo salga bien.</p>
     </div>
 
@@ -172,6 +177,7 @@
       <!-- inversión -->
       <div class="aparece flex flex-col rounded-3xl bg-crema p-7 text-bosque-900 sombra-dura sm:p-10 lg:col-span-2">
         <h3 class="font-display text-2xl font-bold uppercase">Inversión</h3>
+        <p class="mt-1 text-sm text-bosque-600">Edición de marzo a mayo 2027</p>
         <div class="mt-6 space-y-4">
           <div class="rounded-2xl border-2 border-bosque-900 p-5">
             <p class="text-sm font-semibold uppercase tracking-wide text-bosque-600">Experiencia completa · pago único</p>
@@ -530,8 +536,8 @@ const OPCIONES = {
   game: {
     etiqueta: 'Plazas limitadas',
     titulo: 'The Game · Experiencia de bandas',
-    texto: '3 meses, 12 ensayos, grabación, contenido y un concierto en vivo con otras bandas. Inversión: 270 € la experiencia completa, 2 pagos de 150 € o 105 €/mes, solo cuando confirmemos tu plaza.',
-    wa: 'Hola! Me interesa The Game (experiencia de bandas de 3 meses). Tengo algunas dudas antes de preinscribirme:'
+    texto: 'Especial Navidad: 3 ensayos + show el 4 de febrero por 75 €. Edición completa (marzo a mayo 2027): 12 ensayos, grabación, contenido y concierto; 270 €, 2 pagos de 150 € o 105 €/mes, solo cuando confirmemos tu plaza.',
+    wa: 'Hola! Me interesa The Game (Especial Navidad o la edición de marzo a mayo). Tengo algunas dudas antes de preinscribirme:'
   },
   clases: {
     etiqueta: 'Formación musical',
