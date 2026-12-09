@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/estrella.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Press+Start+2P&family=Inter:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -29,6 +29,7 @@ tailwind.config = {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['"Cheese Pizza"', 'Fredoka', 'sans-serif'],
         mano: ['"Raw Notice"', '"Permanent Marker"', 'cursive'],
+        pixel: ['"Press Start 2P"', 'monospace'],
       },
     },
   },
@@ -45,6 +46,17 @@ tailwind.config = {
     content:""; position:absolute; inset:0; pointer-events:none; opacity:.18; mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+  .pixel { image-rendering: pixelated; }
+  .hud { display:flex; flex-direction:column; align-items:center; gap:.35rem; background:#efe8d6; color:#10291d; padding:1rem .75rem; text-align:center; box-shadow: 0 0 0 4px #10291d, 6px 6px 0 4px #10291d; }
+  .hud-l { font-family:"Press Start 2P",monospace; font-size:9px; text-transform:uppercase; color:#d3302a; }
+  .hud-v { font-family:"Press Start 2P",monospace; font-size:18px; white-space:nowrap; }
+  .hud-s { font-size:13px; font-weight:600; }
+  .btn-play { background:#ff002b; color:#fff; padding:1.1rem 2.75rem; box-shadow: inset -6px -6px 0 #b8001f, inset 6px 6px 0 #ff5a73, 0 0 0 5px #10291d, 0 10px 0 5px #10291d; transition: transform .1s; }
+  .btn-play:hover { transform: translateY(-3px); }
+  .btn-play:active { transform: translateY(4px); box-shadow: inset -6px -6px 0 #b8001f, inset 6px 6px 0 #ff5a73, 0 0 0 5px #10291d, 0 4px 0 5px #10291d; }
+  .blink { animation: blink 1s steps(2,start) infinite; font-size:.7em; }
+  @keyframes blink { to { visibility:hidden; } }
+  @media (prefers-reduced-motion: reduce) { .blink { animation:none; } }
   .cinta { transform: rotate(-2deg); box-shadow: 0 6px 0 rgba(0,0,0,.25); }
   .cinta-r { transform: rotate(1.5deg); box-shadow: 0 6px 0 rgba(0,0,0,.25); }
   .estrella { clip-path: polygon(50% 0,61% 33%,96% 20%,70% 48%,100% 72%,63% 66%,52% 100%,40% 67%,4% 82%,30% 52%,0 22%,37% 34%); }
@@ -148,31 +160,30 @@ tailwind.config = {
   <div class="estrella absolute -right-16 -top-16 h-56 w-56 bg-bosque/80"></div>
   <div class="estrella absolute -bottom-20 -left-10 h-48 w-48 bg-bosque/70"></div>
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
-    <!-- Campaña de Navidad -->
-    <div id="navidad" class="aparece relative mb-16 scroll-mt-28 overflow-hidden rounded-3xl bg-bosque p-7 sombra-dura sm:p-10">
-      <img src="assets/estrella.png" alt="" class="absolute -right-6 -top-8 hidden w-36 rotate-12 md:block" aria-hidden="true">
-      <div class="relative grid items-center gap-8 md:grid-cols-5">
-        <div class="md:col-span-3">
-          <p class="font-display text-3xl uppercase leading-tight sm:text-5xl">The Game <span class="text-naranja">Especial Navidad</span></p>
-          <p class="mt-4 max-w-xl text-lg text-crema/90">Una versión corta de The Game para probar la experiencia: <strong class="text-crema">3 ensayos</strong> con tu nueva banda y a subir al escenario en nuestro show en vivo. Regálatela o regálasela a alguien.</p>
-          <div class="mt-6 flex flex-wrap items-center gap-4">
-            <div class="rounded-2xl bg-crema px-5 py-3 text-bosque-900">
-              <p class="text-xs font-semibold uppercase tracking-wide text-rojo">Descuento especial de Navidad</p>
-              <p class="whitespace-nowrap font-display text-4xl"><span class="mr-2 align-middle text-2xl text-bosque-900/50 line-through decoration-rojo decoration-2">105 €</span>75 €</p>
-            </div>
-            <div class="flex flex-col gap-2">
-              <span class="cinta inline-flex items-center gap-2 bg-mostaza px-4 py-2 font-display text-lg uppercase text-bosque-900"><i data-lucide="calendar-days" class="h-5 w-5"></i>Ensayos desde el 18 de enero</span>
-              <span class="cinta-r inline-flex items-center gap-2 bg-crema px-4 py-2 font-display text-lg uppercase text-bosque-900"><i data-lucide="calendar-heart" class="h-5 w-5"></i>Show · 4 de febrero</span>
-            </div>
-          </div>
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a href="#preinscripcion" data-elige="game" class="flex items-center justify-center gap-2 rounded-xl bg-naranja px-6 py-4 font-display text-lg uppercase text-crema hover:bg-rojo">Preinscribirme <i data-lucide="arrow-right" class="h-5 w-5"></i></a>
-            <a data-wa="Hola! Quiero info de The Game Especial Navidad (3 ensayos desde el 18 de enero + show del 4 de febrero, 75 €) 🎄" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl border-2 border-crema/60 px-6 py-4 font-display text-lg uppercase hover:border-mostaza hover:text-mostaza"><i data-lucide="message-circle" class="h-5 w-5"></i>Más info</a>
-          </div>
-        </div>
-        <div class="hidden md:col-span-2 md:block">
-          <img src="assets/corredor.png" alt="" class="mx-auto w-full max-w-xs" aria-hidden="true">
-        </div>
+    <!-- Campaña de Navidad (estética pixel art) -->
+    <div id="navidad" class="aparece relative mx-auto mb-16 max-w-3xl scroll-mt-28 overflow-hidden rounded-3xl border-4 border-bosque-900 sombra-dura">
+      <img src="assets/navidad-top.png" alt="Especial Navidad" class="pixel block w-full" width="1080" height="262">
+      <div class="bg-[#d33c2d] px-6 pb-8 pt-2 text-center">
+        <p class="font-pixel text-xs uppercase text-[#ffc627] sm:text-sm">Golpe Creator presenta</p>
+        <h3 class="font-pixel mt-4 text-4xl leading-tight text-crema [text-shadow:4px_4px_0_#10291d] sm:text-6xl">THE GAME</h3>
+        <p class="font-pixel mt-4 text-[10px] uppercase leading-relaxed text-crema sm:text-xs">Especial Navidad · 3 ensayos + show en vivo</p>
+      </div>
+      <img src="assets/navidad-borde2.png" alt="" class="pixel block h-6 w-full sm:h-8" aria-hidden="true">
+      <div class="bg-[#ff4800] px-5 pb-6 pt-2">
+        <ul class="grid gap-3 sm:grid-cols-3">
+          <li class="hud"><span class="hud-l">Nivel 1</span><span class="hud-v">Ensayos</span><span class="hud-s">desde el 18 de enero</span></li>
+          <li class="hud"><span class="hud-l">Jefe final</span><span class="hud-v">Show</span><span class="hud-s">4 de febrero 2027</span></li>
+          <li class="hud"><span class="hud-l">Descuento Navidad</span><span class="hud-v"><s class="mr-1 text-[0.7em] text-bosque-900/50 decoration-rojo decoration-2">105 €</s>75 €</span><span class="hud-s">pago al confirmar plaza</span></li>
+        </ul>
+      </div>
+      <img src="assets/navidad-borde.png" alt="" class="pixel block w-full" aria-hidden="true">
+      <div class="bg-[#ffc627] px-6 pt-2 text-center text-bosque-900">
+        <p class="font-pixel text-xl text-[#175550] sm:text-3xl">¿ESTÁS LISTO?</p>
+        <a href="https://forms.gle/AHZk53DRbCRc2xxZ9" target="_blank" rel="noopener" class="btn-play font-pixel mt-6 inline-flex items-center justify-center gap-4 text-xl sm:text-2xl" aria-label="Play: abrir el formulario de preinscripción">
+          <span class="blink" aria-hidden="true">▶</span> PLAY <span class="blink" aria-hidden="true">◀</span>
+        </a>
+        <p class="mt-4 text-sm">Pulsa PLAY para preinscribirte. ¿Dudas? <a data-wa="Hola! Quiero info de The Game Especial Navidad (3 ensayos desde el 18 de enero + show del 4 de febrero, 75 €) 🎄" href="#" target="_blank" rel="noopener" class="font-semibold underline decoration-2 underline-offset-2">Escríbenos por WhatsApp</a></p>
+        <img src="assets/navidad-escena.png" alt="Escena navideña en pixel art: árboles, Papá Noel, un reno, regalos y un trineo" class="pixel mt-4 block w-full" width="1080" height="455">
       </div>
     </div>
 
