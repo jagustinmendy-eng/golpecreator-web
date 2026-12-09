@@ -249,10 +249,19 @@ tailwind.config = {
         <div class="flex flex-wrap items-center gap-3">
           <i data-lucide="drum" class="h-8 w-8 text-mostaza"></i>
           <i data-lucide="guitar" class="h-8 w-8 text-mostaza"></i>
+          <i data-lucide="piano" class="h-8 w-8 text-mostaza"></i>
           <i data-lucide="mic" class="h-8 w-8 text-mostaza"></i>
         </div>
         <h3 class="mt-4 font-display text-2xl font-bold uppercase">Clases particulares</h3>
-        <p class="mt-1 text-sm text-crema/75">Batería, guitarra, bajo, voz… adaptadas a tu nivel y a la música que te mueve.</p>
+        <p class="mt-1 text-sm text-crema/75">Adaptadas a tu nivel y a la música que te mueve.</p>
+        <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+          <li class="rounded-full border border-crema/30 px-3 py-1">Batería</li>
+          <li class="rounded-full border border-crema/30 px-3 py-1">Guitarra</li>
+          <li class="rounded-full border border-crema/30 px-3 py-1">Bajo</li>
+          <li class="rounded-full border border-crema/30 px-3 py-1">Teclado</li>
+          <li class="rounded-full border border-crema/30 px-3 py-1">Saxofón</li>
+          <li class="rounded-full border border-crema/30 px-3 py-1">Voz</li>
+        </ul>
         <ul class="mt-6 grid gap-4 sm:grid-cols-3">
           <li class="rounded-2xl border-2 border-mostaza p-5">
             <p class="text-xs font-semibold uppercase tracking-wide text-mostaza">1 h a la semana</p>
@@ -271,8 +280,11 @@ tailwind.config = {
           </li>
         </ul>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-          <a href="#preinscripcion" data-elige="clases" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-mostaza px-5 py-3 font-display font-bold uppercase text-bosque-900 hover:bg-crema">Preinscribirme <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-          <a data-wa="Hola! Me interesan las clases particulares. ¿Qué horarios tenéis disponibles?" href="#" target="_blank" rel="noopener" class="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-crema/60 px-5 py-3 font-display font-bold uppercase hover:border-mostaza hover:text-mostaza"><i data-lucide="message-circle" class="h-4 w-4"></i>Consultar horarios</a>
+          <label class="sr-only" for="instrumento">Instrumento</label>
+          <select id="instrumento" class="flex-1 rounded-xl border-2 border-crema/40 bg-bosque px-4 py-3 text-base text-crema focus:border-mostaza focus:outline-none">
+            <option>Batería</option><option>Guitarra</option><option>Bajo</option><option>Teclado</option><option>Saxofón</option><option>Voz</option>
+          </select>
+          <a id="btn-wa-clases" href="#" target="_blank" rel="noopener" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-mostaza px-5 py-3 font-display font-bold uppercase text-bosque-900 hover:bg-crema"><i data-lucide="message-circle" class="h-4 w-4"></i>Escríbenos por WhatsApp</a>
         </div>
       </article>
 
@@ -310,9 +322,8 @@ tailwind.config = {
     </div>
 
     <!-- selector -->
-    <div class="aparece mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4" role="tablist" aria-label="Elige tu opción">
+    <div class="aparece mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3" role="tablist" aria-label="Elige tu opción">
       <button role="tab" data-opcion="game" class="opcion flex flex-col items-start gap-2 rounded-2xl border-2 border-crema/25 p-4 text-left transition hover:border-mostaza"><i data-lucide="flame" class="h-6 w-6"></i><span class="font-display font-bold uppercase leading-tight">The Game</span><span class="text-xs opacity-80">Experiencia de bandas · 3 meses</span></button>
-      <button role="tab" data-opcion="clases" class="opcion flex flex-col items-start gap-2 rounded-2xl border-2 border-crema/25 p-4 text-left transition hover:border-mostaza"><i data-lucide="graduation-cap" class="h-6 w-6"></i><span class="font-display font-bold uppercase leading-tight">Clases</span><span class="text-xs opacity-80">Clases particulares</span></button>
       <button role="tab" data-opcion="produccion" class="opcion flex flex-col items-start gap-2 rounded-2xl border-2 border-crema/25 p-4 text-left transition hover:border-mostaza"><i data-lucide="sliders-vertical" class="h-6 w-6"></i><span class="font-display font-bold uppercase leading-tight">Producción</span><span class="text-xs opacity-80">Cursos de producción musical</span></button>
       <button role="tab" data-opcion="consulta" class="opcion flex flex-col items-start gap-2 rounded-2xl border-2 border-crema/25 p-4 text-left transition hover:border-mostaza"><i data-lucide="key-round" class="h-6 w-6"></i><span class="font-display font-bold uppercase leading-tight">Consulta</span><span class="text-xs opacity-80">Sala, baterías o grabación</span></button>
     </div>
@@ -410,7 +421,7 @@ tailwind.config = {
       <article class="aparece flex flex-col rounded-3xl bg-bosque p-7 text-crema sombra-dura">
         <div class="flex items-center justify-between"><i data-lucide="headphones" class="h-8 w-8 text-mostaza"></i><span class="rounded-full border border-crema/30 px-3 py-1 text-xs font-bold uppercase">1 persona</span></div>
         <h3 class="mt-5 font-display text-2xl font-bold uppercase">Estudio individual</h3>
-        <p class="text-sm text-crema/70">Batería, guitarra, bajo, voz o producción</p>
+        <p class="text-sm text-crema/70">Batería, guitarra, bajo, teclado, saxofón, voz o producción</p>
         <ul class="mt-6 flex-1 divide-y divide-crema/15 text-sm">
           <li class="flex items-baseline justify-between gap-3 py-3"><span>Hora suelta<br><span class="text-crema/60">L–V 10:00–17:00</span></span><strong class="whitespace-nowrap font-display text-2xl">6,50 €<span class="text-sm font-medium">/h</span></strong></li>
           <li class="flex items-baseline justify-between gap-3 py-3"><span>Pack mensual 8 h<br><span class="text-crema/60">L–V 10:00–17:00 · 6 €/h</span></span><strong class="whitespace-nowrap font-display text-2xl">48 €</strong></li>
@@ -565,12 +576,6 @@ const OPCIONES = {
     texto: 'Especial Navidad: 3 ensayos desde el 18 de enero + show el 4 de febrero por 75 € (antes 105 €). Edición completa (marzo a mayo 2027): 12 ensayos, grabación, contenido y concierto; 270 €, 2 pagos de 150 € o 105 €/mes, solo cuando confirmemos tu plaza.',
     wa: 'Hola! Me interesa The Game (Especial Navidad o la edición de marzo a mayo). Tengo algunas dudas antes de preinscribirme:'
   },
-  clases: {
-    etiqueta: 'Formación musical',
-    titulo: 'Clases particulares',
-    texto: 'Batería, guitarra, bajo, voz… 1 h a la semana por 120 €/mes, 30 min a la semana por 75 €/mes o 2 clases al mes por 70 €. Cuéntanos tu nivel y tus horarios.',
-    wa: 'Hola! Me interesan las clases de música en Golpe Creator. ¿Qué horarios y opciones tenéis?'
-  },
   produccion: {
     etiqueta: 'Cursos',
     titulo: 'Producción musical',
@@ -596,6 +601,12 @@ function elegir(key) {
 opBtns.forEach(b => b.addEventListener('click', () => elegir(b.dataset.opcion)));
 document.querySelectorAll('[data-elige]').forEach(a => a.addEventListener('click', () => elegir(a.dataset.elige)));
 elegir('game');
+
+// Clases: WhatsApp directo según instrumento
+const selInst = document.getElementById('instrumento');
+const btnWaClases = document.getElementById('btn-wa-clases');
+const actWaClases = () => { btnWaClases.href = wa(`Hola! Me interesan las clases de ${selInst.value.toLowerCase()}. ¿Qué horarios tenéis disponibles?`); };
+selInst.addEventListener('change', actWaClases); actWaClases();
 
 // Formulario embebido (se carga solo al pedirlo)
 const panel = document.getElementById('form-embebido');
