@@ -28,7 +28,8 @@ T = [
 ('Abrir menú', 'Open menu'),
 ('Hola Golpe Creator! Tengo una consulta 🙂', 'Hi Golpe Creator! I have a question 🙂'),
 # ---------- hero ----------
-('Rambla del Poblenou · Barcelona', 'Rambla del Poblenou · Barcelona'),
+('Pedir ubicación por WhatsApp', 'Ask for the location on WhatsApp'),
+("Hola! ¿Me pasáis la ubicación de la sala para ir a ensayar/grabar?", "Hi! Could you send me the location of the room so I can come and rehearse/record?"),
 ('¿Te gustaría ser parte de <span', 'Would you like to be part of <span'),
 ('>una banda</span><br class="hidden sm:block"> y tocar en un <span', '>a band</span><br class="hidden sm:block"> and play a <span'),
 ('>show en vivo?</span>', '>live show?</span>'),
@@ -258,6 +259,7 @@ G = {  # frases completas
  'Reserva por WhatsApp.': 'Book on WhatsApp.', 'Contacto por email.': 'Contact by email.',
 }
 R = [  # trozos que se repiten dentro de los campos
+ ('ubicación exacta por WhatsApp', 'exact location on WhatsApp'), ('Te pasamos la ruta por WhatsApp', 'We’ll send you directions on WhatsApp'),
  ('tel. y email no publicados', 'phone and email not published'),
  ('tel. no publicado', 'phone not published'), ('email no publicado', 'email not published'),
  ('No publicado (contactar por sus redes)', 'Not published (contact via social media)'),
@@ -297,7 +299,7 @@ VIBRA = {  # traducciones a medida de textos largos (vibra, cond, consejo, preci
  'Teatro histórico del barrio con varias salas': 'Historic neighbourhood theatre with several rooms',
  'Alquiler directo. Incluye jefe técnico; sonido y luces del Gran Teatre: 875 €. Reserva del Gran Teatre: 500 € + IVA.': 'Direct hire. Includes a technical manager; Gran Teatre sound and lights: €875. Gran Teatre deposit: €500 + VAT.',
  'Gran Teatre 2.000 € · Petit Club 400 €/4 h · Swing 200 €/4 h · sin IVA': 'Gran Teatre €2,000 · Petit Club €400/4 h · Swing €200/4 h · excl. VAT',
- 'A dos pasos de Golpe Creator: el Petit Club es ideal para un show propio de 100–200 personas.': 'A stone’s throw from Golpe Creator: the Petit Club is ideal for your own show for 100–200 people.',
+ 'En pleno Poblenou: el Petit Club es ideal para un show propio de 100–200 personas.': 'Right in Poblenou: the Petit Club is ideal for your own show for 100–200 people.',
  'Cinco salas, la referencia de la ciudad': 'Five rooms, the city’s benchmark venue',
  'Programación y promotores; alquiler para eventos a través de su área profesional.': 'Programming and promoters; event hire through their professional area.',
  'Meta a largo plazo. Para empezar, fíjate en el Bar Ceferino del mismo edificio.': 'A long-term goal. To start with, look at Bar Ceferino in the same building.',
