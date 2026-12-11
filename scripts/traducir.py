@@ -1,10 +1,10 @@
-# Genera la versión en inglés (web/en/index.html) a partir de la web ya compilada (web/index.html).
-# Uso: python3 traducir.py   (después de build.sh)
+# Genera la versión en inglés (_site/en/index.html) a partir de la web ya compilada (_site/index.html).
+# No hace falta ejecutarlo a mano: lo llama scripts/build.py (npm run build).
 # Si cambias un texto en español, añade o ajusta su par aquí; al final el script avisa de
 # las frases en español que hayan quedado sin traducir.
 import json, re, os, sys
 
-WEB = '/mnt/project-files/web'
+WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '_site')
 s = open(f'{WEB}/index.html').read()
 
 T = [

@@ -80,7 +80,8 @@ for t in V:
     if t[1] in MAPSQ: d['mapsq']=MAPSQ[t[1]]
     items.append(d)
 js='const GUIA = [\n'+',\n'.join('  '+json.dumps(d,ensure_ascii=False) for d in items)+'\n];'
-p='/mnt/project-files/web/src/index.html'
+import os
+p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','index.html')
 s=open(p).read()
 a=s.index('const GUIA = ['); b=s.index('];\nconst ICONO')+2
 s=s[:a]+js+s[b:]

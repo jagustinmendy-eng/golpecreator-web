@@ -1,0 +1,13 @@
+{
+  "name": "golpecreator-web",
+  "private": true,
+  "description": "Web de Golpe Creator (golpecreator.es)",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "preview": "python3 scripts/build.py && python3 -m http.server 8000 --directory _site",
+    "guia": "python3 scripts/guia-datos.py"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

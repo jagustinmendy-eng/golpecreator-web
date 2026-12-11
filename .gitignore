@@ -1,0 +1,5 @@
+# Se genera con "npm run build"; no se sube al repo
+_site/
+node_modules/
+__pycache__/
+.DS_Store
