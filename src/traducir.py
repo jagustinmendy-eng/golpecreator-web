@@ -427,6 +427,8 @@ s = s.replace("'Fuera de Barcelona ciudad']", "'Outside Barcelona city']")
 s = s.replace(".replace(/^Grabación de ensayo en /, '')", ".replace(/^Rehearsal recording at /, '')")
 
 # ---------- rutas, idioma y hreflang ----------
+s = s.replace('<link rel="canonical" href="https://golpecreator.es/">', '<link rel="canonical" href="https://golpecreator.es/en/">')
+s = s.replace('<meta property="og:url" content="https://golpecreator.es/">', '<meta property="og:url" content="https://golpecreator.es/en/">')
 s = s.replace("url('assets/", "url('../assets/").replace('"assets/', '"../assets/').replace("'assets/", "'../assets/")
 s = re.sub(r'<a href="en/" hreflang="en" lang="en" (class="[^"]*") aria-label="English version">EN</a>',
            r'<a href="../" hreflang="es" lang="es" \1 aria-label="Versión en español">ES</a>', s)
