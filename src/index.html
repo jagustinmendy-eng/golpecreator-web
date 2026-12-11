@@ -67,6 +67,7 @@ tailwind.config = {
   .aparece { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
   .aparece.visible { opacity:1; transform:none; }
   @media (prefers-reduced-motion: reduce) { .aparece { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+  .no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}
   .sombra-dura { box-shadow: 6px 6px 0 #10291d; }
   .sombra-dura-mostaza { box-shadow: 6px 6px 0 #e3a62b; }
 </style>
@@ -91,11 +92,24 @@ tailwind.config = {
       <li><a class="nav-link hover:text-mostaza" href="#guia">Guía BCN</a></li>
     </ul>
     <div class="flex items-center gap-2">
+      <a href="en/" hreflang="en" lang="en" class="idioma flex h-10 items-center justify-center rounded-full border border-crema/30 px-3 font-display text-sm font-bold hover:border-mostaza hover:text-mostaza" aria-label="English version">EN</a>
       <a href="https://instagram.com/golpecreator" target="_blank" rel="noopener" class="hidden h-10 w-10 items-center justify-center rounded-full border border-crema/30 hover:border-mostaza hover:text-mostaza sm:flex" aria-label="Instagram @golpecreator"><i data-lucide="instagram" class="h-5 w-5"></i></a>
       <a data-wa="Hola Golpe Creator! Tengo una consulta 🙂" href="#" target="_blank" rel="noopener" class="flex items-center gap-2 rounded-full bg-mostaza px-4 py-2 font-display text-sm font-bold text-bosque-900 hover:bg-crema"><i data-lucide="message-circle" class="h-4 w-4"></i><span class="hidden sm:inline">WhatsApp</span></a>
       <button id="btn-menu" class="flex h-10 w-10 items-center justify-center rounded-full border border-crema/30 lg:hidden" aria-label="Abrir menú" aria-expanded="false"><i data-lucide="menu" class="h-5 w-5"></i></button>
     </div>
   </nav>
+  <!-- menú de secciones siempre visible en móvil -->
+  <div class="border-t border-crema/10 bg-bosque-900/95 backdrop-blur lg:hidden">
+    <ul class="no-scrollbar flex gap-2 overflow-x-auto px-4 py-2 font-display text-xs font-bold uppercase tracking-wide whitespace-nowrap">
+      <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#the-game">The Game</a></li>
+      <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#cursos">Clases y Cursos</a></li>
+      <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#preinscripcion">Preinscripción</a></li>
+      <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#tarifas">Tarifas</a></li>
+      <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#baterias">Baterías</a></li>
+      <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#guia">Guía BCN</a></li>
+      <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
   <div id="menu-movil" class="hidden border-t border-crema/10 bg-bosque-900/95 backdrop-blur lg:hidden">
     <ul class="flex flex-col px-6 py-4 font-display text-lg uppercase">
       <li><a class="block py-3" href="#the-game">The Game</a></li>
@@ -113,7 +127,7 @@ tailwind.config = {
 
 <main>
 <!-- ============ HERO ============ -->
-<section id="inicio" class="grano relative overflow-hidden bg-bosque pt-32 lg:pt-36">
+<section id="inicio" class="grano relative overflow-hidden bg-bosque pt-48 lg:pt-36">
   <!-- vídeo de fondo en móvil -->
   <video class="absolute inset-0 h-full w-full object-cover opacity-25 lg:hidden" src="assets/sala-crudo.mp4" poster="assets/sala-crudo-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
   <div class="absolute inset-0 bg-gradient-to-b from-bosque/60 via-bosque/70 to-bosque lg:hidden"></div>
@@ -156,12 +170,12 @@ tailwind.config = {
 </section>
 
 <!-- ============ THE GAME ============ -->
-<section id="the-game" class="grano relative scroll-mt-28 overflow-hidden bg-rojo py-20 sm:py-28">
+<section id="the-game" class="grano relative scroll-mt-44 lg:scroll-mt-28 overflow-hidden bg-rojo py-24 sm:py-36">
   <div class="estrella absolute -right-16 -top-16 h-56 w-56 bg-bosque/80"></div>
   <div class="estrella absolute -bottom-20 -left-10 h-48 w-48 bg-bosque/70"></div>
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <!-- Campaña de Navidad (estética pixel art) -->
-    <div id="navidad" class="aparece relative mx-auto mb-16 max-w-3xl scroll-mt-28 overflow-hidden rounded-3xl border-4 border-bosque-900 sombra-dura">
+    <div id="navidad" class="aparece relative mx-auto mb-16 max-w-3xl scroll-mt-44 lg:scroll-mt-28 overflow-hidden rounded-3xl border-4 border-bosque-900 sombra-dura">
       <img src="assets/navidad-top.png" alt="Especial Navidad" class="pixel block w-full" width="1080" height="262">
       <div class="bg-[#d33c2d] px-6 pb-8 pt-2 text-center">
         <p class="font-pixel text-xs uppercase text-[#ffc627] sm:text-sm">Golpe Creator presenta</p>
@@ -187,7 +201,7 @@ tailwind.config = {
       </div>
     </div>
 
-    <div class="aparece max-w-3xl">
+    <div class="aparece mx-auto max-w-3xl text-center">
       <p class="font-display text-sm font-bold uppercase tracking-[0.3em] text-mostaza">Programa estrella</p>
       <h2 class="mt-3 font-mano text-6xl leading-none text-crema sm:text-8xl">The Game!</h2>
       <p class="mt-3 font-display text-2xl font-bold uppercase text-mostaza sm:text-3xl">Una experiencia de bandas de 3 meses</p>
@@ -214,7 +228,7 @@ tailwind.config = {
         <p class="mt-1 text-sm text-bosque-600">Edición de marzo a mayo 2027</p>
         <div class="mt-6 space-y-4">
           <div class="rounded-2xl border-2 border-bosque-900 p-5">
-            <p class="text-sm font-semibold uppercase tracking-wide text-bosque-600">Experiencia completa · pago único</p>
+            <p class="text-sm font-semibold uppercase tracking-wide text-bosque-600">Experiencia completa · pago único en efectivo</p>
             <p class="whitespace-nowrap font-display text-5xl font-bold">270 €</p>
           </div>
           <div class="grid grid-cols-2 gap-3">
@@ -229,14 +243,15 @@ tailwind.config = {
           </div>
         </div>
         <p class="mt-6 rounded-xl bg-mostaza/30 p-4 text-sm leading-relaxed">
-          <strong>La preinscripción es gratuita</strong> y no garantiza plaza ni implica pago inmediato. Estamos formando los grupos: <strong>solo pagas cuando confirmamos tu incorporación.</strong>
+          <strong>La preinscripción es gratuita.</strong> Solo te pediremos una <strong>seña cuando confirmemos tu banda</strong>, para coordinar los horarios. <span class="opacity-80">(Esa seña se descuenta de la forma de pago que elijas.)</span>
         </p>
+        <a data-wa="Hola! Soy estudiante y me gustaría saber el descuento para The Game." href="#" target="_blank" rel="noopener" class="mt-3 flex items-center justify-center gap-2 rounded-xl bg-mostaza px-4 py-3 font-display text-sm font-bold uppercase text-bosque-900 hover:bg-bosque hover:text-crema"><i data-lucide="graduation-cap" class="h-4 w-4"></i>Consulta el descuento para estudiantes</a>
         <a href="#preinscripcion" data-elige="game" class="mt-6 flex items-center justify-center gap-2 rounded-xl bg-rojo px-6 py-4 font-display text-lg font-bold uppercase text-crema hover:bg-bosque">Preinscribirme a The Game <i data-lucide="arrow-right" class="h-5 w-5"></i></a>
       </div>
     </div>
 
     <!-- cómo funciona -->
-    <ol class="aparece mt-14 grid gap-6 md:grid-cols-4">
+    <ol class="aparece mt-14 grid gap-6 text-center md:grid-cols-4">
       <li class="rounded-2xl bg-bosque-900/30 p-6"><span class="font-mano text-4xl text-mostaza">1</span><p class="mt-2 font-display font-bold uppercase">Te preinscribes</p><p class="mt-1 text-sm text-crema/80">Gratis, en 3 minutos.</p></li>
       <li class="rounded-2xl bg-bosque-900/30 p-6"><span class="font-mano text-4xl text-mostaza">2</span><p class="mt-2 font-display font-bold uppercase">Armamos la banda</p><p class="mt-1 text-sm text-crema/80">Según nivel, gustos y horarios.</p></li>
       <li class="rounded-2xl bg-bosque-900/30 p-6"><span class="font-mano text-4xl text-mostaza">3</span><p class="mt-2 font-display font-bold uppercase">Ensayáis y grabáis</p><p class="mt-1 text-sm text-crema/80">12 semanas de proceso creativo.</p></li>
@@ -246,7 +261,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ CLASES Y CURSOS ============ -->
-<section id="cursos" class="grano relative scroll-mt-28 bg-mostaza py-20 text-bosque-900 sm:py-28">
+<section id="cursos" class="grano relative scroll-mt-44 lg:scroll-mt-28 bg-mostaza py-24 text-bosque-900 sm:py-36">
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <div class="aparece max-w-2xl">
       <p class="font-display text-sm font-bold uppercase tracking-[0.3em] text-rojo">Aprende con nosotros</p>
@@ -324,7 +339,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ PREINSCRIPCIÓN ============ -->
-<section id="preinscripcion" class="grano relative scroll-mt-28 bg-bosque py-20 sm:py-28">
+<section id="preinscripcion" class="grano relative scroll-mt-44 lg:scroll-mt-28 bg-bosque py-24 sm:py-36">
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <div class="aparece max-w-2xl">
       <p class="font-display text-sm font-bold uppercase tracking-[0.3em] text-mostaza">¿Te sumas?</p>
@@ -389,7 +404,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ TARIFAS ============ -->
-<section id="tarifas" class="grano relative scroll-mt-28 bg-crema py-20 text-bosque-900 sm:py-28">
+<section id="tarifas" class="grano relative scroll-mt-44 lg:scroll-mt-28 bg-crema py-24 text-bosque-900 sm:py-36">
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <div class="aparece flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div class="max-w-2xl">
@@ -478,7 +493,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ ALQUILER DE BATERÍAS ============ -->
-<section id="baterias" class="grano relative scroll-mt-28 overflow-hidden bg-bosque py-20 sm:py-28">
+<section id="baterias" class="grano relative scroll-mt-44 lg:scroll-mt-28 overflow-hidden bg-bosque py-24 sm:py-36">
   <div class="estrella absolute -right-10 top-10 h-36 w-36 bg-rojo/90"></div>
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <div class="aparece max-w-2xl">
@@ -516,7 +531,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ GUÍA BCN ============ -->
-<section id="guia" class="grano relative scroll-mt-28 bg-bosque-800 py-20 sm:py-28">
+<section id="guia" class="grano relative scroll-mt-44 lg:scroll-mt-28 bg-bosque-800 py-24 sm:py-36">
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <div class="aparece max-w-2xl">
       <p class="font-display text-sm font-bold uppercase tracking-[0.3em] text-mostaza">Más allá del escenario</p>
@@ -539,7 +554,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ CONTACTO ============ -->
-<section id="contacto" class="grano relative overflow-hidden bg-rojo py-20 sm:py-28">
+<section id="contacto" class="grano relative scroll-mt-44 lg:scroll-mt-28 overflow-hidden bg-rojo py-24 sm:py-36">
   <div class="estrella absolute -left-12 top-10 h-40 w-40 bg-mostaza"></div>
   <div class="estrella absolute -right-16 bottom-0 h-56 w-56 bg-bosque/70"></div>
   <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
@@ -584,7 +599,7 @@ const OPCIONES = {
   game: {
     etiqueta: 'Plazas limitadas',
     titulo: 'The Game · Experiencia de bandas',
-    texto: 'Especial Navidad: 3 ensayos desde el 18 de enero + show el 4 de febrero por 75 € (antes 105 €). Edición completa (marzo a mayo 2027): 12 ensayos, grabación, contenido y concierto; 270 €, 2 pagos de 150 € o 105 €/mes, solo cuando confirmemos tu plaza.',
+    texto: 'Especial Navidad: 3 ensayos desde el 18 de enero + show el 4 de febrero por 75 € (antes 105 €). Edición completa (marzo a mayo 2027): 12 ensayos, grabación, contenido y concierto; 270 € en efectivo, 2 pagos de 150 € o 105 €/mes. Al confirmar tu banda te pedimos una seña, que se descuenta del total.',
     wa: 'Hola! Me interesa The Game (Especial Navidad o la edición de marzo a mayo). Tengo algunas dudas antes de preinscribirme:'
   },
   produccion: {
@@ -737,6 +752,13 @@ const menu = document.getElementById('menu-movil');
 const btnMenu = document.getElementById('btn-menu');
 btnMenu.addEventListener('click', () => { const abierto = menu.classList.toggle('hidden') === false; btnMenu.setAttribute('aria-expanded', abierto); });
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.add('hidden'); btnMenu.setAttribute('aria-expanded', false); }));
+
+// Menú de secciones (móvil): marca la sección visible
+const pills = [...document.querySelectorAll('.pill-sec')];
+const spy = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+  pills.forEach(p => { const on = p.getAttribute('href') === '#' + e.target.id; p.classList.toggle('tab-activa', on); if (on) { const ul = p.closest('ul'); ul.scrollTo({ left: p.offsetLeft - ul.clientWidth / 2 + p.offsetWidth / 2, behavior: 'smooth' }); } });
+}), { rootMargin: '-45% 0px -50% 0px' });
+pills.forEach(p => { const t = document.querySelector(p.getAttribute('href')); if (t) spy.observe(t); });
 
 // Animaciones al hacer scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
