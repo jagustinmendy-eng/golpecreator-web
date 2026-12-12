@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Golpe Creator · Música, ensayo y comunidad en Poblenou, Barcelona</title>
 <meta name="claude:search" content="Web de una sala de ensayo y escuela de música en Barcelona. Muestra un programa de bandas de tres meses, clases, cursos de producción, alquiler de baterías, preinscripción con formulario, tarifas de alquiler de sala y una guía de salas para tocar, ensayar y grabar. Estética de cartel urbano con verde, mostaza y rojo.">
-<meta name="description" content="Golpe Creator: salas de ensayo equipadas, clases, cursos de producción musical, alquiler de baterías y The Game, la experiencia de bandas de 3 meses en Poblenou, Barcelona.">
+<meta name="description" content="Golpe Creator: salas de ensayo equipadas, clases, cursos de producción musical, alquiler de baterías y Link Up, la experiencia de bandas de 3 meses en Poblenou, Barcelona.">
 <meta property="og:title" content="Golpe Creator · Poblenou, Barcelona">
-<meta property="og:description" content="Ensaya, aprende y sube al escenario con otros músicos. Salas equipadas, clases y The Game.">
+<meta property="og:description" content="Ensaya, aprende y sube al escenario con otros músicos. Salas equipadas, clases y Link Up.">
 <meta property="og:image" content="https://golpecreator.es/assets/sala-crudo-poster.jpg">
 <link rel="canonical" href="https://golpecreator.es/">
 <link rel="alternate" hreflang="es" href="https://golpecreator.es/">
@@ -74,6 +74,10 @@ tailwind.config = {
   .no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}
   .sombra-dura { box-shadow: 6px 6px 0 #10291d; }
   .sombra-dura-mostaza { box-shadow: 6px 6px 0 #e3a62b; }
+  [hidden] { display:none !important; }
+  .pagina { padding-top:2.5rem !important; }
+  .tile { transition: transform .15s, box-shadow .15s; }
+  .tile:hover { transform: translate(-2px,-3px); box-shadow: 9px 9px 0 #e3a62b; }
 </style>
 </head>
 <body class="font-sans text-crema antialiased selection:bg-mostaza selection:text-bosque-900">
@@ -81,14 +85,14 @@ tailwind.config = {
 <!-- ============ NAVEGACIÓN ============ -->
 <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
   <a href="#navidad" class="block bg-crema px-4 py-2 text-center font-display text-xs uppercase tracking-wide text-bosque-900 hover:bg-mostaza sm:text-sm">
-    The Game <span class="text-naranja">Especial Navidad</span> <span class="hidden sm:inline">· 3 ensayos desde el 18/1 + show el 4/2 por 75 € (antes 105 €)</span> <span aria-hidden="true">→</span>
+    The Game <span class="text-naranja">Especial Navidad</span> <span class="hidden sm:inline">· 3 ensayos en enero + show el 4/2 por 75 € (antes 105 €)</span> <span aria-hidden="true">→</span>
   </a>
   <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a href="#inicio" class="flex shrink-0 items-center" aria-label="Golpe Creator, inicio">
       <img src="assets/logo-mostaza.png" alt="Golpe Creator" class="h-10 w-auto sm:h-12">
     </a>
     <ul class="hidden items-center gap-7 font-display text-sm font-medium uppercase tracking-wide lg:flex">
-      <li><a class="nav-link hover:text-mostaza" href="#the-game">The Game</a></li>
+      <li><a class="nav-link hover:text-mostaza" href="#link-up">Link Up</a></li>
       <li><a class="nav-link hover:text-mostaza" href="#cursos">Clases y Cursos</a></li>
       <li><a class="nav-link hover:text-mostaza" href="#preinscripcion">Preinscripción</a></li>
       <li><a class="nav-link hover:text-mostaza" href="#tarifas">Tarifas</a></li>
@@ -105,7 +109,8 @@ tailwind.config = {
   <!-- menú de secciones siempre visible en móvil -->
   <div class="border-t border-crema/10 bg-bosque-900/95 backdrop-blur lg:hidden">
     <ul class="no-scrollbar flex gap-2 overflow-x-auto px-4 py-2 font-display text-xs font-bold uppercase tracking-wide whitespace-nowrap">
-      <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#the-game">The Game</a></li>
+      <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#inicio">Inicio</a></li>
+      <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#link-up">Link Up</a></li>
       <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#cursos">Clases y Cursos</a></li>
       <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#preinscripcion">Preinscripción</a></li>
       <li><a class="pill-sec block rounded-full border border-crema/25 px-3 py-1.5" href="#tarifas">Tarifas</a></li>
@@ -116,7 +121,8 @@ tailwind.config = {
   </div>
   <div id="menu-movil" class="hidden border-t border-crema/10 bg-bosque-900/95 backdrop-blur lg:hidden">
     <ul class="flex flex-col px-6 py-4 font-display text-lg uppercase">
-      <li><a class="block py-3" href="#the-game">The Game</a></li>
+      <li><a class="block py-3" href="#inicio">Inicio</a></li>
+      <li><a class="block py-3" href="#link-up">Link Up</a></li>
       <li><a class="block py-3" href="#cursos">Clases y Cursos</a></li>
       <li><a class="block py-3" href="#preinscripcion">Preinscripción</a></li>
       <li><a class="block py-3" href="#tarifas">Tarifas</a></li>
@@ -130,56 +136,22 @@ tailwind.config = {
 </header>
 
 <main>
-<!-- ============ HERO ============ -->
-<section id="inicio" class="grano relative overflow-hidden bg-bosque pt-48 lg:pt-36">
-  <!-- vídeo de fondo en móvil -->
-  <video class="absolute inset-0 h-full w-full object-cover opacity-25 lg:hidden" src="assets/sala-crudo.mp4" poster="assets/sala-crudo-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-  <div class="absolute inset-0 bg-gradient-to-b from-bosque/60 via-bosque/70 to-bosque lg:hidden"></div>
-
+<!-- ============ PORTADA (lo mínimo: Especial Navidad + resumen) ============ -->
+<section id="inicio" class="portada grano relative overflow-hidden bg-bosque pb-16 pt-48 sm:pb-24 lg:pt-36">
+  <video class="absolute inset-0 h-full w-full object-cover opacity-20" src="assets/sala-crudo.mp4" poster="assets/sala-crudo-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="absolute inset-0 bg-gradient-to-b from-bosque/60 via-bosque/70 to-bosque"></div>
   <div class="estrella absolute -left-10 top-24 h-32 w-32 bg-mostaza/90 sm:h-44 sm:w-44"></div>
   <div class="estrella absolute -right-8 bottom-10 hidden h-40 w-40 bg-mostaza/80 lg:block"></div>
 
-  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 sm:px-6 lg:grid-cols-12 lg:pb-28">
-    <div class="lg:col-span-7">
-      <p class="cinta mb-6 inline-block bg-crema px-4 py-1 font-display text-sm font-bold uppercase tracking-widest text-bosque-900">Poblenou · Barcelona</p>
-      <h1 class="font-display text-5xl font-bold uppercase leading-[0.95] sm:text-6xl xl:text-7xl">
-        ¿Te gustaría ser parte de <span class="font-mano normal-case text-mostaza">una banda</span><br class="hidden sm:block"> y tocar en un <span class="font-mano normal-case text-rojo [text-shadow:2px_2px_0_#efe8d6]">show en vivo?</span>
-      </h1>
-      <p class="mt-6 max-w-xl text-lg text-crema/85">
-        Somos un espacio musical en Poblenou con <strong class="text-crema">salas equipadas con buen sonido</strong>, clases, cursos de producción, grabación y una comunidad de músicos con ganas de crear. Aquí vienes a ensayar, aprender y conectar.
-      </p>
-      <div class="mt-9 flex flex-col gap-4 sm:flex-row">
-        <a href="#preinscripcion" data-elige="game" class="sombra-dura-mostaza group flex items-center justify-center gap-2 rounded-xl bg-rojo px-7 py-4 font-display text-lg font-bold uppercase transition hover:-translate-y-0.5">Preinscribirme ahora <i data-lucide="arrow-right" class="h-5 w-5 transition group-hover:translate-x-1"></i></a>
-        <a href="#tarifas" class="flex items-center justify-center gap-2 rounded-xl border-2 border-crema/70 px-7 py-4 font-display text-lg font-bold uppercase hover:border-mostaza hover:text-mostaza">Ver precios y cursos</a>
-      </div>
-      <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-crema/80">
-        <li class="flex items-center gap-2"><i data-lucide="drum" class="h-4 w-4 text-mostaza"></i>Backline completo</li>
-        <li class="flex items-center gap-2"><i data-lucide="mic" class="h-4 w-4 text-mostaza"></i>Grabamos tu ensayo</li>
-        <li class="flex items-center gap-2"><i data-lucide="users" class="h-4 w-4 text-mostaza"></i>Bandas y comunidad</li>
-      </ul>
-    </div>
+  <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
+    <p class="cinta mb-5 inline-block bg-crema px-4 py-1 font-display text-sm font-bold uppercase tracking-widest text-bosque-900">Poblenou · Barcelona</p>
+    <h1 class="font-display text-4xl font-bold uppercase leading-[0.95] sm:text-5xl xl:text-6xl">
+      ¿Te gustaría ser parte de <span class="font-mano normal-case text-mostaza">una banda</span><br class="hidden sm:block"> y tocar en un <span class="font-mano normal-case text-rojo [text-shadow:2px_2px_0_#efe8d6]">show en vivo?</span>
+    </h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-crema/85">Salas de ensayo, clases y una comunidad de músicos en Poblenou. Empieza el año con <strong class="text-crema">The Game Especial Navidad</strong> y súmate en marzo a <strong class="text-crema">Link Up</strong>.</p>
 
-    <!-- vídeo vertical en escritorio -->
-    <div class="relative hidden lg:col-span-5 lg:block">
-      <div class="relative mx-auto w-[300px] rotate-2 xl:w-[340px]">
-        <div class="overflow-hidden rounded-[2rem] border-4 border-crema sombra-dura-mostaza">
-          <video class="aspect-[9/16] w-full object-cover" src="assets/sala-crudo.mp4" poster="assets/sala-crudo-poster.jpg" autoplay muted loop playsinline aria-label="Vídeo de las salas de ensayo de Golpe Creator"></video>
-        </div>
-        <p class="cinta absolute -left-16 top-16 bg-mostaza px-4 py-2 font-mano text-xl text-rojo">Reserva tu hora!</p>
-        <img src="assets/figuras.png" alt="" class="absolute -bottom-10 -right-14 w-48" aria-hidden="true">
-        <img src="assets/estrella.png" alt="" class="absolute -right-10 -top-10 w-24 rotate-12" aria-hidden="true">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ THE GAME ============ -->
-<section id="the-game" class="grano relative scroll-mt-44 lg:scroll-mt-28 overflow-hidden bg-rojo py-24 sm:py-36">
-  <div class="estrella absolute -right-16 -top-16 h-56 w-56 bg-bosque/80"></div>
-  <div class="estrella absolute -bottom-20 -left-10 h-48 w-48 bg-bosque/70"></div>
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <!-- Campaña de Navidad (estética pixel art) -->
-    <div id="navidad" class="aparece relative mx-auto mb-16 max-w-3xl scroll-mt-44 lg:scroll-mt-28 overflow-hidden rounded-3xl border-4 border-bosque-900 sombra-dura">
+    <div id="navidad" class="relative mx-auto mt-10 max-w-3xl text-left scroll-mt-44 lg:scroll-mt-28 overflow-hidden rounded-3xl border-4 border-bosque-900 sombra-dura">
       <img src="assets/navidad-top.png" alt="Especial Navidad" class="pixel block w-full" width="1080" height="262">
       <div class="bg-[#d33c2d] px-6 pb-8 pt-2 text-center">
         <p class="font-pixel text-xs uppercase text-[#ffc627] sm:text-sm">Golpe Creator presenta</p>
@@ -189,7 +161,7 @@ tailwind.config = {
       <img src="assets/navidad-borde2.png" alt="" class="pixel block h-6 w-full sm:h-8" aria-hidden="true">
       <div class="bg-[#ff4800] px-5 pb-6 pt-2">
         <ul class="grid gap-3 sm:grid-cols-3">
-          <li class="hud"><span class="hud-l">Nivel 1</span><span class="hud-v">Ensayos</span><span class="hud-s">desde el 18 de enero</span></li>
+          <li class="hud"><span class="hud-l">Nivel 1</span><span class="hud-v">Ensayos</span><span class="hud-s">en enero</span></li>
           <li class="hud"><span class="hud-l">Nivel final</span><span class="hud-v">Show</span><span class="hud-s">4 de febrero 2027</span></li>
           <li class="hud"><span class="hud-l">Descuento Navidad</span><span class="hud-v"><s class="mr-1 text-[0.7em] text-bosque-900/50 decoration-rojo decoration-2">105 €</s>75 €</span><span class="hud-s">pago al confirmar plaza</span></li>
         </ul>
@@ -200,14 +172,53 @@ tailwind.config = {
         <a href="https://forms.gle/AHZk53DRbCRc2xxZ9" target="_blank" rel="noopener" class="btn-play font-pixel mt-6 inline-flex items-center justify-center gap-4 text-xl sm:text-2xl" aria-label="Play: abrir el formulario de preinscripción">
           <span class="blink" aria-hidden="true">▶</span> PLAY <span class="blink" aria-hidden="true">◀</span>
         </a>
-        <p class="mt-4 text-sm">Pulsa PLAY para preinscribirte. ¿Dudas? <a data-wa="Hola! Quiero info de The Game Especial Navidad (3 ensayos desde el 18 de enero + show del 4 de febrero, 75 €) 🎄" href="#" target="_blank" rel="noopener" class="font-semibold underline decoration-2 underline-offset-2">Escríbenos por WhatsApp</a></p>
+        <p class="mt-4 text-sm">Pulsa PLAY para preinscribirte. ¿Dudas? <a data-wa="Hola! Quiero info de The Game Especial Navidad (3 ensayos en enero + show del 4 de febrero, 75 €) 🎄" href="#" target="_blank" rel="noopener" class="font-semibold underline decoration-2 underline-offset-2">Escríbenos por WhatsApp</a></p>
         <img src="assets/navidad-escena.png" alt="Escena navideña en pixel art: árboles, Papá Noel, un reno, regalos y un trineo" class="pixel mt-4 block w-full" width="1080" height="455">
       </div>
     </div>
 
+
+    <!-- Link Up: la edición completa de marzo a mayo -->
+    <div class="sombra-dura mx-auto mt-12 max-w-3xl rounded-3xl border-4 border-bosque-900 bg-crema p-7 text-left text-bosque-900 sm:p-9">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="cinta inline-block bg-rojo px-3 py-1 font-display text-xs font-bold uppercase tracking-widest text-crema">Marzo, abril y mayo 2027</p>
+        <p class="font-display text-sm font-bold uppercase text-bosque-600">Plazas limitadas</p>
+      </div>
+      <h2 class="mt-4 font-mano text-6xl leading-none text-rojo sm:text-7xl">Link Up!</h2>
+      <p class="mt-2 font-display text-xl font-bold uppercase sm:text-2xl">Una experiencia de bandas de 3 meses</p>
+      <p class="mt-3">Formamos tu banda con músicos compatibles: <strong>12 ensayos</strong> con profes, <strong>grabación</strong> de un ensayo, contenido para redes y <strong>concierto en vivo</strong>.</p>
+      <ul class="mt-5 grid grid-cols-3 gap-2 text-center sm:gap-3">
+        <li class="rounded-2xl border-2 border-bosque-900 p-3"><span class="block whitespace-nowrap font-display text-xl font-bold sm:text-3xl">270 €</span><span class="text-xs font-semibold uppercase">completa</span></li>
+        <li class="rounded-2xl border-2 border-dashed border-bosque-900/60 p-3"><span class="block whitespace-nowrap font-display text-xl font-bold sm:text-3xl">150 €</span><span class="text-xs font-semibold uppercase">x 2 pagos</span></li>
+        <li class="rounded-2xl border-2 border-dashed border-bosque-900/60 p-3"><span class="block whitespace-nowrap font-display text-xl font-bold sm:text-3xl">105 €</span><span class="text-xs font-semibold uppercase">al mes</span></li>
+      </ul>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href="#preinscripcion" data-elige="game" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-rojo px-6 py-4 font-display text-lg font-bold uppercase text-crema hover:bg-bosque">Preinscribirme gratis <i data-lucide="arrow-right" class="h-5 w-5"></i></a>
+        <a href="#link-up" class="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-bosque-900 px-6 py-4 font-display text-lg font-bold uppercase hover:bg-bosque hover:text-crema">Ver todo Link Up</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- barra de vuelta (solo al abrir una sección) -->
+<div id="volver" class="bg-bosque-900 pt-44 lg:pt-32" hidden>
+  <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 pb-3 sm:px-6">
+    <a href="#inicio" class="flex items-center gap-2 rounded-full border border-crema/30 px-4 py-2 font-display text-sm font-bold uppercase hover:border-mostaza hover:text-mostaza"><i data-lucide="arrow-left" class="h-4 w-4"></i>Volver al inicio</a>
+  </div>
+</div>
+
+<!-- ============ THE GAME ============ -->
+<section id="link-up" hidden class="pagina grano relative scroll-mt-44 lg:scroll-mt-28 overflow-hidden bg-rojo py-24 sm:py-36">
+  <div class="estrella absolute -right-16 -top-16 h-56 w-56 bg-bosque/80"></div>
+  <div class="estrella absolute -bottom-20 -left-10 h-48 w-48 bg-bosque/70"></div>
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <a href="#navidad" class="cinta mx-auto mb-14 flex max-w-2xl items-center justify-center gap-3 bg-mostaza px-5 py-3 text-center font-display text-sm font-bold uppercase text-bosque-900 hover:bg-crema sm:text-base">
+      <span class="text-2xl" aria-hidden="true">🎄</span><span>¿Quieres probar antes? Especial Navidad: 3 ensayos + show por 75 €</span><i data-lucide="arrow-right" class="h-5 w-5 shrink-0"></i>
+    </a>
+
     <div class="aparece mx-auto max-w-3xl text-center">
       <p class="font-display text-sm font-bold uppercase tracking-[0.3em] text-mostaza">Programa estrella</p>
-      <h2 class="mt-3 font-mano text-6xl leading-none text-crema sm:text-8xl">The Game!</h2>
+      <h2 class="mt-3 font-mano text-6xl leading-none text-crema sm:text-8xl">Link Up!</h2>
       <p class="mt-3 font-display text-2xl font-bold uppercase text-mostaza sm:text-3xl">Una experiencia de bandas de 3 meses</p>
       <p class="cinta-r mt-4 inline-block bg-crema px-3 py-1 font-display text-sm uppercase text-bosque-900">Próxima edición: marzo, abril y mayo 2027</p>
       <p class="mt-6 text-lg text-crema/90">Formamos bandas con músicos de <strong>experiencia, gustos y horarios compatibles</strong>. Juntos preparáis un repertorio, lo grabamos y lo presentáis en vivo. <span class="font-mano text-mostaza">No stress:</span> nosotros nos encargamos de que todo salga bien.</p>
@@ -249,8 +260,8 @@ tailwind.config = {
         <p class="mt-6 rounded-xl bg-mostaza/30 p-4 text-sm leading-relaxed">
           <strong>La preinscripción es gratuita.</strong> Solo te pediremos una <strong>seña cuando confirmemos tu banda</strong>, para coordinar los horarios. <span class="opacity-80">(Esa seña se descuenta de la forma de pago que elijas.)</span>
         </p>
-        <a data-wa="Hola! Soy estudiante y me gustaría saber el descuento para The Game." href="#" target="_blank" rel="noopener" class="mt-3 flex items-center justify-center gap-2 rounded-xl bg-mostaza px-4 py-3 font-display text-sm font-bold uppercase text-bosque-900 hover:bg-bosque hover:text-crema"><i data-lucide="graduation-cap" class="h-4 w-4"></i>Consulta el descuento para estudiantes</a>
-        <a href="#preinscripcion" data-elige="game" class="mt-6 flex items-center justify-center gap-2 rounded-xl bg-rojo px-6 py-4 font-display text-lg font-bold uppercase text-crema hover:bg-bosque">Preinscribirme a The Game <i data-lucide="arrow-right" class="h-5 w-5"></i></a>
+        <a data-wa="Hola! Soy estudiante y me gustaría saber el descuento para Link Up." href="#" target="_blank" rel="noopener" class="mt-3 flex items-center justify-center gap-2 rounded-xl bg-mostaza px-4 py-3 font-display text-sm font-bold uppercase text-bosque-900 hover:bg-bosque hover:text-crema"><i data-lucide="graduation-cap" class="h-4 w-4"></i>Consulta el descuento para estudiantes</a>
+        <a href="#preinscripcion" data-elige="game" class="mt-6 flex items-center justify-center gap-2 rounded-xl bg-rojo px-6 py-4 font-display text-lg font-bold uppercase text-crema hover:bg-bosque">Preinscribirme a Link Up <i data-lucide="arrow-right" class="h-5 w-5"></i></a>
       </div>
     </div>
 
@@ -265,7 +276,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ CLASES Y CURSOS ============ -->
-<section id="cursos" class="grano relative scroll-mt-44 lg:scroll-mt-28 bg-mostaza py-24 text-bosque-900 sm:py-36">
+<section id="cursos" hidden class="pagina grano relative scroll-mt-44 lg:scroll-mt-28 bg-mostaza py-24 text-bosque-900 sm:py-36">
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <div class="aparece max-w-2xl">
       <p class="font-display text-sm font-bold uppercase tracking-[0.3em] text-rojo">Aprende con nosotros</p>
@@ -326,11 +337,11 @@ tailwind.config = {
           <p class="mt-2 flex-1 text-sm text-crema/90">Aprende a grabar, producir y dar forma a tus canciones. Ideal si quieres sacar tus propios temas o llevar tu banda al siguiente nivel.</p>
           <a href="#preinscripcion" data-elige="produccion" class="mt-6 inline-flex items-center gap-2 font-display text-sm font-bold uppercase text-mostaza hover:text-crema">Preinscribirme <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </article>
-        <!-- the game -->
+        <!-- link up -->
         <article class="aparece flex flex-col rounded-3xl border-2 border-bosque-900 p-7">
-          <p class="font-mano text-3xl text-rojo">The Game!</p>
+          <p class="font-mano text-3xl text-rojo">Link Up!</p>
           <p class="mt-2 flex-1 text-sm">¿Prefieres aprender tocando en banda? 3 meses de ensayos, grabación y concierto en vivo.</p>
-          <a href="#the-game" class="mt-5 inline-flex items-center gap-2 font-display text-sm font-bold uppercase hover:text-rojo">Ver la experiencia <i data-lucide="arrow-up" class="h-4 w-4"></i></a>
+          <a href="#link-up" class="mt-5 inline-flex items-center gap-2 font-display text-sm font-bold uppercase hover:text-rojo">Ver la experiencia <i data-lucide="arrow-up" class="h-4 w-4"></i></a>
         </article>
       </div>
     </div>
@@ -343,7 +354,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ PREINSCRIPCIÓN ============ -->
-<section id="preinscripcion" class="grano relative scroll-mt-44 lg:scroll-mt-28 bg-bosque py-24 sm:py-36">
+<section id="preinscripcion" hidden class="pagina grano relative scroll-mt-44 lg:scroll-mt-28 bg-bosque py-24 sm:py-36">
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <div class="aparece max-w-2xl">
       <p class="font-display text-sm font-bold uppercase tracking-[0.3em] text-mostaza">¿Te sumas?</p>
@@ -353,7 +364,7 @@ tailwind.config = {
 
     <!-- selector -->
     <div class="aparece mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3" role="tablist" aria-label="Elige tu opción">
-      <button role="tab" data-opcion="game" class="opcion flex flex-col items-start gap-2 rounded-2xl border-2 border-crema/25 p-4 text-left transition hover:border-mostaza"><i data-lucide="flame" class="h-6 w-6"></i><span class="font-display font-bold uppercase leading-tight">The Game</span><span class="text-xs opacity-80">Experiencia de bandas · 3 meses</span></button>
+      <button role="tab" data-opcion="game" class="opcion flex flex-col items-start gap-2 rounded-2xl border-2 border-crema/25 p-4 text-left transition hover:border-mostaza"><i data-lucide="flame" class="h-6 w-6"></i><span class="font-display font-bold uppercase leading-tight">Link Up</span><span class="text-xs opacity-80">Experiencia de bandas · 3 meses</span></button>
       <button role="tab" data-opcion="produccion" class="opcion flex flex-col items-start gap-2 rounded-2xl border-2 border-crema/25 p-4 text-left transition hover:border-mostaza"><i data-lucide="sliders-vertical" class="h-6 w-6"></i><span class="font-display font-bold uppercase leading-tight">Producción</span><span class="text-xs opacity-80">Cursos de producción musical</span></button>
       <button role="tab" data-opcion="consulta" class="opcion flex flex-col items-start gap-2 rounded-2xl border-2 border-crema/25 p-4 text-left transition hover:border-mostaza"><i data-lucide="key-round" class="h-6 w-6"></i><span class="font-display font-bold uppercase leading-tight">Consulta</span><span class="text-xs opacity-80">Sala, baterías o grabación</span></button>
     </div>
@@ -408,7 +419,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ TARIFAS ============ -->
-<section id="tarifas" class="grano relative scroll-mt-44 lg:scroll-mt-28 bg-crema py-24 text-bosque-900 sm:py-36">
+<section id="tarifas" hidden class="pagina grano relative scroll-mt-44 lg:scroll-mt-28 bg-crema py-24 text-bosque-900 sm:py-36">
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <div class="aparece flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div class="max-w-2xl">
@@ -497,7 +508,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ ALQUILER DE BATERÍAS ============ -->
-<section id="baterias" class="grano relative scroll-mt-44 lg:scroll-mt-28 overflow-hidden bg-bosque py-24 sm:py-36">
+<section id="baterias" hidden class="pagina grano relative scroll-mt-44 lg:scroll-mt-28 overflow-hidden bg-bosque py-24 sm:py-36">
   <div class="estrella absolute -right-10 top-10 h-36 w-36 bg-rojo/90"></div>
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <div class="aparece max-w-2xl">
@@ -535,7 +546,7 @@ tailwind.config = {
 </section>
 
 <!-- ============ GUÍA BCN ============ -->
-<section id="guia" class="grano relative scroll-mt-44 lg:scroll-mt-28 bg-bosque-800 py-24 sm:py-36">
+<section id="guia" hidden class="pagina grano relative scroll-mt-44 lg:scroll-mt-28 bg-bosque-800 py-24 sm:py-36">
   <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
     <div class="aparece max-w-2xl">
       <p class="font-display text-sm font-bold uppercase tracking-[0.3em] text-mostaza">Más allá del escenario</p>
@@ -553,6 +564,52 @@ tailwind.config = {
     <div id="guia-grid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
     <div class="aparece mt-8 rounded-2xl border border-crema/15 p-5 text-sm text-crema/80">
       <p class="flex gap-2"><i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0 text-mostaza"></i><span><strong class="text-crema">Datos orientativos</strong> de fuentes públicas (diciembre de 2026): confirma siempre aforo y condiciones con cada sala. En salas de conciertos, la mayoría no publica precios y los modelos habituales son taquilla compartida, mínimo garantizado más porcentaje, telonear a otra banda o alquiler fijo de la sala. Como referencia, en Barcelona ensayar cuesta unos 6–22 €/h según la sala y grabar en estudio, unos 20–80 €/h. Si quieres que te ayudemos a organizar tu concierto, <a data-wa="Hola! Queremos organizar un concierto y nos gustaría consejo sobre salas." href="#" target="_blank" rel="noopener" class="font-semibold text-mostaza underline">escríbenos</a>.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESUMEN (cada tarjeta abre su sección) ============ -->
+<section id="resumen" class="grano relative bg-bosque-900 py-20 sm:py-28">
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <h2 class="font-display text-3xl font-bold uppercase sm:text-4xl"><span class="res-portada">Descubre <span class="font-mano normal-case text-mostaza">Golpe Creator</span></span><span class="res-pagina" hidden>Sigue <span class="font-mano normal-case text-mostaza">explorando</span></span></h2>
+    <p class="mt-2 text-crema/75">Toca una tarjeta para ver todos los detalles.</p>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <a href="#link-up" data-tile="link-up" class="tile sombra-dura flex flex-col rounded-3xl border-4 border-bosque-900 p-6 bg-rojo text-crema">
+        <span class="flex items-center justify-between"><i data-lucide="flame" class="h-8 w-8"></i><i data-lucide="arrow-up-right" class="h-6 w-6 opacity-70"></i></span>
+        <span class="mt-4 font-display text-2xl font-bold uppercase leading-tight">Link Up</span>
+        <span class="mt-2 flex-1 text-sm opacity-85">Experiencia de bandas de 3 meses: 12 ensayos, grabación y concierto en vivo.</span>
+        <span class="mt-4 font-display text-sm font-bold uppercase">Marzo a mayo 2027 · desde 105 €/mes</span>
+      </a>
+      <a href="#cursos" data-tile="cursos" class="tile sombra-dura flex flex-col rounded-3xl border-4 border-bosque-900 p-6 bg-mostaza text-bosque-900">
+        <span class="flex items-center justify-between"><i data-lucide="guitar" class="h-8 w-8"></i><i data-lucide="arrow-up-right" class="h-6 w-6 opacity-70"></i></span>
+        <span class="mt-4 font-display text-2xl font-bold uppercase leading-tight">Clases y cursos</span>
+        <span class="mt-2 flex-1 text-sm opacity-85">Batería, guitarra, bajo, teclado, saxofón y voz. También cursos de producción musical.</span>
+        <span class="mt-4 font-display text-sm font-bold uppercase">Desde 70 €/mes</span>
+      </a>
+      <a href="#preinscripcion" data-tile="preinscripcion" class="tile sombra-dura flex flex-col rounded-3xl border-4 border-bosque-900 p-6 bg-crema text-bosque-900">
+        <span class="flex items-center justify-between"><i data-lucide="clipboard-pen" class="h-8 w-8"></i><i data-lucide="arrow-up-right" class="h-6 w-6 opacity-70"></i></span>
+        <span class="mt-4 font-display text-2xl font-bold uppercase leading-tight">Preinscripción</span>
+        <span class="mt-2 flex-1 text-sm opacity-85">Gratis y sin compromiso. Te contactamos para armar tu banda.</span>
+        <span class="mt-4 font-display text-sm font-bold uppercase">En 3 minutos</span>
+      </a>
+      <a href="#tarifas" data-tile="tarifas" class="tile sombra-dura flex flex-col rounded-3xl border-4 border-bosque-900 p-6 bg-crema text-bosque-900">
+        <span class="flex items-center justify-between"><i data-lucide="speaker" class="h-8 w-8"></i><i data-lucide="arrow-up-right" class="h-6 w-6 opacity-70"></i></span>
+        <span class="mt-4 font-display text-2xl font-bold uppercase leading-tight">Tarifas de sala</span>
+        <span class="mt-2 flex-1 text-sm opacity-85">Salas equipadas con backline completo para ensayar, dar clase o estudiar.</span>
+        <span class="mt-4 font-display text-sm font-bold uppercase">Desde 6,50 €/h</span>
+      </a>
+      <a href="#baterias" data-tile="baterias" class="tile sombra-dura flex flex-col rounded-3xl border-4 border-bosque-900 p-6 bg-mostaza text-bosque-900">
+        <span class="flex items-center justify-between"><i data-lucide="drum" class="h-8 w-8"></i><i data-lucide="arrow-up-right" class="h-6 w-6 opacity-70"></i></span>
+        <span class="mt-4 font-display text-2xl font-bold uppercase leading-tight">Alquiler de baterías</span>
+        <span class="mt-2 flex-1 text-sm opacity-85">Tres kits listos para tus conciertos y grabaciones.</span>
+        <span class="mt-4 font-display text-sm font-bold uppercase">Desde 90 € por evento</span>
+      </a>
+      <a href="#guia" data-tile="guia" class="tile sombra-dura flex flex-col rounded-3xl border-4 border-bosque-900 p-6 bg-bosque-700 text-crema">
+        <span class="flex items-center justify-between"><i data-lucide="map" class="h-8 w-8"></i><i data-lucide="arrow-up-right" class="h-6 w-6 opacity-70"></i></span>
+        <span class="mt-4 font-display text-2xl font-bold uppercase leading-tight">Guía BCN</span>
+        <span class="mt-2 flex-1 text-sm opacity-85">Dónde tocar en vivo, ensayar y grabar en Barcelona, por barrios.</span>
+        <span class="mt-4 font-display text-sm font-bold uppercase">Salas, locales y estudios</span>
+      </a>
     </div>
   </div>
 </section>
@@ -602,9 +659,9 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa);
 const OPCIONES = {
   game: {
     etiqueta: 'Plazas limitadas',
-    titulo: 'The Game · Experiencia de bandas',
-    texto: 'Especial Navidad: 3 ensayos desde el 18 de enero + show el 4 de febrero por 75 € (antes 105 €). Edición completa (marzo a mayo 2027): 12 ensayos, grabación, contenido y concierto; 270 € en efectivo, 2 pagos de 150 € o 105 €/mes. Al confirmar tu banda te pedimos una seña, que se descuenta del total.',
-    wa: 'Hola! Me interesa The Game (Especial Navidad o la edición de marzo a mayo). Tengo algunas dudas antes de preinscribirme:'
+    titulo: 'Link Up · Experiencia de bandas',
+    texto: 'The Game Especial Navidad: 3 ensayos en enero + show el 4 de febrero por 75 € (antes 105 €). Link Up (marzo a mayo 2027): 12 ensayos, grabación, contenido y concierto; 270 € en efectivo, 2 pagos de 150 € o 105 €/mes. Al confirmar tu banda te pedimos una seña, que se descuenta del total.',
+    wa: 'Hola! Me interesa The Game Especial Navidad o Link Up (marzo a mayo). Tengo algunas dudas antes de preinscribirme:'
   },
   produccion: {
     etiqueta: 'Cursos',
@@ -757,12 +814,38 @@ const btnMenu = document.getElementById('btn-menu');
 btnMenu.addEventListener('click', () => { const abierto = menu.classList.toggle('hidden') === false; btnMenu.setAttribute('aria-expanded', abierto); });
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.add('hidden'); btnMenu.setAttribute('aria-expanded', false); }));
 
-// Menú de secciones (móvil): marca la sección visible
+// ---------- Portada + secciones que se abren con un clic ----------
+const paginas = [...document.querySelectorAll('.pagina')];
 const pills = [...document.querySelectorAll('.pill-sec')];
-const spy = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
-  pills.forEach(p => { const on = p.getAttribute('href') === '#' + e.target.id; p.classList.toggle('tab-activa', on); if (on) { const ul = p.closest('ul'); ul.scrollTo({ left: p.offsetLeft - ul.clientWidth / 2 + p.offsetWidth / 2, behavior: 'smooth' }); } });
-}), { rootMargin: '-45% 0px -50% 0px' });
-pills.forEach(p => { const t = document.querySelector(p.getAttribute('href')); if (t) spy.observe(t); });
+function ir(hash, suave) {
+  const el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+  const pag = el ? el.closest('.pagina') : null;
+  const fija = el && !pag && !el.closest('.portada');   // resumen o contacto: visibles siempre
+  if (!fija) {
+    paginas.forEach(p => { p.hidden = p !== pag; });
+    document.querySelectorAll('.portada').forEach(x => { x.hidden = !!pag; });
+    document.getElementById('volver').hidden = !pag;
+    document.querySelectorAll('[data-tile]').forEach(t => { t.hidden = !!pag && t.dataset.tile === pag.id; });
+    document.querySelector('.res-portada').hidden = !!pag;
+    document.querySelector('.res-pagina').hidden = !pag;
+    const actual = pag ? '#' + pag.id : '#inicio';
+    pills.forEach(p => { const on = p.getAttribute('href') === actual; p.classList.toggle('tab-activa', on); if (on) { const ul = p.closest('ul'); ul.scrollTo({ left: p.offsetLeft - ul.clientWidth / 2 + p.offsetWidth / 2 }); } });
+    document.querySelectorAll('.pagina .aparece').forEach(x => x.classList.add('visible'));
+  }
+  if (pag || !el || el.id === 'inicio') scrollTo({ top: 0, behavior: 'instant' });
+  else el.scrollIntoView({ behavior: suave ? 'smooth' : 'instant' });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+  const h = a.getAttribute('href'); if (h === '#' || !document.getElementById(h.slice(1))) return;
+  e.preventDefault();
+  if (location.hash !== h) history.pushState(null, '', h);
+  ir(h, true);
+});
+addEventListener('popstate', () => ir(location.hash));
+addEventListener('hashchange', () => ir(location.hash));
+ir(location.hash);
 
 // Animaciones al hacer scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
