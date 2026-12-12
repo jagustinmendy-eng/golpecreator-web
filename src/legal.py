@@ -1,9 +1,9 @@
 # Genera aviso-legal.html, privacidad.html y en/legal.html.
-# Para cambiar el email de contacto (p. ej. a hola@golpecreator.es) edita EMAIL_DIR y ejecuta:
+# Para cambiar el email de contacto (ahora info@golpecreator.es) edita EMAIL_DIR y ejecuta:
 #   python3 src/legal.py
 import sys, os
 root = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EMAIL_DIR = 'jagustinmendy@gmail.com'
+EMAIL_DIR = 'info@golpecreator.es'
 NOMBRE = 'Juan Agustín Mendy Castilla'; DNI = '30362412C'
 EMAIL = f'<a href="mailto:{EMAIL_DIR}">{EMAIL_DIR}</a>'
 CSP = "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
