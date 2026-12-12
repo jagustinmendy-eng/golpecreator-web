@@ -13,3 +13,5 @@ Web de Golpe Creator (Poblenou, Barcelona): The Game, clases, tarifas de sala, a
 - Las fuentes de Google están alojadas en `assets/fonts/google/` (sin llamadas a Google al cargar la web).
 - Si añades un servicio externo (vídeo de YouTube, mapa, analítica…), añade su dominio en la CSP de `src/seguridad.py` y avisa en la web si instala cookies.
 - Los datos que se pintan con plantillas HTML pasan por `esc()`.
+
+- `SEGURIDAD.md`: medidas de seguridad, cabeceras para otro hosting y pendientes (RGPD, aviso legal).
