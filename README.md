@@ -3,5 +3,15 @@
 Web de Golpe Creator (Poblenou, Barcelona): The Game, clases, tarifas de sala, alquiler de baterías y guía musical de Barcelona.
 
 - `index.html` + `assets/`: la web publicada (GitHub Pages).
-- `src/index.html`: fuente con Tailwind por configuración; `bash src/build.sh` genera `index.html` (CSS compilado + CSP) y `en/index.html`.
-- `SEGURIDAD.md`: auditoría de seguridad, cabeceras y pendientes.
+- `src/index.html`: fuente con Tailwind por configuración; `src/build.sh` genera `index.html` con el CSS compilado.
+
+## Compilar y seguridad
+
+`bash src/build.sh` regenera `index.html`, `en/index.html`, `assets/app.js` y `assets/app.en.js` y aplica la seguridad (`src/seguridad.py`):
+
+- El JavaScript va en archivos propios (`assets/app*.js`) y la página lleva una **Content-Security-Policy** que solo permite scripts, fuentes, imágenes y vídeos de la propia web, más el formulario de Google Forms. No escribas `onclick="..."` ni `<script>` en línea: usa el JS.
+- Las fuentes de Google están alojadas en `assets/fonts/google/` (sin llamadas a Google al cargar la web).
+- Si añades un servicio externo (vídeo de YouTube, mapa, analítica…), añade su dominio en la CSP de `src/seguridad.py` y avisa en la web si instala cookies.
+- Los datos que se pintan con plantillas HTML pasan por `esc()`.
+
+- `SEGURIDAD.md`: medidas de seguridad, cabeceras para otro hosting y pendientes (RGPD, aviso legal).

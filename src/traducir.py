@@ -4,7 +4,7 @@
 # las frases en español que hayan quedado sin traducir.
 import json, re, os, sys
 
-WEB = os.environ.get('WEB') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WEB = os.environ.get('WEB') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repo
 s = open(f'{WEB}/index.html').read()
 
 T = [
@@ -41,7 +41,7 @@ T = [
 ('The Game Especial Navidad</strong> y súmate en marzo a <strong', 'The Game Christmas Special</strong> and join <strong'),
 ('Link Up</strong>.', 'Link Up</strong> in March.'),
 ('Marzo, abril y mayo 2027', 'March, April and May 2027'),
-('Formamos tu banda con músicos compatibles: <strong>12 ensayos</strong> con profes, <strong>grabación</strong> de un ensayo, contenido para redes y <strong>concierto en vivo</strong>.', 'We put your band together with compatible musicians: <strong>12 rehearsals</strong> with teachers, a <strong>recorded</strong> rehearsal, social media content and a <strong>live concert</strong>.'),
+('Formamos tu banda con músicos compatibles: <strong>12 ensayos</strong> con profes, <strong>grabación</strong> de un ensayo y <strong>concierto en vivo</strong>.', 'We put your band together with compatible musicians: <strong>12 rehearsals</strong> with teachers, a <strong>recorded</strong> rehearsal and a <strong>live concert</strong>.'),
 ('>completa<', '>full<'),
 ('>Plazas limitadas<', '>Limited places<'),
 ('>x 2 pagos<', '>x 2 payments<'),
@@ -98,8 +98,6 @@ T = [
 ('Producción musical y repertorio base, con espacio para lo espontáneo.', 'Music production and a core setlist, with room for the spontaneous.'),
 ('Grabación de un ensayo', 'A recorded rehearsal'),
 ('En vivo, para que os escuchéis y lo compartáis.', 'Live, so you can hear yourselves and share it.'),
-('Registro visual', 'Visual content'),
-('Contenido de todo el recorrido para vuestras redes.', 'Content from the whole journey for your social media.'),
 ('Concierto en vivo junto a otras bandas', 'Live concert with other bands'),
 ('El final del viaje: subir al escenario con lo que habéis creado.', 'The end of the journey: getting on stage with what you created.'),
 ('>Inversión<', '>Investment<'),
@@ -128,8 +126,8 @@ T = [
 ('>Clases particulares<', '>Private lessons<'),
 ('Adaptadas a tu nivel y a la música que te mueve.', 'Tailored to your level and the music that moves you.'),
 ('>Batería<', '>Drums<'), ('>Guitarra<', '>Guitar<'), ('>Bajo<', '>Bass<'), ('>Teclado<', '>Keys<'), ('>Saxofón<', '>Saxophone<'), ('>Voz<', '>Vocals<'),
-('1 h a la semana', '1 h a week'), ('30 min a la semana', '30 min a week'), ('2 clases al mes', '2 lessons a month'),
-('>120 €<', '>€120<'), ('>75 €<', '>€75<'), ('>70 €<', '>€70<'),
+('1 h a la semana', '1 h a week'), ('30 min a la semana', '30 min a week'), ('2 clases al mes', '2 lessons a month'), ('>Clase suelta<', '>Single lesson<'), ('>por clase<', '>per lesson<'),
+('>130 €<', '>€130<'), ('>40 €<', '>€40<'), ('>75 €<', '>€75<'), ('>70 €<', '>€70<'),
 ('>al mes<', '>per month<'),
 ('>Instrumento<', '>Instrument<'),
 ('Cursos de producción musical', 'Music production courses'),
@@ -158,9 +156,9 @@ T = [
 ('Abrir formulario', 'Open form'),
 ('Rellenar aquí', 'Fill in here'),
 ('Ocultar formulario', 'Hide form'),
-('Usamos tus datos solo para contactarte sobre tu preinscripción y no los compartimos con nadie. Preinscribirte no reserva plaza ni genera ningún cobro. Puedes pedir que los borremos escribiéndonos por WhatsApp.',
- 'We only use your details to contact you about your sign-up and never share them. Signing up does not book a place or trigger any charge. You can ask us to delete them by messaging us on WhatsApp.'),
 ('El formulario se abre en Google Forms, en una pestaña nueva. Si prefieres, puedes rellenarlo aquí mismo.', 'The form opens in Google Forms in a new tab (in Spanish). If you prefer, you can fill it in right here.'),
+('<strong>Tus datos:</strong> los recibe solo Golpe Creator a través de Google Forms y los usamos únicamente para contactarte sobre tu preinscripción. Preinscribirte no reserva plaza ni genera ningún cobro. Puedes pedirnos que los borremos por WhatsApp.',
+ '<strong>Your data:</strong> only Golpe Creator receives it, through Google Forms, and we use it solely to contact you about your sign-up. Signing up doesn’t book a place or charge you anything. You can ask us to delete it on WhatsApp.'),
 ('¿Dudas antes de rellenarlo?', 'Questions before filling it in?'),
 ('Escríbenos por WhatsApp y te respondemos en persona. El mensaje ya va preparado según lo que hayas elegido.', 'Message us on WhatsApp and a real person will answer. The message is pre-filled based on what you chose. We speak English!'),
 ('Formulario de preinscripción de Golpe Creator', 'Golpe Creator sign-up form'),
@@ -263,8 +261,8 @@ T = [
 # ---------- JS: preinscripción y clases ----------
 ("etiqueta: 'Plazas limitadas'", "etiqueta: 'Limited places'"),
 ("titulo: 'Link Up · Experiencia de bandas'", "titulo: 'Link Up · Band experience'"),
-("texto: 'The Game Especial Navidad: 3 ensayos en enero + show el 4 de febrero por 75 € (antes 105 €). Link Up (marzo a mayo 2027): 12 ensayos, grabación, contenido y concierto; 270 € en efectivo, 2 pagos de 150 € o 105 €/mes. Al confirmar tu banda te pedimos una seña, que se descuenta del total.'",
- "texto: 'The Game Christmas Special: 3 rehearsals in January + show on 4 February for €75 (was €105). Link Up (March to May 2027): 12 rehearsals, recording, content and a concert; €270 in cash, 2 payments of €150 or €105/month. Once your band is confirmed we ask for a deposit, which is deducted from the total.'"),
+("texto: 'The Game Especial Navidad: 3 ensayos en enero + show el 4 de febrero por 75 € (antes 105 €). Link Up (marzo a mayo 2027): 12 ensayos, grabación y concierto; 270 € en efectivo, 2 pagos de 150 € o 105 €/mes. Al confirmar tu banda te pedimos una seña, que se descuenta del total.'",
+ "texto: 'The Game Christmas Special: 3 rehearsals in January + show on 4 February for €75 (was €105). Link Up (March to May 2027): 12 rehearsals, recording and a concert; €270 in cash, 2 payments of €150 or €105/month. Once your band is confirmed we ask for a deposit, which is deducted from the total.'"),
 ("wa: 'Hola! Me interesa The Game Especial Navidad o Link Up (marzo a mayo). Tengo algunas dudas antes de preinscribirme:'",
  "wa: 'Hi! I’m interested in The Game Christmas Special or Link Up (March–May). I have a few questions before signing up:'"),
 ("etiqueta: 'Cursos'", "etiqueta: 'Courses'"),

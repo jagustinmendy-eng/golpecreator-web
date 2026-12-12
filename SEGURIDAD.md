@@ -4,30 +4,17 @@ Qué es la web: un sitio **estático** (HTML + CSS + un único script propio + L
 No hay backend, base de datos, API propia, cookies, `localStorage`/`sessionStorage`, Service Worker, analítica ni `package.json`.
 La preinscripción la gestiona **Google Forms** (enlace + iframe opcional) y el contacto va por **WhatsApp** (`wa.me`) e Instagram.
 
-## Qué se cambió
+## Medidas aplicadas
 
-| # | Cambio | Por qué |
-|---|--------|---------|
-| 1 | `rel="noopener noreferrer"` en los 26 enlaces con `target="_blank"` | Evita *tabnabbing* y no envía la URL de la web a terceros. |
-| 2 | Función `esc()` y escape de todos los datos que se pintan con `innerHTML` (baterías y guía BCN) | Hoy los datos son fijos y no hay XSS explotable, pero si un día se cargan de una hoja de cálculo o un JSON externo, un `<script>` o `onerror=` en un campo se ejecutaría. |
-| 3 | Content-Security-Policy por `<meta>` (generada en `src/build.sh`, con la huella sha256 del script) | Si alguien consiguiera inyectar HTML, el navegador no ejecutará scripts ajenos ni cargará recursos de otros dominios. |
-| 4 | `<meta name="referrer" content="strict-origin-when-cross-origin">` | Equivalente a `Referrer-Policy`. |
-| 5 | Fuentes de Google (Fredoka, Inter, Press Start 2P, Permanent Marker) alojadas en `assets/fonts/google/` | Ya no se envía la IP de cada visitante a Google al cargar la página (RGPD) y se elimina una dependencia externa. |
-| 6 | `sandbox` + `referrerpolicy` en el iframe de Google Forms | Limita lo que el formulario incrustado puede hacer sobre la página. |
-| 7 | Texto de privacidad junto al formulario (ES/EN) | Explica para qué se usan los datos, que no hay cobro ni reserva y cómo pedir el borrado. |
-| 8 | `src/build.sh`, `src/traducir.py`, `src/guia-datos.py` usan rutas del propio repositorio | Antes dependían de `/mnt/project-files/web`, que ya no existe. |
+- `rel="noopener noreferrer"` en todos los enlaces con `target="_blank"` (evita *tabnabbing* y no envía la URL a terceros).
+- `esc()` en todo lo que se pinta con `innerHTML` (baterías y guía BCN). Hoy los datos son fijos; protege si algún día vienen de una hoja o un JSON.
+- Content-Security-Policy por `<meta>`, generada por `src/seguridad.py` al final de `src/build.sh`. El script de la página va en `assets/app.js` / `assets/app.en.js`, así que la CSP no permite ningún script en línea.
+- Referrer-Policy por `<meta>` y en el iframe del formulario.
+- Fuentes de Google alojadas en `assets/fonts/google/`: la web no conecta con Google al cargar (RGPD).
+- `sandbox` en el iframe de Google Forms: limita lo que el formulario incrustado puede hacer sobre la página (no puede navegar la pestaña principal ni lanzar descargas).
+- Aviso de privacidad junto al formulario (ES/EN): para qué se usan los datos, sin cobro ni reserva, cómo pedir el borrado.
 
-Regenerar la web tras cualquier cambio en `src/index.html`: `bash src/build.sh` (necesita Node y Python 3).
-
-## Política CSP actual
-
-```
-default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self' 'unsafe-inline';
-font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://docs.google.com;
-connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests
-```
-
-`style-src 'unsafe-inline'` se mantiene porque el CSS de Tailwind va incrustado en `<style>` y Lucide pone atributos de estilo; no permite ejecutar código.
+Regenerar la web tras cualquier cambio en `src/index.html`: `bash src/build.sh` (necesita Node y Python 3). Si se añade un servicio externo nuevo (YouTube, mapa, analítica…), hay que añadir su dominio a la CSP en `src/seguridad.py`.
 
 ## Límites de GitHub Pages (cabeceras HTTP)
 
