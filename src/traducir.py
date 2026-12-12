@@ -4,7 +4,7 @@
 # las frases en español que hayan quedado sin traducir.
 import json, re, os, sys
 
-WEB = '/mnt/project-files/web'
+WEB = os.environ.get('WEB') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repo
 s = open(f'{WEB}/index.html').read()
 
 T = [
@@ -157,6 +157,8 @@ T = [
 ('Rellenar aquí', 'Fill in here'),
 ('Ocultar formulario', 'Hide form'),
 ('El formulario se abre en Google Forms, en una pestaña nueva. Si prefieres, puedes rellenarlo aquí mismo.', 'The form opens in Google Forms in a new tab (in Spanish). If you prefer, you can fill it in right here.'),
+('<strong>Tus datos:</strong> los recibe solo Golpe Creator a través de Google Forms y los usamos únicamente para contactarte sobre tu preinscripción. Preinscribirte no reserva plaza ni genera ningún cobro. Puedes pedirnos que los borremos por WhatsApp.',
+ '<strong>Your data:</strong> only Golpe Creator receives it, through Google Forms, and we use it solely to contact you about your sign-up. Signing up doesn’t book a place or charge you anything. You can ask us to delete it on WhatsApp.'),
 ('¿Dudas antes de rellenarlo?', 'Questions before filling it in?'),
 ('Escríbenos por WhatsApp y te respondemos en persona. El mensaje ya va preparado según lo que hayas elegido.', 'Message us on WhatsApp and a real person will answer. The message is pre-filled based on what you chose. We speak English!'),
 ('Formulario de preinscripción de Golpe Creator', 'Golpe Creator sign-up form'),
@@ -229,7 +231,7 @@ T = [
 ("'Caja Tama Club Jam 13\" × 5\"'", "'Tama Club Jam 13\" × 5\" snare'"),
 ('Toms 10", 12" y 14"', 'Toms 10", 12" and 14"'), ('Toms 12", 13" y 16"', 'Toms 12", 13" and 16"'), ('Toms 10" × 7" y 14" × 7"', 'Toms 10" × 7" and 14" × 7"'),
 ("precio: '120 €'", "precio: '€120'"), ("precio: '130 €'", "precio: '€130'"), ("precio: '90 €'", "precio: '€90'"),
-('alt="Batería ${k.nombre}"', 'alt="${k.nombre} drum kit"'),
+('alt="Batería ${esc(k.nombre)}"', 'alt="${esc(k.nombre)} drum kit"'),
 ('>por evento<', '>per event<'),
 ("wa('Hola! Me interesa alquilar la batería ' + k.nombre + ' (' + k.precio + ' por evento). ¿Tenéis disponibilidad para esta fecha?: ')",
  "wa('Hi! I’d like to rent the ' + k.nombre + ' drum kit (' + k.precio + ' per event). Is it available on this date?: ')"),
