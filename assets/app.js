@@ -11,7 +11,7 @@ const OPCIONES = {
   game: {
     etiqueta: 'Plazas limitadas',
     titulo: 'Link Up · Experiencia de bandas',
-    texto: 'The Game Especial Navidad: 3 ensayos en enero + show el 4 de febrero por 75 € (antes 105 €). Link Up (marzo a mayo 2027): 12 ensayos, grabación, contenido y concierto; 270 € en efectivo, 2 pagos de 150 € o 105 €/mes. Al confirmar tu banda te pedimos una seña, que se descuenta del total.',
+    texto: 'The Game Especial Navidad: 3 ensayos en enero + show el 4 de febrero por 75 € (antes 105 €). Link Up (marzo a mayo 2027): 12 ensayos, grabación y concierto; 270 € en efectivo, 2 pagos de 150 € o 105 €/mes. Al confirmar tu banda te pedimos una seña, que se descuenta del total.',
     wa: 'Hola! Me interesa The Game Especial Navidad o Link Up (marzo a mayo). Tengo algunas dudas antes de preinscribirme:'
   },
   produccion: {

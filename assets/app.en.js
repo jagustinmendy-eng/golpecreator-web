@@ -11,7 +11,7 @@ const OPCIONES = {
   game: {
     etiqueta: 'Limited places',
     titulo: 'Link Up · Band experience',
-    texto: 'The Game Christmas Special: 3 rehearsals in January + show on 4 February for €75 (was €105). Link Up (March to May 2027): 12 rehearsals, recording, content and a concert; €270 in cash, 2 payments of €150 or €105/month. Once your band is confirmed we ask for a deposit, which is deducted from the total.',
+    texto: 'The Game Christmas Special: 3 rehearsals in January + show on 4 February for €75 (was €105). Link Up (March to May 2027): 12 rehearsals, recording and a concert; €270 in cash, 2 payments of €150 or €105/month. Once your band is confirmed we ask for a deposit, which is deducted from the total.',
     wa: 'Hi! I’m interested in The Game Christmas Special or Link Up (March–May). I have a few questions before signing up:'
   },
   produccion: {
