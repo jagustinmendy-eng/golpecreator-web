@@ -66,8 +66,8 @@ T = [
 ('Salas, locales y estudios', 'Venues, rooms and studios'),
 # ---------- the game: demo (especial navidad) ----------
 ('Golpe Creator presenta', 'Golpe Creator presents'),
-('The Game <span class="text-naranja">Demo de Navidad</span> · <span class="hidden sm:inline">Ensayos en enero + show el 4/2:</span> 75 € <s class="opacity-60">150 €</s> <span class="hidden sm:inline">· Jugando la Demo, 25% de descuento en el juego completo de marzo</span>',
- 'The Game <span class="text-naranja">Christmas Demo</span> · <span class="hidden sm:inline">Rehearsals in January + show on 4 Feb:</span> €75 <s class="opacity-60">€150</s> <span class="hidden sm:inline">· Play the Demo and get 25% off the full game in March</span>'),
+('The Game <span class="text-naranja">Demo de Navidad</span> · <span class="hidden sm:inline">Ensayos en enero + show el 4/2:</span> 75 € <s class="opacity-60">150 €</s>',
+ 'The Game <span class="text-naranja">Christmas Demo</span> · <span class="hidden sm:inline">Rehearsals in January + show on 4 Feb:</span> €75 <s class="opacity-60">€150</s>'),
 ('Prueba la <strong class="text-crema">Demo de The Game</strong> con el <strong class="text-crema">Especial de Navidad</strong> y desbloquea el descuento para el juego completo en marzo.',
  'Try the <strong class="text-crema">The Game Demo</strong> with the <strong class="text-crema">Christmas Special</strong> and unlock the discount for the full game in March.'),
 ('Especial Navidad · Ensayos en enero + show en vivo', 'Christmas Special · Rehearsals in January + live show'),
