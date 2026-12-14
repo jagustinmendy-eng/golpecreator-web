@@ -213,8 +213,11 @@ tailwind.config = {
       <img src="assets/navidad-borde.png" alt="" class="pixel block w-full" aria-hidden="true">
       <div class="bg-[#ffc627] px-6 pt-4 text-center text-bosque-900">
         <div class="bonus mx-auto max-w-xl text-center">
-          <p class="font-pixel text-[10px] uppercase text-rojo sm:text-xs"><span class="blink" aria-hidden="true">★</span> Bonus desbloqueado</p>
-          <p class="font-pixel mt-3 text-lg leading-snug sm:text-2xl">-25% en el juego completo</p>
+          <p class="font-pixel text-[10px] uppercase text-rojo sm:text-xs"><span class="blink" aria-hidden="true">★</span> Especial Navidad · usa tu descuento</p>
+          <ul class="mx-auto mt-4 inline-flex flex-col items-start gap-2 text-left">
+            <li class="flex items-center gap-3"><i data-lucide="flame" class="h-7 w-7 shrink-0 text-naranja"></i><span class="font-pixel text-sm leading-snug sm:text-xl">-50% en la Demo</span></li>
+            <li class="flex items-center gap-3"><i data-lucide="flame" class="h-7 w-7 shrink-0 text-naranja"></i><span class="font-pixel text-sm leading-snug sm:text-xl">-25% en The Game</span></li>
+          </ul>
           <p class="mt-2 text-sm">Al jugar la Demo desbloqueas un <strong>25% de descuento</strong> para The Game completo de marzo: <strong>270 €</strong> en vez de 360 € en pago único, o <strong>2 pagos de 150 €</strong> en vez de 200 €.</p>
         </div>
         <p class="font-pixel mt-8 text-xl text-[#175550] sm:text-3xl">¿ESTÁS LISTO?</p>
@@ -267,14 +270,21 @@ tailwind.config = {
       <span class="text-2xl" aria-hidden="true">🎮</span><span>¿Primera partida? Juega la Demo en enero por 75 € y desbloquea un 25% de descuento</span><i data-lucide="arrow-right" class="h-5 w-5 shrink-0"></i>
     </a>
 
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto]">
     <div class="aparece mx-auto max-w-3xl text-center">
       <img src="assets/corredor.png" alt="" aria-hidden="true" class="mx-auto mb-6 h-28 w-auto sm:h-40" width="700" height="516">
       <p class="font-pixel text-[10px] uppercase text-mostaza sm:text-xs">Golpe Creator presenta</p>
-      <h2 class="font-pixel mt-5 text-5xl leading-tight text-crema [text-shadow:5px_5px_0_#d3302a] sm:text-8xl">THE GAME</h2>
+      <h2 class="font-pixel mt-5 text-5xl leading-tight text-crema [text-shadow:5px_5px_0_#d3302a] sm:text-8xl lg:text-7xl">THE GAME</h2>
       <p class="mt-5 font-display text-2xl font-bold uppercase text-mostaza sm:text-3xl">Una experiencia de bandas de 3 meses</p>
       <p class="cinta-r mt-4 inline-block bg-crema px-3 py-1 font-display text-sm uppercase text-bosque-900">Juego completo: marzo, abril y mayo 2027</p>
       <p class="mt-6 text-lg text-crema/90">Formamos bandas con músicos de <strong>experiencia, gustos y horarios compatibles</strong>. Juntos preparáis un repertorio, lo grabamos y lo presentáis en vivo. Cada mes es un nivel, y al final os espera el jefe final: <strong>el escenario</strong>.</p>
       <p class="font-pixel mt-8 text-[10px] uppercase text-crema sm:text-xs"><span class="blink" aria-hidden="true">▶</span> Press start <span class="blink" aria-hidden="true">◀</span></p>
+    </div>
+    <!-- vídeo de la campaña (feed de Instagram) -->
+    <figure class="aparece mx-auto w-full max-w-[280px] lg:max-w-[300px]">
+      <div class="pantalla p-2"><video class="relative block aspect-[9/16] w-full" src="assets/the-game-promo.mp4" poster="assets/the-game-promo.jpg" autoplay muted loop playsinline aria-label="Vídeo de la campaña: Especial Navidad, -50% en la Demo y -25% en The Game"></video></div>
+      <figcaption class="font-pixel mt-5 text-center text-[10px] uppercase text-mostaza">Vida completa · dale play</figcaption>
+    </figure>
     </div>
 
     <!-- mapa de niveles -->
