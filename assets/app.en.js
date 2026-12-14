@@ -120,6 +120,7 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu
 const paginas = [...document.querySelectorAll('.pagina')];
 const pills = [...document.querySelectorAll('.pill-sec')];
 function ir(hash, suave) {
+  if (hash === '#link-up') hash = '#the-game';   // enlaces antiguos
   const el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
   const pag = el ? el.closest('.pagina') : null;
   const fija = el && !pag && !el.closest('.portada');   // resumen o contacto: visibles siempre

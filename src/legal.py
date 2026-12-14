@@ -60,7 +60,7 @@ aviso = f'''<h1>Aviso legal</h1>
 <h2>1. Titular de la web</h2>
 <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), estos son los datos del titular de golpecreator.es:</p>
 {titular_es}
-<p>Actividad: espacio musical en Poblenou (Barcelona) con alquiler de salas de ensayo, clases de música, cursos, grabación de ensayos, alquiler de baterías y experiencias de bandas (Link Up y The Game).</p>
+<p>Actividad: espacio musical en Poblenou (Barcelona) con alquiler de salas de ensayo, clases de música, cursos, grabación de ensayos, alquiler de baterías y experiencias de bandas (The Game).</p>
 <h2>2. Uso de la web</h2>
 <p>La web es informativa. Al navegarla te comprometes a usarla de forma lícita y a no dañarla ni intentar acceder a partes no públicas. Los precios y condiciones publicados son orientativos y pueden cambiar; los que valen son los que te confirmemos por escrito al reservar o al confirmar tu plaza.</p>
 <h2>3. Preinscripciones y reservas</h2>
