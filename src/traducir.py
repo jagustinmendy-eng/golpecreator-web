@@ -30,7 +30,7 @@ T = [
 ('Pedir ubicación por WhatsApp', 'Ask for the location on WhatsApp'),
 ("Hola! ¿Me pasáis la ubicación de la sala para ir a ensayar/grabar?", "Hi! Could you send me the location of the room so I can come and rehearse/record?"),
 ('¿Te gustaría ser parte de <span', 'Would you like to be part of <span'),
-('>una banda</span><br class="hidden sm:block"> y tocar en un <span', '>a band</span><br class="hidden sm:block"> and play a <span'),
+('>una banda</span>', '>a band</span>'), ('<span class="mt-3 block">y tocar en un</span>', '<span class="mt-3 block">and play a</span>'),
 ('>show en vivo?</span>', '>live show?</span>'),
 ('>Backline completo<', '>Full backline<'),
 # ---------- portada y resumen ----------
