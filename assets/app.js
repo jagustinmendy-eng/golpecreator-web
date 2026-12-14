@@ -150,6 +150,15 @@ addEventListener('popstate', () => ir(location.hash));
 addEventListener('hashchange', () => ir(location.hash));
 ir(location.hash);
 
+// Movimiento tipo vídeo de campaña: cada bloque .anim arranca al verse
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.anim .a-type').forEach(el => el.style.setProperty('--n', el.textContent.length));
+  const ioJuego = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('jugando'); ioJuego.unobserve(e.target); } }), { threshold: 0.25 });
+  document.querySelectorAll('.anim').forEach(el => ioJuego.observe(el));
+} else {
+  document.querySelectorAll('.anim').forEach(el => el.classList.remove('anim'));
+}
+
 // Animaciones al hacer scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('.aparece').forEach(el => io.observe(el));
