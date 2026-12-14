@@ -23,7 +23,7 @@ CSP = "; ".join([
     "font-src 'self'",                      # fuentes alojadas en assets/fonts
     "media-src 'self'",                     # vídeos de la sala
     "connect-src 'self'",
-    "frame-src https://docs.google.com",    # formulario de Google Forms embebido
+    "frame-src 'none'",                     # sin iframes (el formulario se abre en Google Forms)
     "form-action 'none'",                   # la web no tiene formularios propios
     "base-uri 'none'",
     "object-src 'none'",

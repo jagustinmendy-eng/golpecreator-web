@@ -6,60 +6,11 @@ const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // Enlaces de WhatsApp con mensaje prellenado
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); });
 
-// ---------- Preinscripción ----------
-const OPCIONES = {
-  game: {
-    etiqueta: 'Plazas limitadas',
-    titulo: 'Link Up · Experiencia de bandas',
-    texto: 'The Game Especial Navidad: 3 ensayos en enero + show el 4 de febrero por 75 € (antes 105 €). Link Up (marzo a mayo 2027): 12 ensayos, grabación y concierto; 270 € en efectivo, 2 pagos de 150 € o 105 €/mes. Al confirmar tu banda te pedimos una seña, que se descuenta del total.',
-    wa: 'Hola! Me interesa The Game Especial Navidad o Link Up (marzo a mayo). Tengo algunas dudas antes de preinscribirme:'
-  },
-  produccion: {
-    etiqueta: 'Cursos',
-    titulo: 'Producción musical',
-    texto: 'Aprende a grabar, producir y dar forma a tus canciones. Déjanos tus datos y te contamos fechas, contenidos y precio del próximo curso.',
-    wa: 'Hola! Me interesan los cursos de producción musical. ¿Cuándo empieza el próximo?'
-  },
-  consulta: {
-    etiqueta: 'Sala y estudio',
-    titulo: 'Consulta, alquiler o grabación',
-    texto: '¿Quieres reservar sala, alquilar una batería o grabar un ensayo o tu próximo tema? Indícalo en el formulario o escríbenos directamente y te pasamos disponibilidad.',
-    wa: 'Hola! Quiero consultar por alquiler de sala / batería / grabación en Golpe Creator.'
-  }
-};
-const opBtns = document.querySelectorAll('.opcion');
-function elegir(key) {
-  const o = OPCIONES[key]; if (!o) return;
-  opBtns.forEach(b => { const on = b.dataset.opcion === key; b.classList.toggle('tab-activa', on); b.setAttribute('aria-selected', on); });
-  document.getElementById('op-etiqueta').textContent = o.etiqueta;
-  document.getElementById('op-titulo').textContent = o.titulo;
-  document.getElementById('op-texto').textContent = o.texto;
-  document.getElementById('btn-wa-op').href = wa(o.wa);
-}
-opBtns.forEach(b => b.addEventListener('click', () => elegir(b.dataset.opcion)));
-document.querySelectorAll('[data-elige]').forEach(a => a.addEventListener('click', () => elegir(a.dataset.elige)));
-elegir('game');
-
 // Clases: WhatsApp directo según instrumento
 const selInst = document.getElementById('instrumento');
 const btnWaClases = document.getElementById('btn-wa-clases');
 const actWaClases = () => { btnWaClases.href = wa(`Hola! Me interesan las clases de ${selInst.value.toLowerCase()}. ¿Qué horarios tenéis disponibles?`); };
 selInst.addEventListener('change', actWaClases); actWaClases();
-
-// Formulario embebido (se carga solo al pedirlo)
-const panel = document.getElementById('form-embebido');
-const iframe = document.getElementById('iframe-form');
-const btnVer = document.getElementById('btn-ver-aqui');
-function toggleForm(abrir) {
-  const show = abrir ?? panel.classList.contains('hidden');
-  if (show && !iframe.src) iframe.src = iframe.dataset.src;
-  panel.classList.toggle('hidden', !show);
-  btnVer.setAttribute('aria-expanded', show);
-  btnVer.querySelector('span').textContent = show ? 'Ocultar formulario' : 'Rellenar aquí';
-  if (show) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-btnVer.addEventListener('click', () => toggleForm());
-document.getElementById('btn-cerrar-form').addEventListener('click', () => toggleForm(false));
 
 // ---------- Baterías ----------
 const KITS = [
