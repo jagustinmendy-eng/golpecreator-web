@@ -151,7 +151,7 @@ T = [
 ('Hola! Soy estudiante y me gustaría saber el descuento para The Game.', 'Hi! I’m a student and I’d like to know about the student discount for The Game.'),
 ('Consulta el descuento para estudiantes', 'Ask about the student discount'),
 ('Preinscribirme a The Game', 'Sign me up for The Game'),
-('Press start', 'Press start'), ('>Instrucciones<', '>How to play<'),
+('Press start', 'Press start'), ('Press start: preinscribirme a The Game', 'Press start: sign me up for The Game'), ('>Instrucciones<', '>How to play<'),
 ('>Te preinscribes<', '>You sign up<'), ('Gratis, en 3 minutos.', 'Free, in 3 minutes.'),
 ('>Armamos la banda<', '>We build the band<'), ('Según nivel, gustos y horarios.', 'By level, taste and schedule.'),
 ('>Ensayáis y grabáis<', '>You rehearse and record<'), ('12 semanas de proceso creativo.', '12 weeks of creative process.'),
