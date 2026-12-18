@@ -129,6 +129,9 @@ tailwind.config = {
   .nivel-t { font-family:"Press Start 2P",monospace; font-size:18px; text-transform:uppercase; }
   .nivel-m { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
   .nivel-d { font-size:14px; opacity:.85; }
+  .nivel-show { align-self:flex-start; font-family:"Press Start 2P",monospace; font-size:10px; line-height:1.5; text-transform:uppercase; background:#d3302a; color:#efe8d6; padding:.45rem .6rem; box-shadow:3px 3px 0 #10291d; animation: parpadeo-show 1.6s steps(2) infinite; }
+  @keyframes parpadeo-show { 50% { background:#10291d; color:#ffc627; } }
+  @media (prefers-reduced-motion: reduce) { .nivel-show { animation:none; } }
   @media (min-width:1024px) { .mapa .nivel:not(:last-child)::after { content:"▶"; position:absolute; right:-1.05rem; top:50%; transform:translateY(-50%); color:#e3a62b; font-size:14px; z-index:1; } }
   .item { display:flex; gap:.75rem; }
   .item-i { margin-top:.1rem; display:flex; height:2.5rem; width:2.5rem; flex-shrink:0; align-items:center; justify-content:center; background:#e3a62b; color:#10291d; box-shadow: 0 0 0 3px #efe8d6; }
@@ -212,6 +215,11 @@ tailwind.config = {
       <span class="mt-2 block font-mano text-5xl normal-case leading-[0.9] text-rojo [text-shadow:3px_3px_0_#efe8d6] sm:text-8xl xl:text-9xl">show en vivo?</span>
     </h1>
     <p class="mx-auto mt-5 max-w-xl text-lg text-crema/85">Salas de ensayo, clases y una comunidad de músicos en Poblenou. Prueba la <strong class="text-crema">Demo de The Game</strong> con el <strong class="text-crema">Especial de Navidad</strong> y desbloquea el descuento para el juego completo en marzo.</p>
+
+    <!-- imagen de presentación: Papá Noel en la sala -->
+    <figure class="mx-auto mt-10 max-w-3xl overflow-hidden rounded-3xl border-4 border-bosque-900 sombra-dura">
+      <img class="block aspect-video w-full object-cover" src="assets/the-game-papa-noel.jpg" srcset="assets/the-game-papa-noel-960.jpg 960w, assets/the-game-papa-noel.jpg 1672w" sizes="(min-width: 800px) 768px, 100vw" width="1672" height="941" decoding="async" alt="Papá Noel con gafas de sol y baquetas en la sala de ensayo de Golpe Creator, junto a una batería y un árbol de Navidad: Presentamos Golpe Creator">
+    </figure>
 
     <!-- The Game · DEMO (Especial Navidad, estética pixel art) -->
     <div id="navidad" class="relative mx-auto mt-10 max-w-3xl text-left scroll-mt-44 lg:scroll-mt-28 overflow-hidden rounded-3xl border-4 border-bosque-900 sombra-dura">
@@ -317,7 +325,7 @@ tailwind.config = {
     <div class="anim mt-16">
       <h3 class="a-blur font-pixel text-center text-sm uppercase text-mostaza sm:text-base">Mapa de niveles</h3>
       <ol class="mapa mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <li style="--d:0.30s" class="a-pop nivel nivel-demo"><span class="nivel-n">Nivel 0</span><span class="nivel-t">Demo</span><span class="nivel-m">Experiencia express</span><span class="nivel-d">Especial Navidad: ensayos en enero y show el 4 de febrero.</span></li>
+        <li style="--d:0.30s" class="a-pop nivel nivel-demo"><span class="nivel-n">Nivel 0</span><span class="nivel-t">Demo</span><span class="nivel-m">Experiencia express</span><span class="nivel-show">🎤 + Show en vivo</span><span class="nivel-d">Especial Navidad: ensayos en enero y <strong>show en vivo el 4 de febrero</strong>.</span></li>
         <li style="--d:0.55s" class="a-pop nivel"><span class="nivel-n">Nivel 1</span><span class="nivel-t">Marzo</span><span class="nivel-m">4 ensayos</span><span class="nivel-d">Conocéis a vuestra banda y elegís repertorio.</span></li>
         <li style="--d:0.80s" class="a-pop nivel"><span class="nivel-n">Nivel 2</span><span class="nivel-t">Abril</span><span class="nivel-m">4 ensayos</span><span class="nivel-d">Subís de nivel con los profes y grabamos un ensayo.</span></li>
         <li style="--d:1.05s" class="a-pop nivel"><span class="nivel-n">Nivel 3</span><span class="nivel-t">Mayo</span><span class="nivel-m">4 ensayos</span><span class="nivel-d">Último nivel: dejáis el show listo.</span></li>

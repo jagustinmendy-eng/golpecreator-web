@@ -109,6 +109,9 @@
   .nivel-t { font-family:"Press Start 2P",monospace; font-size:18px; text-transform:uppercase; }
   .nivel-m { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
   .nivel-d { font-size:14px; opacity:.85; }
+  .nivel-show { align-self:flex-start; font-family:"Press Start 2P",monospace; font-size:10px; line-height:1.5; text-transform:uppercase; background:#d3302a; color:#efe8d6; padding:.45rem .6rem; box-shadow:3px 3px 0 #10291d; animation: parpadeo-show 1.6s steps(2) infinite; }
+  @keyframes parpadeo-show { 50% { background:#10291d; color:#ffc627; } }
+  @media (prefers-reduced-motion: reduce) { .nivel-show { animation:none; } }
   @media (min-width:1024px) { .mapa .nivel:not(:last-child)::after { content:"▶"; position:absolute; right:-1.05rem; top:50%; transform:translateY(-50%); color:#e3a62b; font-size:14px; z-index:1; } }
   .item { display:flex; gap:.75rem; }
   .item-i { margin-top:.1rem; display:flex; height:2.5rem; width:2.5rem; flex-shrink:0; align-items:center; justify-content:center; background:#e3a62b; color:#10291d; box-shadow: 0 0 0 3px #efe8d6; }
@@ -192,6 +195,11 @@
       <span class="mt-2 block font-mano text-5xl normal-case leading-[0.9] text-rojo [text-shadow:3px_3px_0_#efe8d6] sm:text-8xl xl:text-9xl">live show?</span>
     </h1>
     <p class="mx-auto mt-5 max-w-xl text-lg text-crema/85">Rehearsal rooms, lessons and a community of musicians in Poblenou. Try the <strong class="text-crema">The Game Demo</strong> with the <strong class="text-crema">Christmas Special</strong> and unlock the discount for the full game in March.</p>
+
+    <!-- imagen de presentación: Papá Noel en la sala -->
+    <figure class="mx-auto mt-10 max-w-3xl overflow-hidden rounded-3xl border-4 border-bosque-900 sombra-dura">
+      <img class="block aspect-video w-full object-cover" src="../assets/the-game-papa-noel.jpg" srcset="../assets/the-game-papa-noel-960.jpg 960w, assets/the-game-papa-noel.jpg 1672w" sizes="(min-width: 800px) 768px, 100vw" width="1672" height="941" decoding="async" alt="Santa Claus with sunglasses and drumsticks in the Golpe Creator rehearsal room, next to a drum kit and a Christmas tree: Introducing Golpe Creator">
+    </figure>
 
     <!-- The Game · DEMO (Christmas Special, estética pixel art) -->
     <div id="navidad" class="relative mx-auto mt-10 max-w-3xl text-left scroll-mt-44 lg:scroll-mt-28 overflow-hidden rounded-3xl border-4 border-bosque-900 sombra-dura">
@@ -297,7 +305,7 @@
     <div class="anim mt-16">
       <h3 class="a-blur font-pixel text-center text-sm uppercase text-mostaza sm:text-base">Level map</h3>
       <ol class="mapa mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <li style="--d:0.30s" class="a-pop nivel nivel-demo"><span class="nivel-n">Level 0</span><span class="nivel-t">Demo</span><span class="nivel-m">Express experience</span><span class="nivel-d">Christmas Special: rehearsals in January and a show on 4 February.</span></li>
+        <li style="--d:0.30s" class="a-pop nivel nivel-demo"><span class="nivel-n">Level 0</span><span class="nivel-t">Demo</span><span class="nivel-m">Express experience</span><span class="nivel-show">🎤 + Live show</span><span class="nivel-d">Christmas Special: rehearsals in January and a <strong>live show on 4 February</strong>.</span></li>
         <li style="--d:0.55s" class="a-pop nivel"><span class="nivel-n">Level 1</span><span class="nivel-t">March</span><span class="nivel-m">4 rehearsals</span><span class="nivel-d">You meet your band and choose your setlist.</span></li>
         <li style="--d:0.80s" class="a-pop nivel"><span class="nivel-n">Level 2</span><span class="nivel-t">April</span><span class="nivel-m">4 rehearsals</span><span class="nivel-d">You level up with the teachers and we record a rehearsal.</span></li>
         <li style="--d:1.05s" class="a-pop nivel"><span class="nivel-n">Level 3</span><span class="nivel-t">May</span><span class="nivel-m">4 rehearsals</span><span class="nivel-d">Last level: you get the show ready.</span></li>
