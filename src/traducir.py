@@ -10,11 +10,11 @@ s = open(f'{WEB}/index.html').read()
 T = [
 # ---------- head ----------
 ('<html lang="es"', '<html lang="en"'),
-('Forma tu banda en Barcelona · Sala de ensayo y clases | Golpe Creator', 'Join a band in Barcelona · Rehearsal room and music lessons | Golpe Creator'),
-('Golpe Creator · Forma tu banda en Barcelona', 'Golpe Creator · Join a band in Barcelona'),
+('Buscar banda en Barcelona · Combos, ensambles y clases | Golpe Creator', 'Find a band in Barcelona · Combos, ensembles and music lessons | Golpe Creator'),
+('Golpe Creator · Buscar banda en Barcelona', 'Golpe Creator · Find a band in Barcelona'),
 ('<meta property="og:locale" content="es_ES">', '<meta property="og:locale" content="en_GB">'),
-('¿Buscas banda en Barcelona? Te unimos con otros músicos en ensambles y combos, ensayáis en nuestra sala de Poblenou y tocáis en vivo. También clases de música y alquiler de salas.',
- 'Looking for a band in Barcelona? We match you with other musicians in bands and ensembles, you rehearse in our Poblenou studio and play live. Plus music lessons and rehearsal room rental.'),
+('¿Buscas banda en Barcelona? Te unimos con músicos de tu nivel y tus gustos, formáis banda, ensayáis cada semana con profesores en Poblenou y tocáis en un show en vivo. También clases de música.',
+ 'Looking for a band in Barcelona? We match you with musicians of your level and taste, you form a band, rehearse weekly with teachers in Poblenou and play a live show. Plus music lessons.'),
 ('Ensaya, aprende y sube al escenario con otros músicos. Salas equipadas, clases y The Game.', 'Rehearse, learn and get on stage with other musicians. Equipped rooms, lessons and The Game.'),
 # ---------- cabecera ----------
 ('Especial Navidad', 'Christmas Special'),
@@ -37,7 +37,7 @@ T = [
 ('>Backline completo<', '>Full backline<'),
 # ---------- portada y resumen ----------
 ('>Inicio<', '>Home<'),
-('Salas de ensayo, clases y una comunidad de músicos en Poblenou, Barcelona.', 'Rehearsal rooms, lessons and a community of musicians in Poblenou, Barcelona.'),
+('Formamos bandas, damos clases y creamos comunidad entre músicos en Poblenou, Barcelona.', 'We form bands, give lessons and build a community of musicians in Poblenou, Barcelona.'),
 ('Marzo, abril y mayo 2027', 'March, April and May 2027'),
 ('Formamos tu banda con músicos compatibles: <strong>12 ensayos</strong> con profes, <strong>grabación</strong> de un ensayo y <strong>concierto en vivo</strong>.', 'We put your band together with compatible musicians: <strong>12 rehearsals</strong> with teachers, a <strong>recorded</strong> rehearsal and a <strong>live concert</strong>.'),
 ('>completa<', '>full<'),
@@ -298,7 +298,7 @@ T = [
 ('¿Cuántas veces hiciste esa pregunta y no se concretó? Escríbenos y lo hacemos realidad.', 'How many times have you asked that and it never happened? Message us and let’s make it real.'),
 ('Hola Golpe Creator! Quiero más información 🙂', 'Hi Golpe Creator! I’d like more information 🙂'),
 ('Ir al formulario de preinscripción', 'Go to the sign-up form'),
-('Bandas y ensambles · Salas de ensayo · Clases de música · Grabación', 'Bands & ensembles · Rehearsal rooms · Music lessons · Recording'),
+('Buscar banda · Combos y ensambles · Clases de música · Grabación', 'Find a band · Combos & ensembles · Music lessons · Recording'),
 # ---------- preguntas frecuentes (SEO) ----------
 ('Buscar banda <span', 'Find a band <span'),
 ('normal-case text-mostaza">en Barcelona</span></h2>', 'normal-case text-mostaza">in Barcelona</span></h2>'),
@@ -312,10 +312,9 @@ T = [
 ('¿Necesito tener banda o un nivel concreto?', 'Do I need a band or a specific level?'),
 ('No hace falta venir con banda: la formamos nosotros. En la preinscripción nos cuentas tu experiencia y te agrupamos con músicos de nivel parecido, para que todos disfrutéis y aprendáis.',
  "You don't need to bring a band: we put it together. When you sign up you tell us about your experience and we group you with musicians of a similar level, so everyone enjoys it and learns."),
-('¿Dónde puedo ensayar con mi banda en Barcelona?', 'Where can I rehearse with my band in Barcelona?'),
-('En nuestras salas de ensayo de Poblenou, equipadas con backline completo, para bandas de hasta 6 músicos, dúos, clases y estudio individual. Puedes reservar horas sueltas, bonos o packs mensuales. Mira las ',
- 'In our Poblenou rehearsal rooms, fully equipped with backline, for bands of up to 6 musicians, duos, lessons and solo practice. Book single hours, bundles or monthly packs. See the '),
-('>tarifas de alquiler de salas</a>', '>room rental rates</a>'),
+('¿Cuándo empiezan las bandas?', 'When do the bands start?'),
+('Puedes empezar con la Demo de Navidad: ensayos en enero y show en vivo el 4 de febrero de 2027. El juego completo va de marzo a mayo de 2027 y termina con un concierto. Mira ',
+ 'You can start with the Christmas Demo: rehearsals in January and a live show on 4 February 2027. The full game runs from March to May 2027 and ends with a gig. See '),
 ('¿Dais clases de música?', 'Do you give music lessons?'),
 ('Sí, clases de batería, guitarra, bajo, teclado, saxofón y voz, además de cursos de producción musical. Mira las ',
  'Yes: drums, guitar, bass, keyboard, saxophone and voice lessons, plus music production courses. See '),
