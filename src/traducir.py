@@ -112,6 +112,28 @@ T = [
 ('Formamos bandas con músicos de <strong>experiencia, gustos y horarios compatibles</strong>. Juntos preparáis un repertorio, lo grabamos y lo presentáis en vivo. Ensayáis cada semana durante tres meses y termináis donde toca: <strong>en el escenario</strong>.',
  'We put bands together with musicians of <strong>matching experience, taste and schedules</strong>. Together you build a setlist, we record it and you play it live. You rehearse every week for three months and finish where it counts: <strong>on stage</strong>.'),
 ('Mes a mes', 'Month by month'),
+# ---------- batería tocable y "Arma tu banda" ----------
+('>Ponte a tocar<', '>Have a go<'),
+('Esta batería suena: dale a los parches y a los platos.', 'This kit makes real sound: hit the drums and the cymbals.'),
+(' También suena con las letras de tu teclado.', ' The letters on your keyboard work too.'),
+('aria-label="Batería para tocar"', 'aria-label="Playable drum kit"'),
+('aria-label="Bombo"', 'aria-label="Kick drum"'), ('aria-label="Caja"', 'aria-label="Snare"'), ('aria-label="Charles"', 'aria-label="Hi-hat"'),
+('aria-label="Tom agudo"', 'aria-label="High tom"'), ('aria-label="Tom medio"', 'aria-label="Mid tom"'), ('aria-label="Tom base"', 'aria-label="Floor tom"'),
+('>Arma tu banda<', '>Build your band<'),
+('Suma músicos y escucha cómo encajan. Si dejas libre la batería, la tocas tú ahí arriba.', 'Add musicians and hear how they fit together. Leave the drums free and you can play them yourself, just above.'),
+('<span class="musico-n">Baterista</span>', '<span class="musico-n">Drummer</span>'), ('<span class="musico-n">Bajista</span>', '<span class="musico-n">Bassist</span>'),
+('<span class="musico-n">Guitarrista</span>', '<span class="musico-n">Guitarist</span>'), ('<span class="musico-n">Tecladista</span>', '<span class="musico-n">Keys</span>'),
+('<span class="no">Sumar</span><span class="si">Sonando</span>', '<span class="no">Add</span><span class="si">Playing</span>'),
+('>Charles<b', '>Hi-hat<b'), ('>Caja<b', '>Snare<b'), ('>Bombo<b', '>Kick<b'),
+('>Sigue el ritmo<', '>Follow the beat<'), ('>Preinscribirme<', '>Sign up<'), ('20 segundos con bajo, guitarra y teclado. La batería la pones tú.', '20 seconds with bass, guitar and keys. You bring the drums.'),
+("empezar: 'Sigue el ritmo', parar: 'Parar', repetir: 'Otra vez'", "empezar: 'Follow the beat', parar: 'Stop', repetir: 'Again'"),
+("durante: 'Toca cada pieza cuando su cuadrado llegue a la marca.', bien: '¡Bien!', antes: 'Antes', tarde: 'Tarde', listos: 'Listos…'", "durante: 'Hit each piece when its square reaches the mark.', bien: 'Nice!', antes: 'Early', tarde: 'Late', listos: 'Ready…'"),
+("'Eso es tener ritmo. Hay una banda esperándote.'", "'That is real rhythm. There is a band waiting for you.'"),
+("'Buen pulso. Con una banda y cada semana de ensayo, imagínate.'", "'Good pulse. Imagine it with a band and weekly rehearsals.'"),
+("'El ritmo se entrena, y en banda se aprende mucho antes.'", "'Rhythm takes practice, and you learn it much faster in a band.'"),
+('>Quiero mi banda<', '>I want my band<'), ('>Parar<', '>Stop<'),
+("'Empieza por quien quieras.', 'Ya suena algo. ¿A quién sumas?', 'Dúo en marcha. Suma a otro.', 'Casi está: falta uno.', '¡Esto ya es una banda! En The Game la formas con músicos de verdad.'",
+ "'Start with anyone you like.', 'Something is playing. Who joins next?', 'You have a duo. Add another.', 'Almost there: one to go.', 'Now that is a band! In The Game you form one with real musicians.'"),
 ('<span class="nivel-n">Enero</span>', '<span class="nivel-n">January</span>'),
 ('<span class="nivel-n">Mes 1</span>', '<span class="nivel-n">Month 1</span>'),
 ('<span class="nivel-n">Mes 2</span>', '<span class="nivel-n">Month 2</span>'),
@@ -534,7 +556,7 @@ s = s.replace(".replace(/^Grabación de ensayo en /, '')", ".replace(/^Rehearsal
 # ---------- rutas, idioma y hreflang ----------
 s = s.replace('<link rel="canonical" href="https://golpecreator.es/">', '<link rel="canonical" href="https://golpecreator.es/en/">')
 s = s.replace('<meta property="og:url" content="https://golpecreator.es/">', '<meta property="og:url" content="https://golpecreator.es/en/">')
-s = s.replace("url('assets/", "url('../assets/").replace('"assets/', '"../assets/').replace("'assets/", "'../assets/")
+s = s.replace("url('assets/", "url('../assets/").replace('"assets/', '"../assets/').replace("'assets/", "'../assets/").replace('w, assets/', 'w, ../assets/')
 s = re.sub(r'<a href="en/" hreflang="en" lang="en" (class="[^"]*") aria-label="English version">EN</a>',
            r'<a href="../" hreflang="es" lang="es" \1 aria-label="Versión en español">ES</a>', s)
 s = s.replace('<meta name="claude:search"', '<meta name="claude:search"')
