@@ -127,6 +127,9 @@ function ir(hash, suave) {
     paginas.forEach(p => { p.hidden = p !== pag; });
     document.querySelectorAll('.portada').forEach(x => { x.hidden = !!pag; });
     document.getElementById('volver').hidden = !pag;
+    const hueco = (pag || document.getElementById('inicio')).querySelector('[data-hueco-kit]');   // la batería, en la portada y en The Game
+    if (hueco) hueco.append(document.getElementById('bloque-kit'));
+    dispatchEvent(new Event('cambio-pagina'));   // corta la música
     document.querySelectorAll('[data-tile]').forEach(t => { t.hidden = !!pag && t.dataset.tile === pag.id; });
     document.querySelector('.res-portada').hidden = !!pag;
     document.querySelector('.res-pagina').hidden = !pag;
@@ -215,8 +218,9 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
   const golpes = {};
   const sonido = p => golpes[p] || (golpes[p] = SONIDOS[p]());
 
-  // ----- Pistas de la banda: 4 compases en bucle (Mi menor, Do, Sol, Re), sincronizadas -----
-  const PULSO = .6, SEMI = PULSO / 4, COMPASES = 4, LARGO = Math.round(PULSO * 4 * COMPASES * SR);   // 100 pulsos por minuto
+  // ----- Pistas de la banda: 8 compases en bucle, sincronizadas -----
+  // Melodía: "En la gruta del rey de la montaña" (Edvard Grieg, 1875; dominio público), en arreglo rock propio
+  const PULSO = 60 / 112, SEMI = PULSO / 4, COMPASES = 8, LARGO = Math.round(PULSO * 4 * COMPASES * SR);   // 112 pulsos por minuto
   const hz = n => 440 * Math.pow(2, (n - 69) / 12);
   // Mezcla un sonido en la pista; lo que pasa del final vuelve al principio y el bucle no se nota
   const mezclar = (pista, d, paso, vol) => { const o = Math.round(paso * SEMI * SR); for (let i = 0; i < d.length; i++) pista[(o + i) % LARGO] += d[i] * vol; };
@@ -232,50 +236,64 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
     }
     return d;
   };
-  const RAIZ = [40, 36, 43, 38];                                                  // Mi, Do, Sol, Re
-  const ACORDE = [[64, 67, 71], [64, 67, 72], [62, 67, 71], [62, 66, 69]];
+  // Notas repetidas: se calculan una sola vez
+  const memo = {}, una = (clave, f) => memo[clave] || (memo[clave] = f());
+  // [corchea, nota (0 = si), duración en corcheas]
+  const FRASE_A = [[0, 0, 1], [1, 2, 1], [2, 3, 1], [3, 5, 1], [4, 7, 1], [5, 3, 1], [6, 7, 2]], FRASE_B = FRASE_A.map(([k, n, d]) => [k, [7, 9, 10, 12, 14, 10, 14][k], d]);
+  const MELODIA = [
+    FRASE_A,
+    [[0, 6, 1], [1, 2, 1], [2, 6, 2], [4, 5, 1], [5, 1, 1], [6, 5, 2]],
+    [...FRASE_A.slice(0, 6), [6, 7, 1], [7, 12, 1]],
+    [[0, 10, 1], [1, 7, 1], [2, 3, 1], [3, 7, 1], [4, 10, 4]],
+    FRASE_B,
+    [[0, 15, 1], [1, 11, 1], [2, 15, 2], [4, 14, 1], [5, 11, 1], [6, 14, 2]],
+    FRASE_B,
+    [[0, 15, 1], [1, 11, 1], [2, 15, 2], [4, 14, 4]],
+  ];
+  const BAJOS = [[35, 35], [37, 36], [35, 35], [38, 38], [30, 30], [38, 30], [30, 30], [38, 30]];   // nota del bajo en cada medio compás
   const PISTAS = {
     bateria: () => {
       const p = new Float32Array(LARGO);
       for (let c = 0; c < COMPASES; c++) {
-        const o = c * 16;
-        [0, 7, 10].forEach(k => mezclar(p, sonido('bombo'), o + k, .9));
-        [4, 12].forEach(k => mezclar(p, sonido('caja'), o + k, .8));
-        for (let k = 0; k < 16; k += 2) mezclar(p, sonido('charles'), o + k, k % 4 ? .55 : .85);
+        const o = c * 16, relleno = c === 7;
+        (relleno ? [0] : [0, 8, 10]).forEach(k => mezclar(p, sonido('bombo'), o + k, .9));
+        (relleno ? [4] : [4, 12]).forEach(k => mezclar(p, sonido('caja'), o + k, .8));
+        for (let k = 0; k < (relleno ? 8 : 16); k += 2) mezclar(p, sonido('charles'), o + k, k % 4 ? .55 : .85);
       }
-      mezclar(p, sonido('crash'), 0, .5);
-      [['tom1', 60], ['tom1', 61], ['tom2', 62], ['base', 63]].forEach(([s, k]) => mezclar(p, sonido(s), k, .7));
+      mezclar(p, sonido('crash'), 0, .5); mezclar(p, sonido('crash'), 64, .5);
+      [['caja', 120], ['caja', 121], ['tom1', 122], ['tom1', 123], ['tom2', 124], ['tom2', 125], ['base', 126], ['base', 127]].forEach(([s, k]) => mezclar(p, sonido(s), k, .7));
       return normal(p, .8);
     },
     bajo: () => {
       const p = new Float32Array(LARGO);
-      RAIZ.forEach((r, c) => [[0, 0, 3], [3, 0, 2], [6, 0, 1.5], [7, 0, 2.5], [10, 12, 1.8], [12, 7, 2], [14, 10 - (c === 1 || c === 2 ? -1 : 0), 1.8]].forEach(([k, i, dur]) => {
-        const nota = r + i, d = cuerda(nota, dur * SEMI, 1400, .996);
-        normal(d, .8); let f = 0;
+      const toque = nota => una('b' + nota, () => {
+        const d = normal(cuerda(nota, 1.8 * SEMI, 1400, .996), .8); let f = 0;
         for (let j = 0; j < d.length; j++) { f += TAU * hz(nota) / SR; d[j] += .5 * Math.sin(f) * Math.min(1, j / 200) * Math.min(1, (d.length - j) / 900); }
-        mezclar(p, d, c * 16 + k, .7);
-      }));
+        return d;
+      });
+      BAJOS.forEach((par, c) => par.forEach((r, m) => [0, 2, 4, 6].forEach(k => mezclar(p, toque(k === 6 ? r + 7 : r), c * 16 + m * 8 + k, k % 4 ? .55 : .7))));
       return normal(p, .75);
     },
     guitarra: () => {
       const p = new Float32Array(LARGO);
-      RAIZ.forEach((r, c) => [[0, 5.5, 1], [6, 1, .7], [8, 1.6, .8], [10, 3.5, 1], [14, 1.6, .8]].forEach(([k, dur, v]) => {
-        [12, 19, 24].forEach((i, n) => mezclar(p, cuerda(r + i, dur * SEMI, 5000, .998), c * 16 + k + n * .05, v));
-      }));
+      const toque = (n, d) => una(`g${n}-${d}`, () => cuerda(n, d * 2 * SEMI * .92, 5000, .998));
+      MELODIA.forEach((comp, c) => comp.forEach(([k, n, d]) => [[47, 1], [59, .8]].forEach(([oct, v]) => mezclar(p, toque(oct + n, d), c * 16 + k * 2, v))));   // melodía en octavas
       normal(p, 1);
       const lp1 = pasaBajos(3600), lp2 = pasaBajos(5200), hp = pasaAltos(110);
       // Amplificador saturado. La primera vuelta solo prepara los filtros, para que el bucle no haga clic
-      for (let vuelta = 0; vuelta < 2; vuelta++) for (let i = 0; i < LARGO; i++) { const y = lp2(lp1(Math.tanh(7 * hp(p[i])))); if (vuelta) p[i] = y; }
+      for (let vuelta = 0; vuelta < 2; vuelta++) for (let i = 0; i < LARGO; i++) { const y = lp2(lp1(Math.tanh(6 * hp(p[i])))); if (vuelta) p[i] = y; }
       return normal(p, .5);
     },
     teclado: () => {
       const p = new Float32Array(LARGO);
-      const tecla = (nota, seg) => { const d = crear(seg + .25), f = TAU * hz(nota) / SR; for (let i = 0; i < d.length; i++) { const t = i / SR; d[i] = Math.sin(f * i + 1.4 * Math.exp(-t / .25) * Math.sin(f * i) + .25 * Math.exp(-t / .04) * Math.sin(f * 14 * i)) * Math.min(1, t / .003) * Math.exp(-t / .9) * (t > seg ? Math.exp(-(t - seg) / .05) : 1); } return d; };
-      ACORDE.forEach((a, c) => {
-        [[0, 3.5], [6, 2], [11, 3]].forEach(([k, dur]) => a.forEach(n => mezclar(p, tecla(n, dur * SEMI), c * 16 + k, .5)));
-        [[4, a[2] + 12], [9, a[1] + 12], [14, a[0] + 12], [15, a[1] + 12]].forEach(([k, n]) => mezclar(p, tecla(n, 1.5 * SEMI), c * 16 + k, .45));
+      const tecla = (nota, d) => una(`t${nota}-${d}`, () => {
+        const seg = d * 2 * SEMI * .8, x = crear(seg + .2), f = TAU * hz(nota) / SR;
+        for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] = (Math.sin(f * i) + .5 * Math.sin(2 * f * i) + .3 * Math.sin(3 * f * i) + .15 * Math.sin(4 * f * i)) * Math.min(1, t / .004) * (t > seg ? Math.exp(-(t - seg) / .04) : 1); }   // órgano
+        return x;
       });
-      return normal(p, .5);
+      MELODIA.forEach((comp, c) => comp.forEach(([k, n, d]) => mezclar(p, tecla(71 + n, d), c * 16 + k * 2, .5)));
+      BAJOS.forEach((par, c) => par.forEach((r, m) => [0, 7].forEach(i => mezclar(p, tecla((r < 34 ? r + 24 : r + 12) + i, 3.6), c * 16 + m * 8, .22))));   // colchón de quintas
+      return normal(p, .45);
     },
   };
   const pistas = {};
@@ -328,7 +346,7 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
     g.addEventListener('click', e => { if (e.detail === 0) golpear(g); });   // lectores de pantalla
   });
 
-  // ----- Sigue el ritmo: 8 compases (unos 20 segundos) sobre el bajo, la guitarra y el teclado -----
+  // ----- Sigue el ritmo: cuenta y 8 compases (unos 20 segundos) sobre el bajo, la guitarra y el teclado -----
   const $ = id => document.getElementById(id);
   const pistaR = $('ritmo-pista'), finR = $('ritmo-fin'), btnR = $('ritmo-btn'), ctaR = $('ritmo-cta'), avisoR = $('ritmo-aviso'), ayudaR = $('ritmo-ayuda');
   const T = { empezar: 'Sigue el ritmo', parar: 'Parar', repetir: 'Otra vez', ayuda: ayudaR.textContent, durante: 'Toca cada pieza cuando su cuadrado llegue a la marca.', bien: '¡Bien!', antes: 'Antes', tarde: 'Tarde', listos: 'Listos…' };
@@ -438,8 +456,9 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
   botones.forEach(b => b.addEventListener('click', () => { terminarRitmo(false); b.setAttribute('aria-pressed', String(!activo(b))); pintar(); cuandoSuene(ajustar); }));
   parar.addEventListener('click', () => { apagar(); botones[0].focus({ preventScroll: true }); });
   pintar();
-  // Silencio al salir de The Game o al cambiar de pestaña
-  new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) { apagar(); terminarRitmo(false); } }).observe(document.getElementById('the-game'));
+  // Silencio al cambiar de sección, al alejarse de The Game o al cambiar de pestaña
+  addEventListener('cambio-pagina', () => { apagar(); terminarRitmo(false); });
+  new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) apagar(); }).observe(document.getElementById('the-game'));
   document.addEventListener('visibilitychange', () => { if (document.hidden) { apagar(); terminarRitmo(false); } });
   // Prepara las pistas poco a poco cuando la persona se acerca, para que suenen al instante
   const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); Object.keys(PISTAS).forEach((n, i) => setTimeout(() => pista(n), 400 + 250 * i)); } }, { rootMargin: '300px' });

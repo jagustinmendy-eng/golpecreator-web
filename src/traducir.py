@@ -125,7 +125,7 @@ T = [
 ('<span class="musico-n">Guitarrista</span>', '<span class="musico-n">Guitarist</span>'), ('<span class="musico-n">Tecladista</span>', '<span class="musico-n">Keys</span>'),
 ('<span class="no">Sumar</span><span class="si">Sonando</span>', '<span class="no">Add</span><span class="si">Playing</span>'),
 ('>Charles<b', '>Hi-hat<b'), ('>Caja<b', '>Snare<b'), ('>Bombo<b', '>Kick<b'),
-('>Sigue el ritmo<', '>Follow the beat<'), ('>Preinscribirme<', '>Sign up<'), ('20 segundos con bajo, guitarra y teclado. La batería la pones tú.', '20 seconds with bass, guitar and keys. You bring the drums.'),
+('>Sigue el ritmo<', '>Follow the beat<'), ('>Preinscribirme<', '>Sign up<'), ('20 segundos sobre un clásico de Grieg en versión rock. La batería la pones tú.', '20 seconds over a Grieg classic, rock style. You bring the drums.'),
 ("empezar: 'Sigue el ritmo', parar: 'Parar', repetir: 'Otra vez'", "empezar: 'Follow the beat', parar: 'Stop', repetir: 'Again'"),
 ("durante: 'Toca cada pieza cuando su cuadrado llegue a la marca.', bien: '¡Bien!', antes: 'Antes', tarde: 'Tarde', listos: 'Listos…'", "durante: 'Hit each piece when its square reaches the mark.', bien: 'Nice!', antes: 'Early', tarde: 'Late', listos: 'Ready…'"),
 ("'Eso es tener ritmo. Hay una banda esperándote.'", "'That is real rhythm. There is a band waiting for you.'"),
