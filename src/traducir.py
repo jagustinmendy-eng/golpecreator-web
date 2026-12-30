@@ -80,7 +80,6 @@ T = [
 ('>-50% en la Demo<', '>-50% off the Demo<'), ('>-25% en The Game<', '>-25% off The Game<'),
 ('Vídeo de la campaña: Especial Navidad, -50% en la Demo y -25% en The Game', 'Campaign video: Christmas Special, -50% off the Demo and -25% off The Game'),
 ('Especial Navidad · The Game', 'Christmas Special · The Game'),
-('Vídeo de presentación de Golpe Creator: The Game, Especial Navidad', 'Golpe Creator introduction video: The Game, Christmas Special'),
 ('Papá Noel con gafas de sol y baquetas en la sala de ensayo de Golpe Creator, junto a una batería y un árbol de Navidad: Presentamos Golpe Creator',
  'Santa Claus with sunglasses and drumsticks in the Golpe Creator rehearsal room, next to a drum kit and a Christmas tree: Introducing Golpe Creator'),
 ('Al hacer la Demo consigues un <strong>25% de descuento</strong> en la experiencia completa de marzo: <strong>270 €</strong> en vez de 360 € en pago único, o <strong>2 pagos de 150 €</strong> en vez de 200 €.',
