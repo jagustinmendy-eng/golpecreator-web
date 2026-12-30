@@ -4,6 +4,7 @@ Web de Golpe Creator (Poblenou, Barcelona): The Game, clases, tarifas de sala, a
 
 - `index.html` + `assets/`: la web publicada (GitHub Pages).
 - `src/index.html`: fuente con Tailwind por configuración; `src/build.sh` genera `index.html` con el CSS compilado.
+- `juego/`: el videojuego "Busca tu banda" (golpecreator.es/juego). Son archivos ya compilados: no los edites a mano ni los toca `src/build.sh`. Lleva su propia CSP y no usa cookies ni servicios externos; la partida se guarda en el navegador de cada persona.
 
 ## Compilar y seguridad
 
