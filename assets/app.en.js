@@ -127,6 +127,9 @@ function ir(hash, suave) {
     paginas.forEach(p => { p.hidden = p !== pag; });
     document.querySelectorAll('.portada').forEach(x => { x.hidden = !!pag; });
     document.getElementById('volver').hidden = !pag;
+    const hueco = (pag || document.getElementById('inicio')).querySelector('[data-hueco-kit]');   // la batería, en la portada y en The Game
+    if (hueco) hueco.append(document.getElementById('bloque-kit'));
+    dispatchEvent(new Event('cambio-pagina'));   // corta la música
     document.querySelectorAll('[data-tile]').forEach(t => { t.hidden = !!pag && t.dataset.tile === pag.id; });
     document.querySelector('.res-portada').hidden = !!pag;
     document.querySelector('.res-pagina').hidden = !pag;
@@ -161,6 +164,306 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // Animaciones al hacer scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+
+// ---------- The Game: batería tocable, "Sigue el ritmo" y "Arma tu banda" ----------
+// Todo el sonido se genera aquí (sin archivos de audio): cada golpe y cada pista son cálculos sobre un AudioBuffer.
+(() => {
+  const kit = document.getElementById('kit');
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!kit || !AC) return;
+  const SR = 44100, TAU = Math.PI * 2;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ruido = () => Math.random() * 2 - 1;
+  const crear = seg => new Float32Array(Math.round(seg * SR));
+  const normal = (d, pico) => { let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); for (let i = 0; i < d.length; i++) d[i] *= pico / m; return d; };
+  // Filtros de un polo sobre la marcha
+  const pasaBajos = fc => { const a = 1 - Math.exp(-TAU * fc / SR); let y = 0; return x => (y += a * (x - y)); };
+  const pasaAltos = fc => { const lp = pasaBajos(fc); return x => x - lp(x); };
+
+  // ----- Sonidos de la batería -----
+  const membrana = (seg, f0, f1, caidaF, caida, golpe) => {
+    const d = crear(seg), lp = pasaBajos(2500); let fase = 0;
+    for (let i = 0; i < d.length; i++) {
+      const t = i / SR; fase += TAU * (f1 + (f0 - f1) * Math.exp(-t / caidaF)) / SR;
+      d[i] = Math.tanh(1.6 * Math.sin(fase) * Math.exp(-t / caida)) + lp(ruido()) * golpe * Math.exp(-t / .012);
+      d[i] *= Math.min(1, (seg - t) / .03);
+    }
+    return d;
+  };
+  const metal = (seg, caida, parciales, corte, brillo, ping) => {
+    const d = crear(seg), h1 = pasaAltos(corte), h2 = pasaAltos(corte), fases = parciales.map(() => Math.random());
+    for (let i = 0; i < d.length; i++) {
+      const t = i / SR; let m = 0;
+      parciales.forEach((f, k) => { m += (fases[k] = (fases[k] + f / SR) % 1) < .5 ? 1 : -1; });
+      const x = h2(h1(m / parciales.length * (1 - brillo) + ruido() * brillo));
+      d[i] = x * Math.exp(-t / caida) * Math.min(1, (seg - t) / .05) + (ping ? ping * (Math.sin(TAU * 3170 * t) + .6 * Math.sin(TAU * 4730 * t)) * Math.exp(-t / .22) : 0);
+    }
+    return d;
+  };
+  const F = [2051, 3079, 3691, 4127, 5333, 6217];
+  const SONIDOS = {
+    bombo: () => normal(membrana(.5, 170, 48, .035, .16, .9), .95),
+    caja: () => {
+      const d = crear(.32), hp = pasaAltos(1400), lp = pasaBajos(9000);
+      for (let i = 0; i < d.length; i++) { const t = i / SR; d[i] = (.55 * Math.sin(TAU * 190 * t + 2 * (1 - Math.exp(-t / .02))) + .3 * Math.sin(TAU * 335 * t)) * Math.exp(-t / .055) + lp(hp(ruido())) * .9 * Math.exp(-t / .085); }
+      return normal(d, .8);
+    },
+    tom1: () => normal(membrana(.55, 270, 168, .05, .17, .5), .75),
+    tom2: () => normal(membrana(.6, 215, 128, .055, .2, .5), .78),
+    base: () => normal(membrana(.8, 150, 82, .06, .27, .5), .85),
+    charles: () => normal(metal(.14, .035, F, 7000, .45, 0), .38),
+    crash: () => normal(metal(2.2, .55, F.map(f => f * .83), 3800, .65, 0), .5),
+    ride: () => normal(metal(1.6, .4, F.map(f => f * .94), 5200, .3, .05), .4),
+  };
+  const golpes = {};
+  const sonido = p => golpes[p] || (golpes[p] = SONIDOS[p]());
+
+  // ----- Pistas de la banda: 8 compases en bucle, sincronizadas -----
+  // Melodía: "En la gruta del rey de la montaña" (Edvard Grieg, 1875; dominio público), en arreglo rock propio
+  const PULSO = 60 / 112, SEMI = PULSO / 4, COMPASES = 8, LARGO = Math.round(PULSO * 4 * COMPASES * SR);   // 112 pulsos por minuto
+  const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+  // Mezcla un sonido en la pista; lo que pasa del final vuelve al principio y el bucle no se nota
+  const mezclar = (pista, d, paso, vol) => { const o = Math.round(paso * SEMI * SR); for (let i = 0; i < d.length; i++) pista[(o + i) % LARGO] += d[i] * vol; };
+  // Cuerda pulsada (Karplus-Strong)
+  const cuerda = (nota, seg, brillo, apaga) => {
+    const d = crear(seg), per = SR / hz(nota) - .5, n = Math.floor(per), frac = per - n, buf = new Float32Array(n + 1), lp = pasaBajos(brillo);
+    for (let i = 0; i <= n; i++) buf[i] = lp(ruido());
+    let p = 0, previo = 0;
+    for (let i = 0; i < d.length; i++) {
+      const sig = (p + 1) % (n + 1), x = buf[sig] * (1 - frac) + buf[p] * frac;   // retardo con fracción: afinado
+      d[i] = x * Math.min(1, (d.length - i) / 900);
+      buf[p] = (x + previo) * .5 * apaga; previo = x; p = sig;
+    }
+    return d;
+  };
+  // Notas repetidas: se calculan una sola vez
+  const memo = {}, una = (clave, f) => memo[clave] || (memo[clave] = f());
+  // [corchea, nota (0 = si), duración en corcheas]
+  const FRASE_A = [[0, 0, 1], [1, 2, 1], [2, 3, 1], [3, 5, 1], [4, 7, 1], [5, 3, 1], [6, 7, 2]], FRASE_B = FRASE_A.map(([k, n, d]) => [k, [7, 9, 10, 12, 14, 10, 14][k], d]);
+  const MELODIA = [
+    FRASE_A,
+    [[0, 6, 1], [1, 2, 1], [2, 6, 2], [4, 5, 1], [5, 1, 1], [6, 5, 2]],
+    [...FRASE_A.slice(0, 6), [6, 7, 1], [7, 12, 1]],
+    [[0, 10, 1], [1, 7, 1], [2, 3, 1], [3, 7, 1], [4, 10, 4]],
+    FRASE_B,
+    [[0, 15, 1], [1, 11, 1], [2, 15, 2], [4, 14, 1], [5, 11, 1], [6, 14, 2]],
+    FRASE_B,
+    [[0, 15, 1], [1, 11, 1], [2, 15, 2], [4, 14, 4]],
+  ];
+  const BAJOS = [[35, 35], [37, 36], [35, 35], [38, 38], [30, 30], [38, 30], [30, 30], [38, 30]];   // nota del bajo en cada medio compás
+  const PISTAS = {
+    bateria: () => {
+      const p = new Float32Array(LARGO);
+      for (let c = 0; c < COMPASES; c++) {
+        const o = c * 16, relleno = c === 7;
+        (relleno ? [0] : [0, 8, 10]).forEach(k => mezclar(p, sonido('bombo'), o + k, .9));
+        (relleno ? [4] : [4, 12]).forEach(k => mezclar(p, sonido('caja'), o + k, .8));
+        for (let k = 0; k < (relleno ? 8 : 16); k += 2) mezclar(p, sonido('charles'), o + k, k % 4 ? .55 : .85);
+      }
+      mezclar(p, sonido('crash'), 0, .5); mezclar(p, sonido('crash'), 64, .5);
+      [['caja', 120], ['caja', 121], ['tom1', 122], ['tom1', 123], ['tom2', 124], ['tom2', 125], ['base', 126], ['base', 127]].forEach(([s, k]) => mezclar(p, sonido(s), k, .7));
+      return normal(p, .8);
+    },
+    bajo: () => {
+      const p = new Float32Array(LARGO);
+      const toque = nota => una('b' + nota, () => {
+        const d = normal(cuerda(nota, 1.8 * SEMI, 1400, .996), .8); let f = 0;
+        for (let j = 0; j < d.length; j++) { f += TAU * hz(nota) / SR; d[j] += .5 * Math.sin(f) * Math.min(1, j / 200) * Math.min(1, (d.length - j) / 900); }
+        return d;
+      });
+      BAJOS.forEach((par, c) => par.forEach((r, m) => [0, 2, 4, 6].forEach(k => mezclar(p, toque(k === 6 ? r + 7 : r), c * 16 + m * 8 + k, k % 4 ? .55 : .7))));
+      return normal(p, .75);
+    },
+    guitarra: () => {
+      const p = new Float32Array(LARGO);
+      const toque = (n, d) => una(`g${n}-${d}`, () => cuerda(n, d * 2 * SEMI * .92, 5000, .998));
+      MELODIA.forEach((comp, c) => comp.forEach(([k, n, d]) => [[47, 1], [59, .8]].forEach(([oct, v]) => mezclar(p, toque(oct + n, d), c * 16 + k * 2, v))));   // melodía en octavas
+      normal(p, 1);
+      const lp1 = pasaBajos(3600), lp2 = pasaBajos(5200), hp = pasaAltos(110);
+      // Amplificador saturado. La primera vuelta solo prepara los filtros, para que el bucle no haga clic
+      for (let vuelta = 0; vuelta < 2; vuelta++) for (let i = 0; i < LARGO; i++) { const y = lp2(lp1(Math.tanh(6 * hp(p[i])))); if (vuelta) p[i] = y; }
+      return normal(p, .5);
+    },
+    teclado: () => {
+      const p = new Float32Array(LARGO);
+      const tecla = (nota, d) => una(`t${nota}-${d}`, () => {
+        const seg = d * 2 * SEMI * .8, x = crear(seg + .2), f = TAU * hz(nota) / SR;
+        for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] = (Math.sin(f * i) + .5 * Math.sin(2 * f * i) + .3 * Math.sin(3 * f * i) + .15 * Math.sin(4 * f * i)) * Math.min(1, t / .004) * (t > seg ? Math.exp(-(t - seg) / .04) : 1); }   // órgano
+        return x;
+      });
+      MELODIA.forEach((comp, c) => comp.forEach(([k, n, d]) => mezclar(p, tecla(71 + n, d), c * 16 + k * 2, .5)));
+      BAJOS.forEach((par, c) => par.forEach((r, m) => [0, 7].forEach(i => mezclar(p, tecla((r < 34 ? r + 24 : r + 12) + i, 3.6), c * 16 + m * 8, .22))));   // colchón de quintas
+      return normal(p, .45);
+    },
+  };
+  const pistas = {};
+  const pista = n => pistas[n] || (pistas[n] = PISTAS[n]());
+
+  // ----- Motor de audio (se crea con el primer toque: los navegadores no dejan sonar antes) -----
+  let ctx, salida, pendiente = [];
+  const cache = new Map();
+  const buffer = d => { if (!cache.has(d)) { const b = ctx.createBuffer(1, d.length, SR); b.getChannelData(0).set(d); cache.set(d, b); } return cache.get(d); };
+  const motor = () => {
+    if (ctx) return;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* iPhone antiguo */ }   // que suene con el iPhone en silencio
+    ctx = new AC({ latencyHint: 'interactive' });
+    salida = ctx.createDynamicsCompressor(); salida.threshold.value = -14; salida.ratio.value = 4; salida.connect(ctx.destination);
+    const sala = ctx.createConvolver(), nivel = ctx.createGain(), ir = crear(.45);                                    // un poco de sala
+    for (let i = 0; i < ir.length; i++) ir[i] = ruido() * Math.exp(-i / SR / .09);
+    sala.buffer = buffer(ir); nivel.gain.value = .16; sala.connect(nivel).connect(salida); salida.sala = sala;
+    ctx.onstatechange = vaciar;
+  };
+  const vaciar = () => { if (ctx.state !== 'running') return; const cola = pendiente; pendiente = []; cola.forEach(x => { if (performance.now() - x.t < 600) x.f(); }); };
+  // En el móvil el permiso para sonar llega al levantar el dedo: lo tocado mientras tanto queda en espera
+  const cuandoSuene = f => { motor(); if (ctx.state === 'running') f(); else { pendiente.push({ f, t: performance.now() }); ctx.resume().catch(() => {}); } };
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, () => { if (ctx && ctx.state !== 'running' && pendiente.length) ctx.resume().catch(() => {}); }));
+  const sonar = p => cuandoSuene(() => {
+    const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = buffer(sonido(p)); s.playbackRate.value = 1 + ruido() * .015; g.gain.value = .85 + Math.random() * .15;
+    s.connect(g); g.connect(salida); g.connect(salida.sala); s.start();
+  });
+
+  // ----- Batería: dedo, ratón y teclado -----
+  const chispas = document.getElementById('chispas');
+  const piezas = [...kit.querySelectorAll('.pieza')];
+  const PLATOS = { crash: 7, ride: -7, charles: 0 };
+  const golpear = g => {
+    const p = g.dataset.pieza; sonar(p); if (ritmo) puntuar(p);
+    const dib = g.querySelector('.dib');
+    if (!dib.animate) return;
+    if (quieto) { dib.animate([{ filter: 'brightness(1.4)' }, { filter: 'none' }], 150); return; }
+    dib.animate(PLATOS[p] ? [{ transform: `rotate(${PLATOS[p]}deg)` }, { transform: `rotate(${-PLATOS[p] / 2}deg)` }, { transform: 'none' }] : [{ transform: 'translateY(2px) scale(1.03,.95)', filter: 'brightness(1.3)' }, { transform: 'none', filter: 'none' }], { duration: PLATOS[p] ? 420 : 140, easing: 'steps(4)' });
+    const b = dib.getBBox(), x = b.x + b.width / 2, y = p === 'bombo' ? b.y + b.height / 2 : b.y + 4;
+    for (let i = 0; i < 6; i++) {
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'), a = Math.PI * (1.1 + .8 * i / 5), l = b.width / 2 + 4 + Math.random() * 8;
+      r.setAttribute('width', 3); r.setAttribute('height', 3); r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('fill', ['#ffc627', '#ea5a1f', '#efe8d6'][i % 3]);
+      chispas.append(r);
+      r.animate([{ transform: `translate(${Math.cos(a) * l * .5}px,${Math.sin(a) * 6}px)`, opacity: 1 }, { transform: `translate(${Math.cos(a) * l}px,${Math.sin(a) * 18}px)`, opacity: 0 }], { duration: 320, easing: 'steps(6)' }).onfinish = () => r.remove();
+    }
+  };
+  piezas.forEach(g => {
+    g.addEventListener('pointerdown', e => { if (e.button) return; if (e.pointerType === 'mouse') e.preventDefault(); golpear(g); });
+    g.addEventListener('click', e => { if (e.detail === 0) golpear(g); });   // lectores de pantalla
+  });
+
+  // ----- Sigue el ritmo: cuenta y 8 compases (unos 20 segundos) sobre el bajo, la guitarra y el teclado -----
+  const $ = id => document.getElementById(id);
+  const pistaR = $('ritmo-pista'), finR = $('ritmo-fin'), btnR = $('ritmo-btn'), ctaR = $('ritmo-cta'), avisoR = $('ritmo-aviso'), ayudaR = $('ritmo-ayuda');
+  const T = { empezar: 'Follow the beat', parar: 'Stop', repetir: 'Again', ayuda: ayudaR.textContent, durante: 'Hit each piece when its square reaches the mark.', bien: 'Nice!', antes: 'Early', tarde: 'Late', listos: 'Ready…' };
+  const RESULTADO = [[.85, 'That is real rhythm. There is a band waiting for you.'], [.5, 'Good pulse. Imagine it with a band and weekly rehearsals.'], [0, 'Rhythm takes practice, and you learn it much faster in a band.']];
+  const GOLPES = [];   // { c: carril, k: semicorchea }
+  { const b = 'bombo', c = 'caja', h = 'charles';
+    const simple = [[0, b], [4, c], [8, b], [12, c]], medio = [[0, b], [4, c], [8, b], [10, b], [12, c]], lleno = [[0, b], [2, h], [4, c], [6, h], [8, b], [10, h], [12, c], [14, h]];
+    [simple, simple, medio, medio, lleno, lleno, lleno, [[0, b], [4, c], [8, b], [10, c], [12, c], [14, c]]].forEach((comp, i) => comp.forEach(([k, p]) => GOLPES.push({ c: p, k: 16 + i * 16 + k }))); }   // el compás 0 es la cuenta
+  const MARGEN = .14, VER = 2.4;   // segundos de margen y de antelación con la que se ve cada golpe
+  let ritmo = null;
+  const ahora = () => ctx.currentTime - (ctx.outputLatency || 0) - ritmo.inicio;   // lo que se está oyendo en este momento
+  const avisar = (txt, bien) => { avisoR.textContent = txt; avisoR.style.color = bien ? '#ffc627' : '#efe8d6'; };
+  const puntuar = p => {
+    const t = ahora();
+    const n = ritmo.notas.filter(x => x.c === p && !x.hecha && Math.abs(x.t - t) < .3).sort((a, b) => Math.abs(a.t - t) - Math.abs(b.t - t))[0];
+    if (!n) return;
+    n.hecha = true;
+    if (Math.abs(n.t - t) <= MARGEN) { ritmo.aciertos++; n.el.remove(); avisar(T.bien, true); }
+    else { n.el.classList.add('fallo'); avisar(t < n.t ? T.antes : T.tarde); }
+  };
+  const cuadro = () => {
+    if (!ritmo) return;
+    const t = ahora(), pxs = (pistaR.clientWidth - 92) / VER;
+    ritmo.notas.forEach(n => {
+      const d = n.t - t;
+      if (!n.hecha && d < -MARGEN) { n.hecha = true; n.el.classList.add('fallo'); avisar(T.tarde); }
+      n.el.style.visibility = d < VER && d > -.35 ? 'visible' : 'hidden';
+      n.el.style.transform = `translateX(${(d * pxs).toFixed(1)}px)`;
+    });
+    if (t > ritmo.final) { terminarRitmo(true); return; }
+    ritmo.raf = requestAnimationFrame(cuadro);
+  };
+  const terminarRitmo = completo => {
+    if (!ritmo) return;
+    const { aciertos, notas, fuentes, raf } = ritmo; ritmo = null;
+    cancelAnimationFrame(raf);
+    fuentes.forEach(({ s, g }) => { g.gain.setTargetAtTime(0, ctx.currentTime, completo ? .15 : .03); s.stop(ctx.currentTime + (completo ? 1 : .25)); });
+    notas.forEach(n => n.el.remove());
+    pistaR.hidden = true; kit.classList.remove('ritmo-activo'); finR.hidden = ctaR.hidden = !completo;
+    btnR.textContent = completo ? T.repetir : T.empezar;
+    ayudaR.textContent = completo ? '' : T.ayuda;
+    if (completo) { $('ritmo-n').textContent = `${aciertos} / ${notas.length}`; $('ritmo-frase').textContent = RESULTADO.find(r => aciertos / notas.length >= r[0])[1]; }
+  };
+  const empezarRitmo = () => {
+    apagar();
+    finR.hidden = ctaR.hidden = true; pistaR.hidden = false; kit.classList.add('ritmo-activo');
+    btnR.textContent = T.parar; ayudaR.textContent = T.durante; avisar(T.listos);
+    $('panel-kit').scrollIntoView({ block: 'start', behavior: quieto ? 'instant' : 'smooth' });
+    const bufs = ['bajo', 'guitarra', 'teclado'].map(n => buffer(pista(n))), cuenta = buffer(sonido('charles'));
+    const inicio = ctx.currentTime + .25, compas = PULSO * 4;
+    const poner = (b, cuando, vol, bucle) => { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = !!bucle; g.gain.value = vol; s.connect(g); g.connect(salida); s.start(cuando); return { s, g }; };
+    const fuentes = bufs.map(b => poner(b, inicio + compas, .5, true));
+    for (let i = 0; i < 4; i++) fuentes.push(poner(cuenta, inicio + i * PULSO, 1.2));
+    const notas = GOLPES.map(({ c, k }) => { const el = document.createElement('i'); el.className = 'nota'; el.style.visibility = 'hidden'; pistaR.querySelector(`[data-carril="${c}"]`).append(el); return { c, t: k * SEMI, el, hecha: false }; });
+    ritmo = { inicio, fuentes, notas, aciertos: 0, final: compas * 9 };
+    ritmo.raf = requestAnimationFrame(cuadro);
+  };
+  btnR.addEventListener('click', () => { if (ritmo) terminarRitmo(false); else cuandoSuene(() => { if (!ritmo) empezarRitmo(); }); });
+
+  let kitVisible = false;
+  new IntersectionObserver(es => {
+    kitVisible = es[es.length - 1].isIntersecting;
+    if (kitVisible) Object.keys(SONIDOS).forEach((p, i) => setTimeout(() => sonido(p), 40 * i));   // sonidos listos antes del primer golpe
+  }, { threshold: .3 }).observe(kit);
+  addEventListener('keydown', e => {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input,select,textarea')) return;
+    const foco = e.target.closest?.('.pieza');
+    if (foco && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); golpear(foco); return; }
+    const g = kitVisible && piezas.find(x => x.dataset.tecla === e.key.toLowerCase());
+    if (g) golpear(g);
+  });
+
+  // ----- Arma tu banda -----
+  const botones = [...document.querySelectorAll('[data-musico]')];
+  const estado = document.getElementById('banda-estado'), cta = document.getElementById('banda-cta'), parar = document.getElementById('banda-parar');
+  const FRASES = ['Start with anyone you like.', 'Something is playing. Who joins next?', 'You have a duo. Add another.', 'Almost there: one to go.', 'Now that is a band! In The Game you form one with real musicians.'];
+  let sonando = null;   // { inicio, fuentes: { nombre: { s, g } } }
+  const activo = b => b.getAttribute('aria-pressed') === 'true';
+  const pintar = () => {
+    const n = botones.filter(activo).length;
+    estado.textContent = FRASES[n]; cta.hidden = n < botones.length; parar.hidden = !n;
+  };
+  const cortar = () => {
+    if (!sonando) return;
+    const t = ctx.currentTime;
+    Object.values(sonando.fuentes).forEach(({ s, g }) => { g.gain.setTargetAtTime(0, t, .03); s.stop(t + .25); });
+    sonando = null;
+  };
+  // Pone el audio de acuerdo con los botones. Todas las pistas cuentan desde el mismo inicio, así encajan siempre.
+  const ajustar = () => {
+    const on = botones.filter(activo).map(b => b.dataset.musico);
+    if (!on.length) { cortar(); return; }
+    on.forEach(n => buffer(pista(n)));   // calcular antes de mirar el reloj
+    const t = ctx.currentTime + .05;
+    if (!sonando) sonando = { inicio: t, fuentes: {} };
+    const { inicio, fuentes } = sonando;
+    Object.keys(fuentes).filter(n => !on.includes(n)).forEach(n => { fuentes[n].g.gain.setTargetAtTime(0, t, .03); fuentes[n].s.stop(t + .25); delete fuentes[n]; });
+    on.filter(n => !fuentes[n]).forEach(n => {
+      const cuando = inicio + Math.ceil((t - inicio) / PULSO - 1e-6) * PULSO;   // entra en el siguiente pulso
+      const s = ctx.createBufferSource(), g = ctx.createGain();
+      s.buffer = buffer(pista(n)); s.loop = true; g.gain.value = .6;
+      s.connect(g); g.connect(salida); g.connect(salida.sala);
+      s.start(cuando, (cuando - inicio) % (LARGO / SR)); fuentes[n] = { s, g };
+    });
+  };
+  const apagar = () => { botones.forEach(b => b.setAttribute('aria-pressed', 'false')); pintar(); if (ctx) cortar(); };
+  botones.forEach(b => b.addEventListener('click', () => { terminarRitmo(false); b.setAttribute('aria-pressed', String(!activo(b))); pintar(); cuandoSuene(ajustar); }));
+  parar.addEventListener('click', () => { apagar(); botones[0].focus({ preventScroll: true }); });
+  pintar();
+  // Silencio al cambiar de sección, al alejarse de The Game o al cambiar de pestaña
+  addEventListener('cambio-pagina', () => { apagar(); terminarRitmo(false); });
+  new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) apagar(); }).observe(document.getElementById('the-game'));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { apagar(); terminarRitmo(false); } });
+  // Prepara las pistas poco a poco cuando la persona se acerca, para que suenen al instante
+  const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); Object.keys(PISTAS).forEach((n, i) => setTimeout(() => pista(n), 400 + 250 * i)); } }, { rootMargin: '300px' });
+  io2.observe(kit);
+})();
 
 document.getElementById('anio').textContent = new Date().getFullYear();
 lucide.createIcons();

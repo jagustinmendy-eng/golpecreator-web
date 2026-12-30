@@ -14,3 +14,4 @@ Web de Golpe Creator (Poblenou, Barcelona): The Game, clases, tarifas de sala, a
 - Si añades un servicio externo (vídeo de YouTube, mapa, analítica…), añade su dominio en la CSP de `src/seguridad.py` y avisa en la web si instala cookies.
 - Los datos que se pintan con plantillas HTML pasan por `esc()`.
 - Aviso legal y Política de privacidad: `python3 src/legal.py` genera `aviso-legal.html`, `privacidad.html` y `en/legal.html` (el email de contacto está arriba del script).
+- Dibujos de la batería tocable y de "Arma tu banda": `python3 src/arte-banda.py` los regenera dentro de `src/index.html` (solo si cambias un dibujo). El sonido se genera por código en el script de `src/index.html`, sin archivos de audio.
