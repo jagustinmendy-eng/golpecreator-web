@@ -480,5 +480,24 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
   io2.observe(kit);
 })();
 
+// ---------- Portada: la banda que desfila ----------
+(() => {
+  const franja = document.getElementById('franja'), fila = franja.querySelector('.fila'), grupo = [...fila.children];
+  for (let i = 0; i < 3; i++) grupo.forEach(m => { const c = m.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); fila.append(c); });
+  fila.classList.add('andando');
+  new IntersectionObserver(es => es.forEach(e => franja.classList.toggle('quieta', !e.isIntersecting))).observe(franja);
+  franja.addEventListener('click', e => {
+    const m = e.target.closest('.mus'); if (!m) return;
+    const c = m.querySelector('.cuadro'); c.classList.remove('salto'); void c.offsetWidth; c.classList.add('salto');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i = 0; i < 7; i++) {
+      const s = new Image(), a = i / 7 * Math.PI * 2;
+      s.src = grupo[0].querySelector('img').src.replace('bat.webp', `estrella${i % 6 + 1}.webp`); s.alt = ''; s.className = 'chispa';
+      s.style.setProperty('--x', Math.cos(a) * 120 + 'px'); s.style.setProperty('--y', Math.sin(a) * 110 + 'px');
+      s.addEventListener('animationend', () => s.remove()); m.append(s);
+    }
+  });
+})();
+
 document.getElementById('anio').textContent = new Date().getFullYear();
 lucide.createIcons();

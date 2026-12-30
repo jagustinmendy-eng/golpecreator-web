@@ -195,6 +195,27 @@ tailwind.config = {
   .musico[aria-pressed="true"] .musico-e { background:#d3302a; color:#fff; box-shadow:none; }
   @media (prefers-reduced-motion: no-preference) { .musico[aria-pressed="true"] .musico-svg { animation: a-tempo .536s steps(2) infinite; } }
   @keyframes a-tempo { 50% { transform:translateY(-6%); } }
+  /* portada: la banda ilustrada desfila tocando. Cada músico es una fila de 12 fotogramas (src/banda) */
+  .franja { --u:max(min(.68px,.0472vw),.42px); position:relative; margin:1.1rem -2% 0; rotate:-1.2deg; overflow:hidden; background:#df981e; border-block:6px solid #10291d; box-shadow:0 8px 0 rgba(0,0,0,.3); }
+  .franja::before { content:""; position:absolute; inset:0; background:url('assets/banda/puntos.svg') 0 0/64px 64px; -webkit-mask:repeating-linear-gradient(105deg,#000 0 70px,transparent 70px 230px); mask:repeating-linear-gradient(105deg,#000 0 70px,transparent 70px 230px); }
+  .fila { position:relative; z-index:1; display:flex; align-items:flex-end; width:max-content; padding-bottom:14px; }
+  .fila.andando { animation:desfile 56s linear infinite; }
+  @keyframes desfile { from{transform:translateX(-50%)} to{transform:none} }
+  .mus { position:relative; display:block; flex:none; padding:0; border:0; background:none; cursor:pointer; width:calc(var(--w)*var(--u)); margin:calc(var(--u)*-22) calc(var(--u)*30) 0; -webkit-tap-highlight-color:transparent; }
+  .mus:focus-visible { outline:3px dashed #10291d; outline-offset:-20px; }
+  .mus-bat{--w:368;--h:324} .mus-gui{--w:428;--h:383} .mus-baj{--w:390;--h:392} .mus-can{--w:306;--h:377}
+  .mus:not(.mus-bat)::before { content:""; position:absolute; left:0; right:0; bottom:-1%; height:9%; background:url('assets/banda/suelo.webp') 0 0/100% 100% no-repeat; }
+  .cuadro { display:block; overflow:hidden; position:relative; aspect-ratio:var(--w)/var(--h); }
+  .cuadro img { display:block; width:1200%; max-width:none; height:100%; animation:tocar 1s steps(12) infinite; }
+  @keyframes tocar { to { transform:translateX(-100%); } }
+  .cuadro.salto { animation:salto .55s cubic-bezier(.3,.7,.4,1); }
+  @keyframes salto { 0%{translate:0 0;scale:1} 15%{translate:0 0;scale:1.08 .9} 50%{translate:0 -14%;scale:.97 1.05} 85%{translate:0 0;scale:1.07 .92} 100%{translate:0 0;scale:1} }
+  .chispa { position:absolute; left:50%; top:35%; width:34px; max-width:none; pointer-events:none; z-index:9; animation:chispa .7s ease-out forwards; }
+  @keyframes chispa { from{transform:translate(-50%,-50%) scale(.4)} to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(200deg) scale(1.1);opacity:0} }
+  .franja.quieta * { animation-play-state:paused; }
+  @media (max-width:700px) { .franja { --u:.6px; } .mus { margin-inline:calc(var(--u)*-4); } }
+  /* con "reducir movimiento" no desfilan ni saltan: tocan despacio en el sitio */
+  @media (prefers-reduced-motion: reduce) { .fila.andando, .cuadro.salto { animation:none; } .chispa { display:none; } .cuadro img { animation-duration:2.4s; } }
 </style>
 </head>
 <body class="font-sans text-crema antialiased selection:bg-mostaza selection:text-bosque-900">
@@ -261,6 +282,17 @@ tailwind.config = {
       <span class="tira -rotate-1 bg-[#ddd0b0] text-bosque-900 text-[min(1.35rem,5.5vw)] sm:text-4xl">y tocar en un</span>
       <span class="tira -rotate-1 bg-rojo text-[#ddd0b0] text-[min(2.5rem,10.2vw)] sm:text-[min(6rem,10.2vw)]">show en vivo?</span>
     </h1>
+  </div>
+  <!-- la banda desfila; el script repite la fila para que no se acabe -->
+  <div id="franja" class="franja">
+    <div class="fila">
+      <button type="button" class="mus mus-bat" aria-label="Batería: tócame y salta"><span class="cuadro"><img src="assets/banda/bat.webp" alt=""></span></button>
+      <button type="button" class="mus mus-gui" aria-label="Guitarra: tócame y salta"><span class="cuadro"><img src="assets/banda/gui.webp" alt=""></span></button>
+      <button type="button" class="mus mus-baj" aria-label="Bajo: tócame y salta"><span class="cuadro"><img src="assets/banda/baj.webp" alt=""></span></button>
+      <button type="button" class="mus mus-can" aria-label="Voz: tócame y salta"><span class="cuadro"><img src="assets/banda/can.webp" alt=""></span></button>
+    </div>
+  </div>
+  <div class="relative mx-auto max-w-5xl px-4 text-center">
     <p class="mx-auto mt-8 max-w-2xl text-lg text-crema">¿Buscas banda o músicos para tocar? Formamos bandas, combos y ensambles con músicos de tu nivel en Poblenou, Barcelona. Prueba la <strong class="text-crema">Demo de The Game</strong> con el <strong class="text-crema">Especial de Navidad</strong> y consigue el descuento para la experiencia completa de marzo.</p>
   </div>
   <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
@@ -1211,6 +1243,25 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
   // Prepara las pistas poco a poco cuando la persona se acerca, para que suenen al instante
   const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); Object.keys(PISTAS).forEach((n, i) => setTimeout(() => pista(n), 400 + 250 * i)); } }, { rootMargin: '300px' });
   io2.observe(kit);
+})();
+
+// ---------- Portada: la banda que desfila ----------
+(() => {
+  const franja = document.getElementById('franja'), fila = franja.querySelector('.fila'), grupo = [...fila.children];
+  for (let i = 0; i < 3; i++) grupo.forEach(m => { const c = m.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); fila.append(c); });
+  fila.classList.add('andando');
+  new IntersectionObserver(es => es.forEach(e => franja.classList.toggle('quieta', !e.isIntersecting))).observe(franja);
+  franja.addEventListener('click', e => {
+    const m = e.target.closest('.mus'); if (!m) return;
+    const c = m.querySelector('.cuadro'); c.classList.remove('salto'); void c.offsetWidth; c.classList.add('salto');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i = 0; i < 7; i++) {
+      const s = new Image(), a = i / 7 * Math.PI * 2;
+      s.src = grupo[0].querySelector('img').src.replace('bat.webp', `estrella${i % 6 + 1}.webp`); s.alt = ''; s.className = 'chispa';
+      s.style.setProperty('--x', Math.cos(a) * 120 + 'px'); s.style.setProperty('--y', Math.sin(a) * 110 + 'px');
+      s.addEventListener('animationend', () => s.remove()); m.append(s);
+    }
+  });
 })();
 
 document.getElementById('anio').textContent = new Date().getFullYear();
