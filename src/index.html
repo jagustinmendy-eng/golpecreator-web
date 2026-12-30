@@ -51,8 +51,12 @@ tailwind.config = {
 </script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <style>
-  /* Tipografías de la marca. No traen tildes, ñ ni ¿¡: esos caracteres salen con la fuente de respaldo. */
+  /* Tipografías de la marca. No traen tildes, ñ ni ¿¡: en Cheese Pizza los pone cheesepizza-tildes.ttf; en Raw Notice salen con la fuente de respaldo. */
   @font-face { font-family:'Cheese Pizza'; src:url('assets/fonts/cheesepizza.ttf') format('truetype'); font-display:swap; size-adjust:163%; ascent-override:55%; descent-override:15%; }
+  /* tildes, ñ, ¿ y ¡ dibujados con el trazo de la marca (src/tildes.py) */
+  @font-face { font-family:'Cheese Pizza'; src:url('assets/fonts/cheesepizza-tildes.ttf') format('truetype'); font-display:swap; size-adjust:163%; ascent-override:55%; descent-override:15%; unicode-range:U+A1,U+BF,U+C1,U+C9,U+CD,U+D1,U+D3,U+DA,U+E1,U+E9,U+ED,U+F1,U+F3,U+FA; }
+  /* titular de la portada: cada frase en su tira de color */
+  .tira { position:relative; display:block; width:max-content; padding:.3em .4em .2em; margin-top:.09em; box-shadow:0 6px 0 rgba(0,0,0,.3); }
   @font-face { font-family:'Raw Notice'; src:url('assets/fonts/raw-notice.ttf') format('truetype'); font-display:swap; size-adjust:85%; }
   body { background:#10291d; }
   /* textura de papel arrugado como en las piezas de Instagram */
@@ -244,25 +248,22 @@ tailwind.config = {
 
 <main>
 <!-- ============ PORTADA (lo mínimo: Especial Navidad + resumen) ============ -->
-<section id="inicio" class="portada grano relative overflow-hidden bg-bosque pb-16 pt-48 sm:pb-24 lg:pt-36">
-  <!-- reel de fondo: solo ocupa la primera pantalla (si cubre toda la sección se amplía tanto que no se reconoce) -->
+<section id="inicio" class="portada grano relative overflow-hidden bg-bosque pb-16 pt-44 sm:pb-24 lg:pt-40">
+  <!-- fondo: montaje del reel solo con las escenas sin textos, para que no choquen con el titular -->
   <div class="reel-fondo absolute inset-x-0 top-0 h-screen overflow-hidden" aria-hidden="true">
-    <video class="absolute inset-0 h-full w-full object-cover opacity-40" src="assets/portada-reel.mp4" poster="assets/portada-reel.jpg" autoplay muted loop playsinline></video>
-    <div class="absolute inset-0 bg-gradient-to-b from-bosque/60 via-bosque/50 to-bosque/70"></div>
+    <video class="absolute inset-0 w-full h-full object-cover object-[62%_50%]" src="assets/portada-limpia.mp4" poster="assets/portada-limpia.jpg" autoplay muted loop playsinline></video>
+    <div class="absolute inset-0 bg-bosque-900/60"></div>
   </div>
-  <div class="estrella absolute -left-10 top-24 h-32 w-32 bg-mostaza/90 sm:h-44 sm:w-44"></div>
-  <div class="estrella absolute -right-8 bottom-10 hidden h-40 w-40 bg-mostaza/80 lg:block"></div>
-
-  <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
-    <p class="cinta mb-5 inline-block bg-crema px-4 py-1 font-display text-sm font-bold uppercase tracking-widest text-bosque-900">Barcelona</p>
-    <h1 class="font-display text-xl font-bold uppercase leading-tight sm:text-3xl xl:text-4xl">
-      ¿Te gustaría ser parte de
-      <span class="mt-2 block font-mano text-5xl normal-case leading-[0.9] text-mostaza sm:text-8xl xl:text-9xl">una banda</span>
-      <span class="mt-3 block">y tocar en un</span>
-      <span class="mt-2 block font-mano text-5xl normal-case leading-[0.9] text-rojo [text-shadow:3px_3px_0_#efe8d6] sm:text-8xl xl:text-9xl">show en vivo?</span>
+  <div class="relative mx-auto max-w-5xl px-4 text-center">
+    <h1 class="flex flex-col items-center font-display font-bold uppercase leading-none">
+      <span class="tira -rotate-1 bg-[#ddd0b0] text-bosque-900 text-[min(1.35rem,5.5vw)] sm:text-4xl">¿Te gustaría ser parte de</span>
+      <span class="tira rotate-1 bg-mostaza text-bosque-900 z-10 text-[min(3.2rem,13vw)] sm:text-[min(6rem,13vw)]">una banda</span>
+      <span class="tira -rotate-1 bg-[#ddd0b0] text-bosque-900 text-[min(1.35rem,5.5vw)] sm:text-4xl">y tocar en un</span>
+      <span class="tira -rotate-1 bg-rojo text-[#ddd0b0] text-[min(2.5rem,10.2vw)] sm:text-[min(6rem,10.2vw)]">show en vivo?</span>
     </h1>
-    <p class="mx-auto mt-5 max-w-xl text-lg text-crema/85">¿Buscas banda o músicos para tocar? Formamos bandas, combos y ensambles con músicos de tu nivel en Poblenou, Barcelona. Prueba la <strong class="text-crema">Demo de The Game</strong> con el <strong class="text-crema">Especial de Navidad</strong> y consigue el descuento para la experiencia completa de marzo.</p>
-
+    <p class="mx-auto mt-8 max-w-2xl text-lg text-crema">¿Buscas banda o músicos para tocar? Formamos bandas, combos y ensambles con músicos de tu nivel en Poblenou, Barcelona. Prueba la <strong class="text-crema">Demo de The Game</strong> con el <strong class="text-crema">Especial de Navidad</strong> y consigue el descuento para la experiencia completa de marzo.</p>
+  </div>
+  <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
     <!-- batería tocable (dibujos: src/arte-banda.py). Al abrir The Game, el script la lleva a esa sección -->
     <div data-hueco-kit class="mt-16"><div id="bloque-kit">
       <h3 class="font-pixel text-center text-base uppercase leading-relaxed text-mostaza sm:text-xl">Ponte a tocar</h3>
