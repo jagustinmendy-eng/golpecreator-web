@@ -1,5 +1,5 @@
-# Dibuja en pixel art la batería tocable y los cuatro músicos de "Arma tu banda" (#the-game)
-# y los mete como SVG en src/index.html, entre las marcas <!-- arte:NOMBRE --> y <!-- /arte:NOMBRE -->.
+# Dibuja en pixel art la batería tocable de la portada
+# y la mete como SVG en src/index.html, entre las marcas <!-- arte:NOMBRE --> y <!-- /arte:NOMBRE -->.
 # Solo hace falta ejecutarlo si cambias un dibujo:  python3 src/arte-banda.py  (después, bash src/build.sh)
 # Necesita Pillow (pip install pillow) para pixelar la estrella de la marca.
 import math, os, re
@@ -123,53 +123,7 @@ def pieza(i, nombre, tecla, dib, chapa, zona):
 KIT = (f'<svg id="kit" class="kit" viewBox="0 7 {W} {H-7}" shape-rendering="crispEdges" role="group" aria-label="Batería para tocar">'
        f'<g aria-hidden="true">{fondo.svg()}</g>' + ''.join(pieza(*p) for p in PIEZAS) + '<g id="chispas" aria-hidden="true"></g></svg>')
 
-# ---------- Músicos de "Arma tu banda" (cabeza de estrella, como las figuras de la marca) ----------
-MW, MH = 56, 60
-def M(): return Lienzo(MW, MH)
-def cuerpo(piernas=True, x=28):
-    m = M()
-    if piernas:
-        m.linea([(x, 34), (x - 5, 44), (x - 7, 56)], 'r', 4); m.linea([(x, 34), (x + 6, 44), (x + 7, 56)], 'r', 4)
-        m.linea([(x - 7, 57), (x - 11, 57)], 'r', 3); m.linea([(x + 7, 57), (x + 11, 57)], 'r', 3)
-    m.linea([(x, 18), (x, 35)], 'r', 6); m.estrella(x, 10, 19); m.contorno(); return m
-def brazo(pts):
-    b = M(); b.linea(pts, 'r', 3); b.contorno(); return b
-def cuerda(caja, luz, mastil, bajo):
-    g = M(); (x, y) = mastil
-    g.linea([(22, 36), mastil], 'k', 3); g.linea([(22, 36), mastil], 'M', 2)
-    g.linea([(x, y), (x + 4, y - 2)], caja, 4 if bajo else 3)
-    g.elipse(17, 38, 7, 7, caja); g.elipse(24, 35, 4, 5, caja)
-    g.linea([(22, 32), (28, 28)], caja, 3); g.linea([(25, 39), (32, 38)], caja, 3)      # cuernos del cuerpo
-    g.linea([(12, 37), (17, 33)], luz, 1); g.linea([(18, 36), (21, 41)], 'o', 2); g.linea([(22, 34), (24, 38)], 'o', 1)
-    g.contorno(); return g
-def mano(x, y):
-    h = M(); h.rect(x - 2, y - 2, 4, 4, 'r'); h.contorno(); return h
-
-def de_cuerda(*instr, codo, mano_xy):
-    m = cuerpo(); m.pega(brazo([(31, 22), codo, mano_xy])); m.pega(cuerda(*instr)); m.pega(mano(*mano_xy))
-    m.pega(brazo([(25, 22), (11, 28), (18, 37)])); return m
-bajo = de_cuerda('m', 'y', (47, 17), True, codo=(40, 33), mano_xy=(42, 21))
-guit = de_cuerda('c', 'w', (43, 22), False, codo=(39, 35), mano_xy=(38, 25))
-tecl = cuerpo(); st = M()
-st.linea([(14, 42), (42, 58)], 'g', 2); st.linea([(42, 42), (14, 58)], 'g', 2); st.contorno(); tecl.pega(st)
-kb = M(); kb.rect(5, 34, 46, 8, 'k'); kb.rect(6, 35, 44, 2, 'm'); kb.rect(6, 37, 44, 4, 'c')
-for x in range(8, 50, 3): kb.rect(x, 37, 1, 4, 'C')
-for i, x in enumerate(range(8, 49, 3)):
-    if i % 7 not in (2, 6): kb.rect(x, 37, 1, 2, 'o')
-kb.contorno(); tecl.pega(kb); tecl.pega(brazo([(25, 22), (17, 27), (17, 34)])); tecl.pega(brazo([(31, 22), (39, 27), (39, 34)]))
-bat = cuerpo(False); k = M()
-k.linea([(9, 28), (9, 57)], 'g', 1); k.linea([(47, 28), (47, 57)], 'g', 1); k.contorno(); bat.pega(k)
-def mini(dib): dib.contorno(); bat.pega(dib)
-for cx in (9, 47): p = M(); p.elipse(cx, 27, 8, 1, 'm'); p.linea([(cx - 5, 26), (cx + 3, 26)], 'y'); mini(p)
-for cx in (20, 36): p = M(); p.rect(cx - 5, 34, 11, 8, 'r'); p.rect(cx - 5, 33, 11, 2, 'c'); mini(p)
-for cx in (11, 45): p = M(); p.rect(cx - 6, 43, 13, 9, 'r'); p.rect(cx - 6, 42, 13, 2, 'c'); p.rect(cx - 6, 51, 13, 1, 'C'); mini(p)
-p = M(); p.elipse(28, 47, 11, 11, 'r'); p.elipse(28, 47, 9, 9, 'c'); p.estrella(28, 47, 12); mini(p)
-for s in (-1, 1):
-    bat.pega(brazo([(28 + 3 * s, 21), (28 + 10 * s, 25), (28 + 12 * s, 20)])); p = M(); p.linea([(28 + 12 * s, 20), (28 + 18 * s, 13)], 'c', 1); mini(p)
-
 ARTE = {'kit': KIT}
-for n, d in dict(bateria=bat, bajo=bajo, guitarra=guit, teclado=tecl).items():
-    ARTE[n] = f'<svg class="musico-svg" viewBox="0 0 {MW} {MH}" shape-rendering="crispEdges" aria-hidden="true">{d.svg()}</svg>'
 
 ruta = f'{WEB}/src/index.html'; s = open(ruta, encoding='utf-8').read()
 for n, svg in ARTE.items():

@@ -128,8 +128,6 @@ function ir(hash, suave) {
     paginas.forEach(p => { p.hidden = p !== pag; });
     document.querySelectorAll('.portada').forEach(x => { x.hidden = !!pag; });
     document.getElementById('volver').hidden = !pag;
-    const hueco = (pag || document.getElementById('inicio')).querySelector('[data-hueco-kit]');   // la batería, en la portada y en The Game
-    if (hueco) hueco.append(document.getElementById('bloque-kit'));
     dispatchEvent(new Event('cambio-pagina'));   // corta la música
     document.querySelectorAll('[data-tile]').forEach(t => { t.hidden = !!pag && t.dataset.tile === pag.id; });
     document.querySelector('.res-portada').hidden = !!pag;
@@ -166,8 +164,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
 document.querySelectorAll('.aparece').forEach(el => io.observe(el));
 
-// ---------- The Game: batería tocable, "Sigue el ritmo" y "Arma tu banda" ----------
-// Los golpes y las pistas de "Arma tu banda" se generan aquí (cálculos sobre un AudioBuffer). El tema de "Sigue el ritmo" es un mp3.
+// ---------- The Game: batería tocable y "Sigue el ritmo" ----------
+// Los golpes se generan aquí (cálculos sobre un AudioBuffer). El tema de "Sigue el ritmo" es un mp3.
 (() => {
   const kit = document.getElementById('kit');
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -218,87 +216,6 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
   };
   const golpes = {};
   const sonido = p => golpes[p] || (golpes[p] = SONIDOS[p]());
-
-  // ----- Pistas de la banda: 8 compases en bucle, sincronizadas -----
-  // Melodía: "En la gruta del rey de la montaña" (Edvard Grieg, 1875; dominio público), en arreglo rock propio
-  const PULSO = 60 / 112, SEMI = PULSO / 4, COMPASES = 8, LARGO = Math.round(PULSO * 4 * COMPASES * SR);   // 112 pulsos por minuto
-  const hz = n => 440 * Math.pow(2, (n - 69) / 12);
-  // Mezcla un sonido en la pista; lo que pasa del final vuelve al principio y el bucle no se nota
-  const mezclar = (pista, d, paso, vol) => { const o = Math.round(paso * SEMI * SR); for (let i = 0; i < d.length; i++) pista[(o + i) % LARGO] += d[i] * vol; };
-  // Cuerda pulsada (Karplus-Strong)
-  const cuerda = (nota, seg, brillo, apaga) => {
-    const d = crear(seg), per = SR / hz(nota) - .5, n = Math.floor(per), frac = per - n, buf = new Float32Array(n + 1), lp = pasaBajos(brillo);
-    for (let i = 0; i <= n; i++) buf[i] = lp(ruido());
-    let p = 0, previo = 0;
-    for (let i = 0; i < d.length; i++) {
-      const sig = (p + 1) % (n + 1), x = buf[sig] * (1 - frac) + buf[p] * frac;   // retardo con fracción: afinado
-      d[i] = x * Math.min(1, (d.length - i) / 900);
-      buf[p] = (x + previo) * .5 * apaga; previo = x; p = sig;
-    }
-    return d;
-  };
-  // Notas repetidas: se calculan una sola vez
-  const memo = {}, una = (clave, f) => memo[clave] || (memo[clave] = f());
-  // [corchea, nota (0 = si), duración en corcheas]
-  const FRASE_A = [[0, 0, 1], [1, 2, 1], [2, 3, 1], [3, 5, 1], [4, 7, 1], [5, 3, 1], [6, 7, 2]], FRASE_B = FRASE_A.map(([k, n, d]) => [k, [7, 9, 10, 12, 14, 10, 14][k], d]);
-  const MELODIA = [
-    FRASE_A,
-    [[0, 6, 1], [1, 2, 1], [2, 6, 2], [4, 5, 1], [5, 1, 1], [6, 5, 2]],
-    [...FRASE_A.slice(0, 6), [6, 7, 1], [7, 12, 1]],
-    [[0, 10, 1], [1, 7, 1], [2, 3, 1], [3, 7, 1], [4, 10, 4]],
-    FRASE_B,
-    [[0, 15, 1], [1, 11, 1], [2, 15, 2], [4, 14, 1], [5, 11, 1], [6, 14, 2]],
-    FRASE_B,
-    [[0, 15, 1], [1, 11, 1], [2, 15, 2], [4, 14, 4]],
-  ];
-  const BAJOS = [[35, 35], [37, 36], [35, 35], [38, 38], [30, 30], [38, 30], [30, 30], [38, 30]];   // nota del bajo en cada medio compás
-  const PISTAS = {
-    bateria: () => {
-      const p = new Float32Array(LARGO);
-      for (let c = 0; c < COMPASES; c++) {
-        const o = c * 16, relleno = c === 7;
-        (relleno ? [0] : [0, 8, 10]).forEach(k => mezclar(p, sonido('bombo'), o + k, .9));
-        (relleno ? [4] : [4, 12]).forEach(k => mezclar(p, sonido('caja'), o + k, .8));
-        for (let k = 0; k < (relleno ? 8 : 16); k += 2) mezclar(p, sonido('charles'), o + k, k % 4 ? .55 : .85);
-      }
-      mezclar(p, sonido('crash'), 0, .5); mezclar(p, sonido('crash'), 64, .5);
-      [['caja', 120], ['caja', 121], ['tom1', 122], ['tom1', 123], ['tom2', 124], ['tom2', 125], ['base', 126], ['base', 127]].forEach(([s, k]) => mezclar(p, sonido(s), k, .7));
-      return normal(p, .8);
-    },
-    bajo: () => {
-      const p = new Float32Array(LARGO);
-      const toque = nota => una('b' + nota, () => {
-        const d = normal(cuerda(nota, 1.8 * SEMI, 1400, .996), .8); let f = 0;
-        for (let j = 0; j < d.length; j++) { f += TAU * hz(nota) / SR; d[j] += .5 * Math.sin(f) * Math.min(1, j / 200) * Math.min(1, (d.length - j) / 900); }
-        return d;
-      });
-      BAJOS.forEach((par, c) => par.forEach((r, m) => [0, 2, 4, 6].forEach(k => mezclar(p, toque(k === 6 ? r + 7 : r), c * 16 + m * 8 + k, k % 4 ? .55 : .7))));
-      return normal(p, .75);
-    },
-    guitarra: () => {
-      const p = new Float32Array(LARGO);
-      const toque = (n, d) => una(`g${n}-${d}`, () => cuerda(n, d * 2 * SEMI * .92, 5000, .998));
-      MELODIA.forEach((comp, c) => comp.forEach(([k, n, d]) => [[47, 1], [59, .8]].forEach(([oct, v]) => mezclar(p, toque(oct + n, d), c * 16 + k * 2, v))));   // melodía en octavas
-      normal(p, 1);
-      const lp1 = pasaBajos(3600), lp2 = pasaBajos(5200), hp = pasaAltos(110);
-      // Amplificador saturado. La primera vuelta solo prepara los filtros, para que el bucle no haga clic
-      for (let vuelta = 0; vuelta < 2; vuelta++) for (let i = 0; i < LARGO; i++) { const y = lp2(lp1(Math.tanh(6 * hp(p[i])))); if (vuelta) p[i] = y; }
-      return normal(p, .5);
-    },
-    teclado: () => {
-      const p = new Float32Array(LARGO);
-      const tecla = (nota, d) => una(`t${nota}-${d}`, () => {
-        const seg = d * 2 * SEMI * .8, x = crear(seg + .2), f = TAU * hz(nota) / SR;
-        for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] = (Math.sin(f * i) + .5 * Math.sin(2 * f * i) + .3 * Math.sin(3 * f * i) + .15 * Math.sin(4 * f * i)) * Math.min(1, t / .004) * (t > seg ? Math.exp(-(t - seg) / .04) : 1); }   // órgano
-        return x;
-      });
-      MELODIA.forEach((comp, c) => comp.forEach(([k, n, d]) => mezclar(p, tecla(71 + n, d), c * 16 + k * 2, .5)));
-      BAJOS.forEach((par, c) => par.forEach((r, m) => [0, 7].forEach(i => mezclar(p, tecla((r < 34 ? r + 24 : r + 12) + i, 3.6), c * 16 + m * 8, .22))));   // colchón de quintas
-      return normal(p, .45);
-    },
-  };
-  const pistas = {};
-  const pista = n => pistas[n] || (pistas[n] = PISTAS[n]());
 
   // ----- Motor de audio (se crea con el primer toque: los navegadores no dejan sonar antes) -----
   let ctx, salida, pendiente = [];
@@ -353,7 +270,7 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
   const bajarTema = () => bytesTema || (bytesTema = fetch(TEMA.url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => { bytesTema = null; throw e; }));
   const tema = async () => bufTema || (bufTema = await ctx.decodeAudioData((await bajarTema()).slice(0)));
   const $ = id => document.getElementById(id);
-  const pistaR = $('ritmo-pista'), finR = $('ritmo-fin'), btnR = $('ritmo-btn'), ctaR = $('ritmo-cta'), juegoR = $('ritmo-juego'), avisoR = $('ritmo-aviso'), ayudaR = $('ritmo-ayuda');
+  const pistaR = $('ritmo-pista'), finR = $('ritmo-fin'), btnR = $('ritmo-btn'), ctaR = $('ritmo-cta'), avisoR = $('ritmo-aviso'), ayudaR = $('ritmo-ayuda');
   const T = { empezar: 'Follow the beat', parar: 'Stop', repetir: 'Again', ayuda: ayudaR.textContent, durante: 'Hit each piece when its square reaches the mark.', bien: 'Nice!', antes: 'Early', tarde: 'Late', listos: 'Ready…', cargando: 'Tuning up…', error: 'The music could not load. Please try again.' };
   const RESULTADO = [[.85, 'That is real rhythm. There is a band waiting for you.'], [.5, 'Good pulse. Imagine it with a band and weekly rehearsals.'], [0, 'Rhythm takes practice, and you learn it much faster in a band.']];
   const GOLPES = [];   // { c: carril, k: semicorchea }
@@ -391,14 +308,13 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
     cancelAnimationFrame(raf);
     fuentes.forEach(({ s, g }) => { g.gain.setTargetAtTime(0, ctx.currentTime, completo ? .15 : .03); s.stop(ctx.currentTime + (completo ? 1 : .25)); });
     notas.forEach(n => n.el.remove());
-    pistaR.hidden = true; kit.classList.remove('ritmo-activo'); finR.hidden = ctaR.hidden = juegoR.hidden = !completo;
+    pistaR.hidden = true; kit.classList.remove('ritmo-activo'); finR.hidden = ctaR.hidden = !completo;
     btnR.textContent = completo ? T.repetir : T.empezar;
     ayudaR.textContent = completo ? '' : T.ayuda;
     if (completo) { $('ritmo-n').textContent = `${aciertos} / ${notas.length}`; $('ritmo-frase').textContent = RESULTADO.find(r => aciertos / notas.length >= r[0])[1]; }
   };
   const empezarRitmo = musica => {
-    apagar();
-    finR.hidden = ctaR.hidden = juegoR.hidden = true; pistaR.hidden = false; kit.classList.add('ritmo-activo');
+    finR.hidden = ctaR.hidden = true; pistaR.hidden = false; kit.classList.add('ritmo-activo');
     btnR.textContent = T.parar; ayudaR.textContent = T.durante; avisar(T.listos);
     $('panel-kit').scrollIntoView({ block: 'start', behavior: quieto ? 'instant' : 'smooth' });
     const cuenta = buffer(sonido('charles')), pulso = TEMA.semi * 4;
@@ -435,50 +351,9 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
     if (g) golpear(g);
   });
 
-  // ----- Arma tu banda -----
-  const botones = [...document.querySelectorAll('[data-musico]')];
-  const estado = document.getElementById('banda-estado'), cta = document.getElementById('banda-cta'), parar = document.getElementById('banda-parar');
-  const FRASES = ['Start with anyone you like.', 'Something is playing. Who joins next?', 'You have a duo. Add another.', 'Almost there: one to go.', 'Now that is a band! In The Game you form one with real musicians.'];
-  let sonando = null;   // { inicio, fuentes: { nombre: { s, g } } }
-  const activo = b => b.getAttribute('aria-pressed') === 'true';
-  const pintar = () => {
-    const n = botones.filter(activo).length;
-    estado.textContent = FRASES[n]; cta.hidden = n < botones.length; parar.hidden = !n;
-  };
-  const cortar = () => {
-    if (!sonando) return;
-    const t = ctx.currentTime;
-    Object.values(sonando.fuentes).forEach(({ s, g }) => { g.gain.setTargetAtTime(0, t, .03); s.stop(t + .25); });
-    sonando = null;
-  };
-  // Pone el audio de acuerdo con los botones. Todas las pistas cuentan desde el mismo inicio, así encajan siempre.
-  const ajustar = () => {
-    const on = botones.filter(activo).map(b => b.dataset.musico);
-    if (!on.length) { cortar(); return; }
-    on.forEach(n => buffer(pista(n)));   // calcular antes de mirar el reloj
-    const t = ctx.currentTime + .05;
-    if (!sonando) sonando = { inicio: t, fuentes: {} };
-    const { inicio, fuentes } = sonando;
-    Object.keys(fuentes).filter(n => !on.includes(n)).forEach(n => { fuentes[n].g.gain.setTargetAtTime(0, t, .03); fuentes[n].s.stop(t + .25); delete fuentes[n]; });
-    on.filter(n => !fuentes[n]).forEach(n => {
-      const cuando = inicio + Math.ceil((t - inicio) / PULSO - 1e-6) * PULSO;   // entra en el siguiente pulso
-      const s = ctx.createBufferSource(), g = ctx.createGain();
-      s.buffer = buffer(pista(n)); s.loop = true; g.gain.value = .6;
-      s.connect(g); g.connect(salida); g.connect(salida.sala);
-      s.start(cuando, (cuando - inicio) % (LARGO / SR)); fuentes[n] = { s, g };
-    });
-  };
-  const apagar = () => { botones.forEach(b => b.setAttribute('aria-pressed', 'false')); pintar(); if (ctx) cortar(); };
-  botones.forEach(b => b.addEventListener('click', () => { terminarRitmo(false); b.setAttribute('aria-pressed', String(!activo(b))); pintar(); cuandoSuene(ajustar); }));
-  parar.addEventListener('click', () => { apagar(); botones[0].focus({ preventScroll: true }); });
-  pintar();
-  // Silencio al cambiar de sección, al alejarse de The Game o al cambiar de pestaña
-  addEventListener('cambio-pagina', () => { apagar(); terminarRitmo(false); });
-  new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) apagar(); }).observe(document.getElementById('the-game'));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { apagar(); terminarRitmo(false); } });
-  // Prepara las pistas poco a poco cuando la persona se acerca, para que suenen al instante
-  const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); Object.keys(PISTAS).forEach((n, i) => setTimeout(() => pista(n), 400 + 250 * i)); } }, { rootMargin: '300px' });
-  io2.observe(kit);
+  // Silencio al cambiar de sección o de pestaña
+  addEventListener('cambio-pagina', () => terminarRitmo(false));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) terminarRitmo(false); });
 })();
 
 // ---------- Portada: la banda que desfila ----------
