@@ -120,6 +120,7 @@ const paginas = [...document.querySelectorAll('.pagina')];
 const pills = [...document.querySelectorAll('.pill-sec')];
 function ir(hash, suave) {
   if (hash === '#link-up') hash = '#the-game';   // enlaces antiguos
+  if (hash === '#navidad') hash = '#demo';
   const el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
   const pag = el ? el.closest('.pagina') : null;
   const fija = el && !pag && !el.closest('.portada');   // resumen o contacto: visibles siempre
@@ -486,7 +487,8 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
   for (let i = 0; i < 3; i++) grupo.forEach(m => { const c = m.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); fila.append(c); });
   fila.classList.add('andando');
   new IntersectionObserver(es => es.forEach(e => franja.classList.toggle('quieta', !e.isIntersecting))).observe(franja);
-  franja.addEventListener('click', e => {
+  document.querySelectorAll('.demo, .cuadro-c').forEach(c => new IntersectionObserver(es => es.forEach(e => c.classList.toggle('quieta', !e.isIntersecting))).observe(c));
+  document.addEventListener('click', e => {
     const m = e.target.closest('.mus'); if (!m) return;
     const c = m.querySelector('.cuadro'); c.classList.remove('salto'); void c.offsetWidth; c.classList.add('salto');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
