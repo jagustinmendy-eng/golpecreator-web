@@ -19,6 +19,7 @@
     gris: "#55675b"
   };
   var VISTA = { ladoMinimo: 180, dtMaximo: 0.05 };
+  var RESULTADOS = { espera: 1, calma: 0.4, tope: 4 };
   var CIERRE = { margen: 0.05, gracia: 0.04, aguanta: 1.1, pronto: 0.12, tarde: 0.3, clavado: 0.08, puntosRuido: 10, maxRuidos: 80, puntos: { clavado: 1e3, bien: 500 } };
   var SALTO = 1.5;
   var VENTANAS = { perfecto: 0.055, bien: 0.125 };
@@ -2212,6 +2213,22 @@
       }
       this.j.guardar();
       this.j.motor.efecto(this.pasa ? "ok" : "apagado");
+      this.listo = false;
+      this.ultimo = 0;
+    }
+    // Quien llega aporreando no debe saltarse su resultado: los botones se activan cuando para (o al llegar al tope)
+    actualizar(dt) {
+      super.actualizar(dt);
+      if (!this.listo && this.t >= RESULTADOS.espera && (this.t - this.ultimo >= RESULTADOS.calma || this.t >= RESULTADOS.tope)) this.listo = true;
+    }
+    tecla(e) {
+      if (this.listo) super.tecla(e);
+      else this.ultimo = this.t;
+    }
+    puntero(p) {
+      if (this.listo) return super.puntero(p);
+      this.ultimo = this.t;
+      return null;
     }
     atras() {
       this.seguir();
@@ -2242,7 +2259,7 @@
         }
         v.img(ok ? "nota-mostaza" : "nota-verde", W / 2 + (k - 1) * 28, y + 36, { ancla: "centro" });
       }
-      const filas = [["Precisión", `${Math.round(r.acierto * 100)}%`], ["Mejor combo", r.comboMax], ["Puntos", r.puntos + (this.nuevo && show ? " ¡récord!" : "")]];
+      const filas = [["Precisión", `${Math.round(r.acierto * 100)}%`], ["Mejor combo", r.comboMax], [this.nuevo && show ? "¡Récord!" : "Puntos", r.puntos]];
       if (this.gana) filas.push(["Seguidores", `+${this.gana}`]);
       const paso = v.vertical ? 18 : 14;
       filas.forEach(([a, b], i) => {
@@ -2262,8 +2279,8 @@
         this.seguir();
       };
       const orden = this.pasa ? [["Repetir", repetir], ["Seguir", seguir]] : [["Dejarlo", seguir], ["Otra vez", repetir]];
-      if (d.modo === "reto" && this.pasa) ui.boton("Seguir", x, by, w, seguir, { tipo: "rojo", h: v.vertical ? 28 : 24 });
-      else orden.forEach(([s, f], i) => ui.boton(s, x + i * (bw + 8), by, bw, f, { tipo: i ? "rojo" : "normal", h: v.vertical ? 28 : 24 }));
+      if (d.modo === "reto" && this.pasa) ui.boton("Seguir", x, by, w, seguir, { activo: this.listo, tipo: "rojo", h: v.vertical ? 28 : 24 });
+      else orden.forEach(([s, f], i) => ui.boton(s, x + i * (bw + 8), by, bw, f, { activo: this.listo, tipo: i ? "rojo" : "normal", h: v.vertical ? 28 : 24 }));
     }
   };
   var Final = class extends Pantalla {
