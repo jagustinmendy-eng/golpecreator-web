@@ -107,6 +107,7 @@ T = [
 ('Formamos bandas con músicos de <strong>experiencia, gustos y horarios compatibles</strong>. Juntos preparáis un repertorio, lo grabamos y lo presentáis en vivo. Ensayáis cada semana durante tres meses y termináis donde toca: <strong>en el escenario</strong>.',
  'We put bands together with musicians of <strong>matching experience, taste and schedules</strong>. Together you build a setlist, we record it and you play it live. You rehearse every week for three months and finish where it counts: <strong>on stage</strong>.'),
 ('Mes a mes', 'Month by month'),
+('</i>Juego</a>', '</i>Play</a>'),
 # ---------- batería tocable y "Arma tu banda" ----------
 ('>Ponte a tocar<', '>Have a go<'),
 ('Esta batería suena: dale a los parches y a los platos.', 'This kit makes real sound: hit the drums and the cymbals.'),
