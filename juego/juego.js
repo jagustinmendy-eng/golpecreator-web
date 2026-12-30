@@ -468,6 +468,24 @@
   // src/audio/motor.js
   var MEZCLA = { bateria: 0.85, bajo: 0.8, guitarra: 0.55, teclado: 0.7, silbido: 0.4 };
   var CAPAS = Object.keys(MEZCLA);
+  var silencio = () => {
+    const n = 4e3, b = new Uint8Array(44 + n).fill(128), d = new DataView(b.buffer), s = (o, t) => [...t].forEach((c, i) => {
+      b[o + i] = c.charCodeAt(0);
+    });
+    s(0, "RIFF");
+    d.setUint32(4, 36 + n, true);
+    s(8, "WAVEfmt ");
+    d.setUint32(16, 16, true);
+    d.setUint16(20, 1, true);
+    d.setUint16(22, 1, true);
+    d.setUint32(24, 8e3, true);
+    d.setUint32(28, 8e3, true);
+    d.setUint16(32, 1, true);
+    d.setUint16(34, 8, true);
+    s(36, "data");
+    d.setUint32(40, n, true);
+    return `data:audio/wav;base64,${btoa(String.fromCharCode(...b))}`;
+  };
   var Motor = class {
     constructor(ajustes) {
       this.ajustes = ajustes;
@@ -505,6 +523,23 @@
       }
       if (this.ctx.state !== "running" && !this.enPausa) this.ctx.resume().catch(() => {
       });
+      if (!this.mudo) {
+        const a = this.mudo = document.createElement("audio");
+        a.loop = true;
+        a.setAttribute("playsinline", "");
+        a.src = silencio();
+      }
+      if (this.mudo.paused) this.mudo.play().catch(() => {
+      });
+    }
+    /** Al esconder la página se calla todo, también el silencio (si no, saldría un reproductor en la pantalla de bloqueo). */
+    dormir() {
+      this.mudo?.pause();
+      this.ctx?.suspend();
+    }
+    /** true si ya hubo un gesto y aun así el navegador no deja sonar. */
+    get callado() {
+      return !!this.ctx && !this.enPausa && this.ctx.state !== "running";
     }
     volumenes() {
       if (this.vol) for (const k in this.vol) this.vol[k].gain.value = this.ajustes[k];
@@ -665,6 +700,7 @@
         }
         if (ev === "pointerup") primero();
       });
+      for (const ev of ["touchend", "click"]) addEventListener(ev, () => primero(), { passive: true });
       for (const ev of ["contextmenu", "touchstart", "touchmove", "gesturestart", "dblclick"]) canvas2.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
       addEventListener("blur", () => this.soltarTodo());
     }
@@ -2178,6 +2214,8 @@
         const h = op.length > 3 ? 20 : 22, y = 20 + (4 - op.length) * 10;
         op.forEach(([s, f], i) => ui.boton(s, W * 0.76 - 58, y + i * (h + 4), 116, f, { h, tipo: i ? "normal" : "rojo" }));
       }
+      if (this.j.motor.callado && this.t > 1) ui.pastilla("Toca para oír", W / 2, H - 12);
+      else if (matchMedia("(pointer: coarse)").matches && !d.shows) ui.pastilla("Juega con sonido", W / 2, H - 12);
       if (d.seguidores) ui.pastilla(`${d.seguidores} seguidores`, W / 2, H - 12);
     }
     logo(cx, y) {
@@ -2467,8 +2505,8 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       j.maquina.escena?.oculto?.();
-      j.motor.ctx?.suspend();
-    } else if (!j.motor.enPausa) j.motor.ctx?.resume();
+      j.motor.dormir();
+    } else if (j.motor.ctx) j.motor.despertar();
   });
   addEventListener("blur", () => {
     if (["countdown", "playing"].includes(j.maquina.estado)) concierto.pausar();
