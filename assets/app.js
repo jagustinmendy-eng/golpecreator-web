@@ -166,7 +166,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('.aparece').forEach(el => io.observe(el));
 
 // ---------- The Game: batería tocable, "Sigue el ritmo" y "Arma tu banda" ----------
-// Todo el sonido se genera aquí (sin archivos de audio): cada golpe y cada pista son cálculos sobre un AudioBuffer.
+// Los golpes y las pistas de "Arma tu banda" se generan aquí (cálculos sobre un AudioBuffer). El tema de "Sigue el ritmo" es un mp3.
 (() => {
   const kit = document.getElementById('kit');
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -346,15 +346,20 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
     g.addEventListener('click', e => { if (e.detail === 0) golpear(g); });   // lectores de pantalla
   });
 
-  // ----- Sigue el ritmo: cuenta y 8 compases (unos 20 segundos) sobre el bajo, la guitarra y el teclado -----
+  // ----- Sigue el ritmo: cuenta y 12 compases de "Cable pelado" (riff y estribillo), del juego de /juego, sin su batería -----
+  const TEMA = { url: 'assets/ritmo-cable.mp3', semi: 60 / 116 / 4, compases: 12, previo: .05, vol: .62 };   // previo: segundos de silencio al principio del mp3
+  let bytesTema, bufTema;
+  const bajarTema = () => bytesTema || (bytesTema = fetch(TEMA.url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => { bytesTema = null; throw e; }));
+  const tema = async () => bufTema || (bufTema = await ctx.decodeAudioData((await bajarTema()).slice(0)));
   const $ = id => document.getElementById(id);
-  const pistaR = $('ritmo-pista'), finR = $('ritmo-fin'), btnR = $('ritmo-btn'), ctaR = $('ritmo-cta'), avisoR = $('ritmo-aviso'), ayudaR = $('ritmo-ayuda');
-  const T = { empezar: 'Sigue el ritmo', parar: 'Parar', repetir: 'Otra vez', ayuda: ayudaR.textContent, durante: 'Toca cada pieza cuando su cuadrado llegue a la marca.', bien: '¡Bien!', antes: 'Antes', tarde: 'Tarde', listos: 'Listos…' };
+  const pistaR = $('ritmo-pista'), finR = $('ritmo-fin'), btnR = $('ritmo-btn'), ctaR = $('ritmo-cta'), juegoR = $('ritmo-juego'), avisoR = $('ritmo-aviso'), ayudaR = $('ritmo-ayuda');
+  const T = { empezar: 'Sigue el ritmo', parar: 'Parar', repetir: 'Otra vez', ayuda: ayudaR.textContent, durante: 'Toca cada pieza cuando su cuadrado llegue a la marca.', bien: '¡Bien!', antes: 'Antes', tarde: 'Tarde', listos: 'Listos…', cargando: 'Afinando…', error: 'No se ha podido cargar la música. Prueba otra vez.' };
   const RESULTADO = [[.85, 'Eso es tener ritmo. Hay una banda esperándote.'], [.5, 'Buen pulso. Con una banda y cada semana de ensayo, imagínate.'], [0, 'El ritmo se entrena, y en banda se aprende mucho antes.']];
   const GOLPES = [];   // { c: carril, k: semicorchea }
   { const b = 'bombo', c = 'caja', h = 'charles';
     const simple = [[0, b], [4, c], [8, b], [12, c]], medio = [[0, b], [4, c], [8, b], [10, b], [12, c]], lleno = [[0, b], [2, h], [4, c], [6, h], [8, b], [10, h], [12, c], [14, h]];
-    [simple, simple, medio, medio, lleno, lleno, lleno, [[0, b], [4, c], [8, b], [10, c], [12, c], [14, c]]].forEach((comp, i) => comp.forEach(([k, p]) => GOLPES.push({ c: p, k: 16 + i * 16 + k }))); }   // el compás 0 es la cuenta
+    const cierre = [[0, b], [4, c], [8, b], [10, c], [12, c], [14, c]], estribillo = [[0, b], [4, c], [6, b], [8, b], [12, c]];
+    [simple, medio, simple, medio, lleno, lleno, lleno, cierre, estribillo, estribillo, estribillo, cierre, [[0, b]]].forEach((comp, i) => comp.forEach(([k, p]) => GOLPES.push({ c: p, k: 16 + i * 16 + k }))); }   // el compás 0 es la cuenta
   const MARGEN = .14, VER = 2.4;   // segundos de margen y de antelación con la que se ve cada golpe
   let ritmo = null;
   const ahora = () => ctx.currentTime - (ctx.outputLatency || 0) - ritmo.inicio;   // lo que se está oyendo en este momento
@@ -385,30 +390,40 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
     cancelAnimationFrame(raf);
     fuentes.forEach(({ s, g }) => { g.gain.setTargetAtTime(0, ctx.currentTime, completo ? .15 : .03); s.stop(ctx.currentTime + (completo ? 1 : .25)); });
     notas.forEach(n => n.el.remove());
-    pistaR.hidden = true; kit.classList.remove('ritmo-activo'); finR.hidden = ctaR.hidden = !completo;
+    pistaR.hidden = true; kit.classList.remove('ritmo-activo'); finR.hidden = ctaR.hidden = juegoR.hidden = !completo;
     btnR.textContent = completo ? T.repetir : T.empezar;
     ayudaR.textContent = completo ? '' : T.ayuda;
     if (completo) { $('ritmo-n').textContent = `${aciertos} / ${notas.length}`; $('ritmo-frase').textContent = RESULTADO.find(r => aciertos / notas.length >= r[0])[1]; }
   };
-  const empezarRitmo = () => {
+  const empezarRitmo = musica => {
     apagar();
-    finR.hidden = ctaR.hidden = true; pistaR.hidden = false; kit.classList.add('ritmo-activo');
+    finR.hidden = ctaR.hidden = juegoR.hidden = true; pistaR.hidden = false; kit.classList.add('ritmo-activo');
     btnR.textContent = T.parar; ayudaR.textContent = T.durante; avisar(T.listos);
     $('panel-kit').scrollIntoView({ block: 'start', behavior: quieto ? 'instant' : 'smooth' });
-    const bufs = ['bajo', 'guitarra', 'teclado'].map(n => buffer(pista(n))), cuenta = buffer(sonido('charles'));
-    const inicio = ctx.currentTime + .25, compas = PULSO * 4;
-    const poner = (b, cuando, vol, bucle) => { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = !!bucle; g.gain.value = vol; s.connect(g); g.connect(salida); s.start(cuando); return { s, g }; };
-    const fuentes = bufs.map(b => poner(b, inicio + compas, .5, true));
-    for (let i = 0; i < 4; i++) fuentes.push(poner(cuenta, inicio + i * PULSO, 1.2));
-    const notas = GOLPES.map(({ c, k }) => { const el = document.createElement('i'); el.className = 'nota'; el.style.visibility = 'hidden'; pistaR.querySelector(`[data-carril="${c}"]`).append(el); return { c, t: k * SEMI, el, hecha: false }; });
-    ritmo = { inicio, fuentes, notas, aciertos: 0, final: compas * 9 };
+    const cuenta = buffer(sonido('charles')), pulso = TEMA.semi * 4;
+    const inicio = ctx.currentTime + .25, compas = pulso * 4;
+    const poner = (b, cuando, vol) => { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(salida); s.start(cuando); return { s, g }; };
+    const fuentes = [poner(musica, inicio + compas - TEMA.previo, TEMA.vol)];
+    for (let i = 0; i < 4; i++) fuentes.push(poner(cuenta, inicio + i * pulso, 1.2));
+    const notas = GOLPES.map(({ c, k }) => { const el = document.createElement('i'); el.className = 'nota'; el.style.visibility = 'hidden'; pistaR.querySelector(`[data-carril="${c}"]`).append(el); return { c, t: k * TEMA.semi, el, hecha: false }; });
+    ritmo = { inicio, fuentes, notas, aciertos: 0, final: compas * (TEMA.compases + 1) + 1.6 };
     ritmo.raf = requestAnimationFrame(cuadro);
   };
-  btnR.addEventListener('click', () => { if (ritmo) terminarRitmo(false); else cuandoSuene(() => { if (!ritmo) empezarRitmo(); }); });
+  let espera = 0;   // cambia si se para, se sale o se vuelve a pulsar mientras baja la música
+  const pedirRitmo = async () => {
+    const yo = ++espera;
+    if (!bufTema) ayudaR.textContent = T.cargando;
+    try { const b = await tema(); if (yo === espera && !ritmo) empezarRitmo(b); }
+    catch (e) { if (yo === espera) ayudaR.textContent = T.error; }
+  };
+  btnR.addEventListener('click', () => { if (ritmo) terminarRitmo(false); else cuandoSuene(pedirRitmo); });
+  addEventListener('cambio-pagina', () => { espera++; if (!ritmo) ayudaR.textContent = T.ayuda; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { espera++; if (!ritmo) ayudaR.textContent = T.ayuda; } });
 
   let kitVisible = false;
   new IntersectionObserver(es => {
     kitVisible = es[es.length - 1].isIntersecting;
+    if (kitVisible) bajarTema().catch(() => {});   // la música solo se baja al llegar a la batería
     if (kitVisible) Object.keys(SONIDOS).forEach((p, i) => setTimeout(() => sonido(p), 40 * i));   // sonidos listos antes del primer golpe
   }, { threshold: .3 }).observe(kit);
   addEventListener('keydown', e => {
