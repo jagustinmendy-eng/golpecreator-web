@@ -108,6 +108,7 @@ T = [
 ('</i>Juego</a>', '</i>Play</a>'),
 # ---------- batería tocable ----------
 ('>Ponte a tocar<', '>Have a go<'),
+('</i>Juega a Busca tu banda</a>', '</i>Play our video game</a>'),
 ('Esta batería suena: dale a los parches y a los platos.', 'This kit makes real sound: hit the drums and the cymbals.'),
 (' También suena con las letras de tu teclado.', ' The letters on your keyboard work too.'),
 ('aria-label="Batería: tócame y salta"', 'aria-label="Drums: tap me and I jump"'),
